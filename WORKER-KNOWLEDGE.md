@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.1 (PHASE 4B COMPLETE)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.2 (PHASE 4C COMPLETE)
 
 PROJECT OVERVIEW
 Mobile-friendly vanilla HTML/CSS/JS portal for Kedirectory's marketing team ("Employee Portal") to create directory hubs, create unclaimed business pages (via Hybrid Brain Matcher), edit unclaimed pages they created, track follow-up notes, receive claim/payment/renewal/failure notifications, share 1-tap WhatsApp owner claim pitches, and trigger debounced site builds.
@@ -37,14 +37,14 @@ TECH STACK & HOSTING CONFIGURATION
   - Cache Headers (`**/*.@(js|css)` and `**/*.html`): `Cache-Control: no-cache, no-store, must-revalidate`.
 
 SECURITY, ROLE GATE & BLOCKED FIELDS
-1. **Authentication & Instant Revocation Gate (`index.html`, `dashboard.html`, and all authenticated pages):**
+1. **Authentication & Instant Revocation Gate (`index.html`, `dashboard.html`, `create-page.html`, and all authenticated pages):**
    - Verifies BOTH `user.getIdTokenResult(true).claims.worker === true` AND `db.collection('workers').doc(user.uid).get()` exists with `active === true`.
    - If either fails, calls `auth.signOut()` immediately and redirects/displays a clear deactivated/unauthorized message directing the user to Admin (`0741 986 556`).
    - Supports `?reason=deactivated` and `?reason=unauthorized` redirects back to `index.html`.
    - Includes inline Forgot Password (`auth.sendPasswordResetEmail`). No self-signup exists.
    - All dynamic text rendered via `escapeHtml()` and all external links/images validated via `safeHttpUrl()` (`^https?://`).
 2. **Zero Direct Client Writes:**
-   - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`).
+   - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`). Read-only `nicheFields` lookup is used solely to populate `<datalist>` category autocomplete suggestions.
 3. **Strictly Blocked Fields (NEVER render or send):**
    - Bookings (`bookings*`), multi-photo `gallery`, `ownerStory`, Wallets, Payments, `annualPriceKES`, `directoryPosition`, approvals, deletes.
 
@@ -67,8 +67,22 @@ IMPLEMENTED PAGES & FEATURES
    - Follow-up Notes Modal: loads via `workerListNotes({ targetId })`, saves via `workerAddNote({ targetType, directoryId, targetId, note })` (`maxlength="1000"`).
    - Notification Bell & Slide-Over Drawer: loads via `workerListNotifications()`, marks individual (`notificationId`) or all (`markAll: true`) read via `workerMarkNotificationRead()`. Displays `page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed` (`errorDetail`).
    - Debounced `🚀 Publish Now` button calling `workerTriggerPublish()` and showing `queuedAlready` / ETA feedback banner.
+3. **`create-page.html` (Phase 4C):**
+   - Two creation modes via top tabs:
+     - **Mode A (`+ Create Business Page` -> `workerCreateBusinessPage`):**
+       - **Smart Auto-Fill (`extractBusinessDetails`):** Accepts website URL, Google Maps link, or pasted About/Bio text (`url` vs `rawText` auto-detected, passes `nicheFields` for context); handles `blockedBySite` gracefully; fills `name`, `location` + `county`, `phone`, `whatsapp`, `email`, `website`, `hours`, `directions`, `summary`, `socialLinks`, `coordinates`, `nicheGuess` (auto-loads niche), and `nicheSpecific`.
+       - **Live Duplicate Detector (`checkBusinessDuplicate`):** Runs on blur of Name, Phone, or Town; displays existing matches with `View Existing ↗` and unclaimed `Owner Claim Link ↗` (`?dir=__business__&id=...` or `?dir={dirId}&id={listingId}`).
+       - **Niche Resolver & Dynamic Fields (`workerResolveNiche`):** Free-text category input with `nicheFields` `<datalist>` autocomplete; loads on field change or explicit `Load Niche Fields` button (prevents partial-keystroke AI calls); dynamically renders `text`, `number`, `dropdown`, and `checkbox-group` inputs for `nicheSpecific`.
+       - **Kenya Town → 47 County Auto-Fill:** Embeds `TOWN_COUNTY` (~200 Kenyan towns/estates from `functions/utils-geo.js`, enforcing `Hindi → Lamu County`) and `<select>` of all 47 official Kenyan counties.
+       - **Google Maps Pin Extractor + 30s Guide:** Local regex parser (`parseMapsLocal`) extracts `!3d!4d`, `@lat,lng`, `?q=`, and `/place/Name` at $0 Cloud Function cost before falling back to `resolveMapLink({ url })` for short links (`maps.app.goo.gl`, etc.), displaying `outsideKenyaWarning` if outside Kenya bounds.
+       - **Single Cover Photo (`workerUploadPhoto`):** 8 MB cap, uploads as `photoRole: 'cover'`, receives 1400px WebP URL + Vision AI auto-generated `altText` (auto-filled into the alt text box immediately after upload).
+       - **Pre-Submit Completeness Gate:** Blocks submission before any Cloud Function/AI call if any required field is missing/invalid (`bizName` >= 2, `isValidKenyaPhone`, `bizTown` >= 2, `bizCounty`, `bizNiche` >= 2, optional email format, `bizHours`, `bizDirections` >= 15, `bizSummary` >= 30); highlights invalid fields in red (`.field-invalid`), displays bulleted error list, scrolls/focuses first missing field, and prompts confirmation if Cover Photo or Google Maps Coordinates are missing.
+       - **Success Card:** Shows placement (`existing_directory` vs `standalone`), live URL, Owner Claim Link, 1-tap `💬 WhatsApp Claim Pitch`, `Copy Claim Link`, and `🚀 Publish Site Now`.
+     - **Mode B (`+ Create Directory Hub` -> `workerCreateDirectory`):**
+       - Niche (`nicheName` + dynamic fields loader), optional `categoryTag`, `location` + auto-filled `county`, optional `subCounty`, live URL slug preview (`{nicheSlug}[-{categoryTag}]-{locationSlug}`), optional `locationDescription` (AI 2-in-1 generates if blank), single Hero Photo (`photoRole: 'hero'`, auto-generates AI alt text on upload), and toggled-ON recommended `firstListing` fields (with duplicate check, Maps extractor, dynamic `nicheSpecific`, cover photo, and strict Pre-Submit Completeness Gate on all required directory & 1st listing fields).
 
-LIVE BACKEND CALLABLE CONTRACTS (FROM `functions/worker.js`)
+LIVE BACKEND CALLABLE CONTRACTS (VERIFIED 100%)
+From `functions/worker.js`:
 - `workerResolveNiche({ nicheName | nicheSlug })` -> `{ success, isNew, matchType, nicheSlug, nicheName, fields, warnings? }`
 - `workerUploadPhoto({ imageBase64, businessName, niche, photoRole: 'cover'|'hero' })` -> `{ success, url, altText }` (max 8 MB, resized to 1400px WebP in `kedirectory-images`, 25/hr cap)
 - `workerCreateBusinessPage({ name, nicheName, nicheSlug, location, county, phone, whatsapp, email, website, summary, directions, hours, coordinates, socialLinks, nicheSpecific, thumbnail, thumbnailAlt })` -> `{ success, placement: 'existing_directory'|'standalone', targetType, directoryId, targetId, slug, url, fullUrl, claimUrl }` (60s cooldown, 25/day cap; Hindi = Lamu County; min lengths: name >= 2, summary >= 30, directions >= 15, hours required)
@@ -80,19 +94,22 @@ LIVE BACKEND CALLABLE CONTRACTS (FROM `functions/worker.js`)
 - `workerListNotes({ targetId? })` -> `{ success, notes }`
 - `workerListNotifications()` -> `{ success, notifications, unreadCount }` (types: `page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed`)
 - `workerMarkNotificationRead({ notificationId?, markAll? })` -> `{ success, updated? }`
-- Shared Callables (to verify before Phase 4C UI): `checkBusinessDuplicate`, `resolveMapLink`, `extractBusinessDetails`
+From `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`:
+- `checkBusinessDuplicate({ name, phone, location })` -> `{ hasDuplicate, matches: [{ sourceType, directoryId, listingId, businessId, claimDirectoryId, claimListingId, name, location, nicheDisplay, phoneDisplay, url, isClaimed, matchReason }] }`
+- `resolveMapLink({ url })` -> `{ success, lat, lng, suggestedName, resolvedUrl, outsideKenyaWarning }` (30/10m)
+- `extractBusinessDetails({ url, rawText, nicheFields })` -> `{ success, sourceType, blockedBySite, message, outsideKenyaWarning?, extracted: { name, nicheGuess, location, county, phone, whatsapp, email, website, hours, directions, summary, socialLinks, nicheSpecific, coordinates } }` (30/hr)
 
-FILE INVENTORY (PHASE 4B COMPLETE)
+FILE INVENTORY (PHASE 4C COMPLETE)
 C:\Users\stevehungi\Desktop\worker-dashboard\
 ├── .firebaserc — Firebase default project `directory-engine-7a41f`
 ├── .gitignore — Ignores `.firebase/`, `firebase-debug*.log`, `.DS_Store`, `*.backup`
 ├── firebase.json — Hosting config for `workers-kedirectory` with security & no-cache headers
 ├── index.html — Employee Sign-In + Forgot Password + dual `worker:true` claim & `workers/{uid}.active === true` session gate
 ├── dashboard.html — Employee Pipeline, WhatsApp Claim Pitch, Notes Modal, Notification Drawer & Publish Now
-└── WORKER-KNOWLEDGE.md — This file (V1.1)
+├── create-page.html — Create Business Page (Mode A) + Create Directory Hub (Mode B) with Pre-Submit Completeness Gate
+└── WORKER-KNOWLEDGE.md — This file (V1.2)
 
 PENDING PHASES
-- Phase 4C: `create-page.html` (Create Business Page + Create Directory + Smart Auto-Fill + Duplicate Check + Dynamic Niche Fields + Maps Extractor + Cover Photo Upload)
 - Phase 4D: `edit-page.html` & `how-it-works.html`
 - Phase 4E: Connect live custom subdomain `employee.kedirectory.co.ke` + end-to-end verification
 
