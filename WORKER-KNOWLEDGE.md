@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.0 (PHASE 4A COMPLETE)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.1 (PHASE 4B COMPLETE)
 
 PROJECT OVERVIEW
 Mobile-friendly vanilla HTML/CSS/JS portal for Kedirectory's marketing team ("Employee Portal") to create directory hubs, create unclaimed business pages (via Hybrid Brain Matcher), edit unclaimed pages they created, track follow-up notes, receive claim/payment/renewal/failure notifications, share 1-tap WhatsApp owner claim pitches, and trigger debounced site builds.
@@ -15,7 +15,7 @@ CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
 - **Backend & Database Compatibility (100% Untouched):** All backend Cloud Functions (`worker*`), Firestore collections (`workers`, `workerNotes`, `workerNotifications`, `workerRateLimits`), custom claim (`worker: true`), and `directories.workerUids` / `createdByWorkerUid` remain unchanged so zero backend edits or data migrations are needed.
 
 TECH STACK & HOSTING CONFIGURATION
-- Frontend: Single-page vanilla HTML/CSS/JS + Firebase JS SDK **v9.23.0 compat** (`firebase-app-compat.js`, `firebase-auth-compat.js`, `firebase-firestore-compat.js`, `firebase-functions-compat.js` as needed)
+- Frontend: Single-page vanilla HTML/CSS/JS + Firebase JS SDK **v9.23.0 compat** (`firebase-app-compat.js`, `firebase-auth-compat.js`, `firebase-firestore-compat.js`, `firebase-functions-compat.js`)
 - Firebase Project Config (`directory-engine-7a41f`):
   - `apiKey`: `AIzaSyAhCSuSWNX3cgBf8RCzpXr8zvf6IGrJIho`
   - `authDomain`: `directory-engine-7a41f.firebaseapp.com`
@@ -28,6 +28,7 @@ TECH STACK & HOSTING CONFIGURATION
   - Primary Navy: `#0f172a` (`--navy`)
   - Primary Accent / CTA: `#ea580c` (`--orange`), hover `#c2410c`
   - Page Background: `#f8fafc` (`--bg`), Card Background: `#ffffff`
+  - Status Colors: Green `#16a34a` / `#f0fdf4`, Amber `#d97706` / `#fffbeb`, Red `#dc2626` / `#fef2f2`, Blue `#0066cc` / `#eff6ff`
   - Footer: `#0f172a` navy footer with Admin Helpline `0741 986 556` (WhatsApp `https://wa.me/254741986556` & Call `tel:+254741986556`)
 - Hosting Site (`firebase.json` & `.firebaserc`):
   - `.firebaserc`: `projects.default = "directory-engine-7a41f"`
@@ -36,15 +37,36 @@ TECH STACK & HOSTING CONFIGURATION
   - Cache Headers (`**/*.@(js|css)` and `**/*.html`): `Cache-Control: no-cache, no-store, must-revalidate`.
 
 SECURITY, ROLE GATE & BLOCKED FIELDS
-1. **Authentication & Instant Revocation Gate (`index.html` & all authenticated pages):**
+1. **Authentication & Instant Revocation Gate (`index.html`, `dashboard.html`, and all authenticated pages):**
    - Verifies BOTH `user.getIdTokenResult(true).claims.worker === true` AND `db.collection('workers').doc(user.uid).get()` exists with `active === true`.
-   - If either fails, calls `auth.signOut()` immediately and displays a clear deactivated/unauthorized message directing the user to Admin (`0741 986 556`).
+   - If either fails, calls `auth.signOut()` immediately and redirects/displays a clear deactivated/unauthorized message directing the user to Admin (`0741 986 556`).
    - Supports `?reason=deactivated` and `?reason=unauthorized` redirects back to `index.html`.
    - Includes inline Forgot Password (`auth.sendPasswordResetEmail`). No self-signup exists.
+   - All dynamic text rendered via `escapeHtml()` and all external links/images validated via `safeHttpUrl()` (`^https?://`).
 2. **Zero Direct Client Writes:**
    - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`).
 3. **Strictly Blocked Fields (NEVER render or send):**
    - Bookings (`bookings*`), multi-photo `gallery`, `ownerStory`, Wallets, Payments, `annualPriceKES`, `directoryPosition`, approvals, deletes.
+
+IMPLEMENTED PAGES & FEATURES
+1. **`index.html` (Phase 4A):**
+   - Employee Sign-In + Forgot Password inline toggle + Show/Hide password toggle + dual `worker:true` claim & `workers/{uid}.active === true` verification.
+2. **`dashboard.html` (Phase 4B):**
+   - Sticky topbar with KE branding, `Employee Portal` pill, nav (`Dashboard`, `+ Create Page`, `How It Works`), Notification Bell with unread badge, employee display name (`workers/{uid}.name`), and `Sign Out`.
+   - Pipeline powered by `workerGetMyPipeline`:
+     - 6 interactive clickable stats cards (`Created`, `Unclaimed`, `Claimed`, `Live on Site`, `Paid`, `Renewal Due`) that also filter the list.
+     - Displays `lastDeployedAt` build timestamp.
+     - Live search input (matches `name`, `nicheDisplay`, `locationDisplay`, `phoneDisplay`, `slug`) + status filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`).
+     - Per-page cards showing cover thumbnail (or initials fallback), placement badge (`Directory Listing` / `Standalone Page`), standing badge (`Unclaimed` / `Claimed • 14-Day Trial` / `Claimed • Paid` / `Renewal Due`), build status badge (`Live on Site` / `Pending Build`).
+     - Actions per card:
+       - `View ↗` (`item.url`)
+       - 1-tap `💬 WhatsApp Pitch` (for unclaimed pages: normalizes Kenyan phone to `254...` and pre-fills `item.url` + `item.claimUrl` to `owners.kedirectory.co.ke/claim.html?dir=...&id=...`; for `renewal_due` pages: pre-fills renewal follow-up message)
+       - `Copy Claim Link` (copies `item.claimUrl` to clipboard)
+       - `✏️ Edit` (only when `item.canEdit === true`, links to `edit-page.html?dir=...&id=...`; replaced with `🔒 Owner Managed` once claimed)
+       - `📝 Notes` (opens Follow-up Notes modal)
+   - Follow-up Notes Modal: loads via `workerListNotes({ targetId })`, saves via `workerAddNote({ targetType, directoryId, targetId, note })` (`maxlength="1000"`).
+   - Notification Bell & Slide-Over Drawer: loads via `workerListNotifications()`, marks individual (`notificationId`) or all (`markAll: true`) read via `workerMarkNotificationRead()`. Displays `page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed` (`errorDetail`).
+   - Debounced `🚀 Publish Now` button calling `workerTriggerPublish()` and showing `queuedAlready` / ETA feedback banner.
 
 LIVE BACKEND CALLABLE CONTRACTS (FROM `functions/worker.js`)
 - `workerResolveNiche({ nicheName | nicheSlug })` -> `{ success, isNew, matchType, nicheSlug, nicheName, fields, warnings? }`
@@ -58,17 +80,18 @@ LIVE BACKEND CALLABLE CONTRACTS (FROM `functions/worker.js`)
 - `workerListNotes({ targetId? })` -> `{ success, notes }`
 - `workerListNotifications()` -> `{ success, notifications, unreadCount }` (types: `page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed`)
 - `workerMarkNotificationRead({ notificationId?, markAll? })` -> `{ success, updated? }`
-- Shared Callables (verified before Phase 4C UI): `checkBusinessDuplicate`, `resolveMapLink`, `extractBusinessDetails`
+- Shared Callables (to verify before Phase 4C UI): `checkBusinessDuplicate`, `resolveMapLink`, `extractBusinessDetails`
 
-FILE INVENTORY (PHASE 4A COMPLETE)
+FILE INVENTORY (PHASE 4B COMPLETE)
 C:\Users\stevehungi\Desktop\worker-dashboard\
 ├── .firebaserc — Firebase default project `directory-engine-7a41f`
+├── .gitignore — Ignores `.firebase/`, `firebase-debug*.log`, `.DS_Store`, `*.backup`
 ├── firebase.json — Hosting config for `workers-kedirectory` with security & no-cache headers
 ├── index.html — Employee Sign-In + Forgot Password + dual `worker:true` claim & `workers/{uid}.active === true` session gate
-└── WORKER-KNOWLEDGE.md — This file (V1.0)
+├── dashboard.html — Employee Pipeline, WhatsApp Claim Pitch, Notes Modal, Notification Drawer & Publish Now
+└── WORKER-KNOWLEDGE.md — This file (V1.1)
 
 PENDING PHASES
-- Phase 4B: `dashboard.html` (Pipeline, Notes, Notifications, WhatsApp Claim Pitch, Publish)
 - Phase 4C: `create-page.html` (Create Business Page + Create Directory + Smart Auto-Fill + Duplicate Check + Dynamic Niche Fields + Maps Extractor + Cover Photo Upload)
 - Phase 4D: `edit-page.html` & `how-it-works.html`
 - Phase 4E: Connect live custom subdomain `employee.kedirectory.co.ke` + end-to-end verification
