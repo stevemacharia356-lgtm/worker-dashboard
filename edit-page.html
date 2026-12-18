@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Unclaimed Page | Kedirectory Employee Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #0066cc;
+      --blue-dark: #0052a3;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner {
+      max-width: 1100px; margin: 0 auto; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.12rem; }
+    .ke-badge { background: var(--blue); color: #fff; font-weight: 800; font-size: 0.76rem; padding: 4px 8px; border-radius: 6px; }
+    .portal-pill { background: #fff7ed; color: var(--orange-dark); border: 1px solid #fed7aa; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link { text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
+    .nav-link:hover { background: #f1f5f9; }
+    .user-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 0.83rem; padding-left: 8px; border-left: 1px solid var(--border); }
+    .user-name { font-weight: 700; color: var(--navy); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-signout { background: #f1f5f9; border: 1px solid var(--border); color: var(--navy); font-size: 0.8rem; font-weight: 700; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+
+    .gate-loading { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 22px 16px 40px; }
+
+    .back-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--blue); font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
+    .back-link:hover { text-decoration: underline; }
+
+    .page-head { margin-bottom: 16px; }
+    .page-head h1 { font-size: 1.42rem; font-weight: 800; color: var(--navy); }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .meta-pill {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: #f1f5f9; border: 1px solid var(--border); color: var(--navy);
+    }
+    .ai-pill-ok { background: var(--blue-bg); border-color: var(--blue-border); color: #1d4ed8; }
+    .ai-pill-max { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    .card-title { font-size: 1.04rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .card-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .req { color: var(--orange); }
+    .hint { font-size: 0.77rem; color: var(--muted); margin-top: 4px; }
+
+    input[type="text"], input[type="tel"], input[type="email"], input[type="url"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; font-size: 0.93rem; font-family: inherit;
+      border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: var(--navy); outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,204,0.12); }
+    textarea { resize: vertical; min-height: 82px; }
+    .field-invalid { border-color: var(--red) !important; background: var(--red-bg) !important; box-shadow: 0 0 0 3px rgba(220,38,38,0.12) !important; }
+
+    .inline-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+    .inline-row > input { flex: 1 1 220px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.88rem; font-weight: 700; padding: 10px 15px; border-radius: 9px;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
+    .btn-sm { font-size: 0.8rem; padding: 8px 12px; }
+
+    .alert { display: none; padding: 13px 15px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 16px; }
+    .alert.show { display: block; }
+    .alert-err { background: var(--red-bg); border: 1px solid var(--red-border); color: #991b1b; }
+    .alert-ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #166534; }
+    .alert-warn { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); }
+    .alert-info { background: var(--blue-bg); border: 1px solid var(--blue-border); color: #1e40af; }
+    .validation-list { margin: 6px 0 0 18px; }
+
+    .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 8px; padding: 6px 10px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+
+    .photo-box {
+      border: 2px dashed #cbd5e1; border-radius: 12px; padding: 14px; background: #f8fafc;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    }
+    .photo-preview { width: 120px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: none; }
+    .photo-preview.show { display: block; }
+
+    .locked-card {
+      background: var(--amber-bg); border: 2px solid #fcd34d; border-radius: 16px; padding: 26px; text-align: center;
+    }
+    .locked-card h2 { color: var(--amber-text); font-size: 1.25rem; margin-bottom: 8px; }
+    .locked-card p { color: #78350f; font-size: 0.93rem; margin-bottom: 16px; }
+
+    .footer { background: var(--navy); color: #cbd5e1; padding: 18px 20px; font-size: 0.85rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .footer a { color: #fff; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="dashboard.html" class="brand"><span class="ke-badge">KE</span><span>Kedirectory</span></a>
+        <span class="portal-pill">Employee Portal</span>
+      </div>
+      <nav class="nav-actions">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="create-page.html" class="nav-link">+ Create Page</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <div class="user-chip">
+          <span id="employeeNameLabel" class="user-name">Employee</span>
+          <button type="button" id="signOutBtn" class="btn-signout">Sign Out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="gateLoading" class="gate-loading">Loading business page details...</div>
+
+  <main id="editMain" class="main hidden">
+    <a href="dashboard.html" class="back-link">&larr; Back to Employee Dashboard</a>
+
+    <div id="lockedStateBox" class="locked-card hidden"></div>
+    <div id="statusAlert" class="alert"></div>
+
+    <div id="editContentWrap" class="hidden">
+      <div class="page-head">
+        <h1 id="pageHeading">Edit Unclaimed Page</h1>
+        <div class="meta-pills">
+          <span class="meta-pill" id="metaNicheTown">Category &bull; Town</span>
+          <span class="meta-pill" id="metaTypePill">Unclaimed</span>
+          <span class="meta-pill ai-pill-ok" id="aiCounterPill">AI Refreshes Used: 0 / 3</span>
+          <a id="viewLiveLink" href="#" target="_blank" rel="noopener" class="meta-pill" style="text-decoration:none; color:var(--blue);">View Live ↗</a>
+        </div>
+      </div>
+
+      <div class="alert alert-info show" id="smartDiffInfo">
+        <strong>Smart-Diff Saving:</strong> Updating Phone, WhatsApp, Email, Website, Social Links, Map Coordinates, or Cover Photo saves instantly (<strong>0 AI refreshes used</strong>). Editing Business Name, Summary, Directions, Hours, or Category-Specific details automatically refreshes AI Summary, FAQs &amp; Review (up to 3 times per page).
+      </div>
+
+      <form id="editPageForm" novalidate>
+        <!-- Identity & Contact -->
+        <div class="card">
+          <div class="card-title">1. Business Name &amp; Contact Details</div>
+          <div class="card-sub">Town, County, Category, and URL Slug remain fixed so live links never break.</div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="editName">Business Name <span class="req">*</span></label>
+              <input type="text" id="editName" maxlength="120" required />
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Primary Kenyan Phone <span class="req">*</span></label>
+              <input type="tel" id="editPhone" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="editWhatsapp">WhatsApp Number</label>
+              <input type="tel" id="editWhatsapp" placeholder="Leave blank to keep/use Primary Phone" />
+            </div>
+            <div class="form-group">
+              <label for="editEmail">Business Email</label>
+              <input type="email" id="editEmail" maxlength="120" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editWebsite">Website URL</label>
+            <input type="url" id="editWebsite" maxlength="250" placeholder="https://..." />
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="editFb">Facebook URL</label>
+              <input type="url" id="editFb" maxlength="250" />
+            </div>
+            <div class="form-group">
+              <label for="editIg">Instagram URL</label>
+              <input type="url" id="editIg" maxlength="250" />
+            </div>
+            <div class="form-group">
+              <label for="editX">X (Twitter) URL</label>
+              <input type="url" id="editX" maxlength="250" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Niche Fields -->
+        <div id="nicheFieldsCard" class="card hidden">
+          <div class="card-title">2. Category-Specific Details</div>
+          <div id="editNicheFieldsContainer" class="grid-2"></div>
+        </div>
+
+        <!-- Location Pin, Hours, Directions, Summary -->
+        <div class="card">
+          <div class="card-title">3. Map Pin, Operating Hours &amp; Summary</div>
+
+          <div class="form-group">
+            <label for="editMapUrl">Update Coordinates from Google Maps Link</label>
+            <div class="inline-row">
+              <input type="url" id="editMapUrl" placeholder="Paste Google Maps link to update pin" />
+              <button type="button" id="editExtractMapBtn" class="btn btn-outline btn-sm">📍 Extract Pin</button>
+            </div>
+            <div id="editMapStatus" class="hint"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="editLat">Latitude</label>
+              <input type="number" step="any" id="editLat" />
+            </div>
+            <div class="form-group">
+              <label for="editLng">Longitude</label>
+              <input type="number" step="any" id="editLng" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editHours">Operating Hours <span class="req">*</span></label>
+            <input type="text" id="editHours" maxlength="600" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editDirections">Written Directions &amp; Landmarks <span class="req">*</span></label>
+            <textarea id="editDirections" maxlength="2000" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="editSummary">Business Summary <span class="req">*</span> <span id="editSummaryCount" class="hint">(0 / 500, min 30)</span></label>
+            <textarea id="editSummary" maxlength="500" required></textarea>
+          </div>
+        </div>
+
+        <!-- Cover Photo -->
+        <div class="card">
+          <div class="card-title">4. Business Cover Photo (Single Photo Only)</div>
+          <div class="photo-box">
+            <img id="editCoverPreview" class="photo-preview" alt="Cover preview" />
+            <div style="flex:1 1 240px;">
+              <input type="file" id="editCoverFile" accept="image/*" />
+              <div id="editCoverStatus" class="hint">Upload a new photo to replace the current cover photo (max 8 MB).</div>
+              <input type="hidden" id="editCoverUrl" />
+              <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+                <label for="editCoverAlt">AI-Generated Photo Alt Text</label>
+                <input type="text" id="editCoverAlt" maxlength="160" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="submit" id="saveEditBtn" class="btn btn-primary" style="flex:1 1 240px; padding:13px;">
+            Save Changes
+          </button>
+          <button type="button" id="publishAfterEditBtn" class="btn btn-blue" style="padding:13px 18px;">
+            🚀 Publish Site Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Kedirectory Marketing Employee Portal &bull; <a href="https://kedirectory.co.ke" target="_blank" rel="noopener">kedirectory.co.ke</a></span>
+      <span>Admin Helpline: <a href="https://wa.me/254741986556" target="_blank" rel="noopener">0741 986 556 (WhatsApp)</a> &bull; <a href="tel:+254741986556">Call</a></span>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK v9.23.0 Compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+
+  <script>
+    (function () {
+      const firebaseConfig = {
+        apiKey: "AIzaSyAhCSuSWNX3cgBf8RCzpXr8zvf6IGrJIho",
+        authDomain: "directory-engine-7a41f.firebaseapp.com",
+        projectId: "directory-engine-7a41f",
+        storageBucket: "directory-engine-7a41f.firebasestorage.app",
+        messagingSenderId: "411515509449",
+        appId: "1:411515509449:web:d148091695d5830b760b18"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      const functions = firebase.functions();
+
+      const fnUpdatePage = functions.httpsCallable('workerUpdatePage');
+      const fnUploadPhoto = functions.httpsCallable('workerUploadPhoto');
+      const fnResolveMapLink = functions.httpsCallable('resolveMapLink');
+      const fnResolveNiche = functions.httpsCallable('workerResolveNiche');
+      const fnTriggerPublish = functions.httpsCallable('workerTriggerPublish');
+
+      const params = new URLSearchParams(window.location.search);
+      const directoryId = (params.get('dir') || '').trim();
+      const targetId = (params.get('id') || '').trim();
+
+      const MAX_AI_REGENS = 3;
+      let currentRecord = null;
+      let currentNicheContext = { nicheSlug: '', nicheDisplay: '', locationDisplay: '' };
+      let currentAiCount = 0;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+      function safeHttpUrl(u) { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+      function isValidKenyaPhone(raw) {
+        const cleaned = String(raw || '').replace(/[\s\-().]/g, '');
+        return /^(?:\+?254|0)[17]\d{8}$/.test(cleaned);
+      }
+
+      const statusAlert = document.getElementById('statusAlert');
+      function showAlert(cls, htmlMsg) {
+        statusAlert.className = 'alert show ' + cls;
+        statusAlert.innerHTML = htmlMsg;
+      }
+
+      document.addEventListener('input', (e) => { if (e.target?.classList) e.target.classList.remove('field-invalid'); });
+      document.addEventListener('change', (e) => { if (e.target?.classList) e.target.classList.remove('field-invalid'); });
+
+      function updateAiCounterUI(count) {
+        currentAiCount = Number(count || 0);
+        const pill = document.getElementById('aiCounterPill');
+        pill.textContent = `AI Refreshes Used: ${currentAiCount} / ${MAX_AI_REGENS}`;
+        pill.className = 'meta-pill ' + (currentAiCount >= MAX_AI_REGENS ? 'ai-pill-max' : 'ai-pill-ok');
+      }
+
+      function showLockedScreen(title, msg, liveUrl) {
+        const box = document.getElementById('lockedStateBox');
+        const safeLive = safeHttpUrl(liveUrl);
+        box.innerHTML = `
+          <h2>🔒 ${escapeHtml(title)}</h2>
+          <p>${escapeHtml(msg)}</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            ${safeLive ? `<a href="${escapeHtml(safeLive)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Live Page ↗</a>` : ''}
+            <a href="dashboard.html" class="btn btn-primary btn-sm">Back to Employee Dashboard</a>
+          </div>
+        `;
+        box.classList.remove('hidden');
+        document.getElementById('editContentWrap').classList.add('hidden');
+      }
+
+      function renderNicheFields(fields, prefill = {}) {
+        const card = document.getElementById('nicheFieldsCard');
+        const cont = document.getElementById('editNicheFieldsContainer');
+        if (!Array.isArray(fields) || fields.length === 0) {
+          card.classList.add('hidden');
+          cont.innerHTML = '';
+          return;
+        }
+        card.classList.remove('hidden');
+        cont.innerHTML = fields.map((f, idx) => {
+          const key = f.nicheSpecificKey || f.fieldName;
+          const domId = `edit_nf_${idx}`;
+          const label = escapeHtml(f.label || key);
+          const val = prefill[key];
+
+          if (f.inputType === 'checkbox-group' && Array.isArray(f.options)) {
+            const selected = new Set(Array.isArray(val) ? val.map(String) : []);
+            return `
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label>${label}</label>
+                <div class="checkbox-grid" data-nf-key="${escapeHtml(key)}" data-nf-type="checkbox-group">
+                  ${f.options.map(opt => `
+                    <label class="cb-pill">
+                      <input type="checkbox" value="${escapeHtml(opt)}" ${selected.has(String(opt)) ? 'checked' : ''} />
+                      <span>${escapeHtml(opt)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>`;
+          }
+          if (f.inputType === 'dropdown' && Array.isArray(f.options)) {
+            return `
+              <div class="form-group">
+                <label for="${domId}">${label}</label>
+                <select id="${domId}" data-nf-key="${escapeHtml(key)}" data-nf-type="dropdown">
+                  <option value="">-- Select --</option>
+                  ${f.options.map(opt => `<option value="${escapeHtml(opt)}" ${String(val || '') === String(opt) ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
+                </select>
+              </div>`;
+          }
+          const t = f.inputType === 'number' ? 'number' : 'text';
+          return `
+            <div class="form-group">
+              <label for="${domId}">${label}</label>
+              <input type="${t}" id="${domId}" data-nf-key="${escapeHtml(key)}" data-nf-type="${t}" value="${escapeHtml(val == null ? '' : val)}" />
+            </div>`;
+        }).join('');
+      }
+
+      function collectNicheFields() {
+        const out = {};
+        document.getElementById('editNicheFieldsContainer').querySelectorAll('[data-nf-key]').forEach(el => {
+          const key = el.dataset.nfKey;
+          const type = el.dataset.nfType;
+          if (type === 'checkbox-group') {
+            const arr = [];
+            el.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => arr.push(cb.value));
+            if (arr.length) out[key] = arr;
+          } else if (type === 'number') {
+            if (el.value !== '' && Number.isFinite(Number(el.value))) out[key] = Number(el.value);
+          } else {
+            const v = el.value.trim();
+            if (v) out[key] = v;
+          }
+        });
+        return out;
+      }
+
+      function parseMapsLocal(urlStr) {
+        const s = String(urlStr || '').trim();
+        if (!s) return null;
+        let lat = null, lng = null;
+        const pin = s.match(/!3d(-?\d{1,3}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
+        if (pin) { lat = Number(pin[1]); lng = Number(pin[2]); }
+        if (lat === null) {
+          const at = s.match(/@(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);
+          if (at) { lat = Number(at[1]); lng = Number(at[2]); }
+        }
+        if (lat === null) {
+          const qp = s.match(/[?&](?:q|ll|query|center|destination)=(-?\d{1,3}(?:\.\d+)?)(?:,|%2C|\s+)(-?\d{1,3}(?:\.\d+)?)/i);
+          if (qp) { lat = Number(qp[1]); lng = Number(qp[2]); }
+        }
+        if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+        return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 };
+      }
+
+      document.getElementById('editExtractMapBtn').addEventListener('click', async () => {
+        const url = document.getElementById('editMapUrl').value.trim();
+        const statusEl = document.getElementById('editMapStatus');
+        const btn = document.getElementById('editExtractMapBtn');
+        if (!url) { statusEl.textContent = 'Paste a Google Maps link first.'; return; }
+
+        const local = parseMapsLocal(url);
+        if (local) {
+          document.getElementById('editLat').value = local.lat;
+          document.getElementById('editLng').value = local.lng;
+          statusEl.textContent = `Extracted pin (${local.lat}, ${local.lng}) instantly.`;
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Resolving...';
+        try {
+          const res = await fnResolveMapLink({ url });
+          const d = res.data || {};
+          document.getElementById('editLat').value = d.lat;
+          document.getElementById('editLng').value = d.lng;
+          statusEl.textContent = d.outsideKenyaWarning
+            ? `Extracted (${d.lat}, ${d.lng}) — Check coordinates (appear outside Kenya).`
+            : `Extracted pin (${d.lat}, ${d.lng}) successfully!`;
+        } catch (err) {
+          statusEl.textContent = err.message || 'Could not extract coordinates.';
+        } finally {
+          btn.disabled = false; btn.textContent = '📍 Extract Pin';
+        }
+      });
+
+      // Single Photo Upload
+      document.getElementById('editCoverFile').addEventListener('change', async (e) => {
+        const fileEl = e.target;
+        const file = fileEl.files && fileEl.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById('editCoverStatus');
+        if (file.size > 8 * 1024 * 1024) {
+          statusEl.textContent = 'File exceeds 8 MB limit.';
+          fileEl.value = '';
+          return;
+        }
+        statusEl.textContent = 'Uploading & generating AI alt text...';
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = () => reject(new Error('Could not read file.'));
+            r.readAsDataURL(file);
+          });
+          const res = await fnUploadPhoto({
+            imageBase64: base64,
+            businessName: document.getElementById('editName').value.trim() || 'Business',
+            niche: currentNicheContext.nicheDisplay || '',
+            photoRole: 'cover'
+          });
+          const d = res.data || {};
+          document.getElementById('editCoverUrl').value = d.url || '';
+          if (d.altText) document.getElementById('editCoverAlt').value = d.altText;
+          if (d.url) {
+            const prev = document.getElementById('editCoverPreview');
+            prev.src = d.url;
+            prev.classList.add('show');
+          }
+          statusEl.textContent = 'New cover photo uploaded & AI alt text generated! Click Save Changes below.';
+        } catch (err) {
+          statusEl.textContent = 'Upload failed: ' + (err.message || 'Error');
+        }
+      });
+
+      document.getElementById('editSummary').addEventListener('input', (e) => {
+        document.getElementById('editSummaryCount').textContent = `(${e.target.value.length} / 500, min 30)`;
+      });
+
+      // Save Updates
+      document.getElementById('editPageForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusAlert.className = 'alert';
+        document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
+
+        const name = document.getElementById('editName').value.trim();
+        const phone = document.getElementById('editPhone').value.trim();
+        const email = document.getElementById('editEmail').value.trim();
+        const hours = document.getElementById('editHours').value.trim();
+        const directions = document.getElementById('editDirections').value.trim();
+        const summary = document.getElementById('editSummary').value.trim();
+
+        const errors = [];
+        if (name.length < 2) errors.push({ id: 'editName', msg: 'Business Name must be at least 2 characters.' });
+        if (!isValidKenyaPhone(phone)) errors.push({ id: 'editPhone', msg: 'Valid Kenyan Phone (07xx, 01xx, or +254...) is required.' });
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push({ id: 'editEmail', msg: 'Enter a valid email or leave blank.' });
+        if (!hours) errors.push({ id: 'editHours', msg: 'Operating Hours are required.' });
+        if (directions.length < 15) errors.push({ id: 'editDirections', msg: `Written Directions must be at least 15 characters (currently ${directions.length}).` });
+        if (summary.length < 30) errors.push({ id: 'editSummary', msg: `Summary must be at least 30 characters (currently ${summary.length}).` });
+
+        if (errors.length) {
+          showAlert('alert-err', `<strong>Please fix these fields:</strong><ul class="validation-list">${errors.map(x => `<li>${escapeHtml(x.msg)}</li>`).join('')}</ul>`);
+          errors.forEach(x => document.getElementById(x.id)?.classList.add('field-invalid'));
+          document.getElementById(errors[0].id)?.focus();
+          return;
+        }
+
+        const lat = Number(document.getElementById('editLat').value);
+        const lng = Number(document.getElementById('editLng').value);
+        const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0);
+
+        const updates = {
+          name,
+          phone,
+          whatsapp: document.getElementById('editWhatsapp').value.trim(),
+          email,
+          website: document.getElementById('editWebsite').value.trim(),
+          hours,
+          directions,
+          summary,
+          socialLinks: {
+            facebook: document.getElementById('editFb').value.trim(),
+            instagram: document.getElementById('editIg').value.trim(),
+            twitter: document.getElementById('editX').value.trim()
+          },
+          nicheSpecific: collectNicheFields(),
+          thumbnail: document.getElementById('editCoverUrl').value.trim(),
+          thumbnailAlt: document.getElementById('editCoverAlt').value.trim()
+        };
+        if (hasCoords) updates.coordinates = { lat, lng };
+
+        const btn = document.getElementById('saveEditBtn');
+        btn.disabled = true;
+        btn.textContent = 'Saving changes...';
+        try {
+          const res = await fnUpdatePage({ directoryId, targetId, updates });
+          const d = res.data || {};
+          if (d.aiRegenerated) {
+            updateAiCounterUI(currentAiCount + 1);
+            showAlert('alert-ok', '<strong>Saved &amp; AI Refreshed!</strong> Summary, FAQs, and review were updated. Click <strong>Publish Site Now</strong> when ready to push live.');
+          } else {
+            showAlert('alert-ok', '<strong>Changes Saved!</strong> Contact/pin/photo updates saved instantly (0 AI refreshes used). Click <strong>Publish Site Now</strong> when ready.');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          if (err.code === 'permission-denied') {
+            showLockedScreen('Page Claimed or Restricted', err.message || 'This page can no longer be edited.', document.getElementById('viewLiveLink').href);
+            return;
+          }
+          showAlert('alert-err', escapeHtml(err.message || 'Could not save changes.'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Changes';
+        }
+      });
+
+      document.getElementById('publishAfterEditBtn').addEventListener('click', async (e) => {
+        const b = e.currentTarget;
+        b.disabled = true; b.textContent = 'Triggering build...';
+        try {
+          const res = await fnTriggerPublish({});
+          const d = res.data || {};
+          showAlert(d.queuedAlready ? 'alert-info' : 'alert-ok', escapeHtml(d.message || 'Build queued!'));
+        } catch (err) {
+          showAlert('alert-err', escapeHtml(err.message || 'Could not trigger build.'));
+        } finally {
+          b.disabled = false; b.textContent = '🚀 Publish Site Now';
+        }
+      });
+
+      async function loadPageForEditing(uid) {
+        if (!directoryId || !targetId) {
+          document.getElementById('gateLoading').classList.add('hidden');
+          document.getElementById('editMain').classList.remove('hidden');
+          showLockedScreen('Missing Page Parameters', 'Open a page to edit directly from your Employee Dashboard.', '');
+          return;
+        }
+
+        const isBiz = directoryId === '__business__';
+        let record = null;
+        let liveUrl = '';
+
+        if (isBiz) {
+          const snap = await db.collection('businesses').doc(targetId).get();
+          if (snap.exists) {
+            record = snap.data();
+            const rel = (record.routeType === 'niche_location' && record.routeDirectory)
+              ? `/${record.routeDirectory}/${record.slug || targetId}/`
+              : `/business/${record.slug || targetId}/`;
+            liveUrl = `https://kedirectory.co.ke${rel}`;
+            currentNicheContext = {
+              nicheSlug: record.nicheSlug || '',
+              nicheDisplay: record.nicheDisplay || record.category || 'Business',
+              locationDisplay: record.locationDisplay || record.location || ''
+            };
+          }
+        } else {
+          const dirSnap = await db.collection('directories').doc(directoryId).get();
+          if (dirSnap.exists) {
+            const d = dirSnap.data();
+            const dirSlug = d.directory || dirSnap.id;
+            record = (d.listings || []).find(l => l && (l.id === targetId || l.slug === targetId)) || null;
+            if (record) {
+              liveUrl = `https://kedirectory.co.ke/${dirSlug}/${record.slug || targetId}/`;
+              currentNicheContext = {
+                nicheSlug: d.nicheSlug || '',
+                nicheDisplay: d.nicheDisplay || 'Business',
+                locationDisplay: d.locationDisplay || ''
+              };
+            }
+          }
+        }
+
+        document.getElementById('gateLoading').classList.add('hidden');
+        document.getElementById('editMain').classList.remove('hidden');
+
+        if (!record) {
+          showLockedScreen('Page Not Found', 'This business page could not be located.', '');
+          return;
+        }
+
+        if (record.ownerUid || record.verified === true) {
+          showLockedScreen('Page Claimed & Owner Managed', `The owner of "${record.name}" has claimed this page, so employee editing is now permanently locked.`, liveUrl);
+          return;
+        }
+
+        if (record.createdByWorkerUid !== uid) {
+          showLockedScreen('Access Restricted', 'You can only edit unclaimed pages that you created.', liveUrl);
+          return;
+        }
+
+        currentRecord = record;
+        document.getElementById('editContentWrap').classList.remove('hidden');
+        document.getElementById('pageHeading').textContent = `Edit: ${record.name || 'Business Page'}`;
+        document.getElementById('metaNicheTown').textContent = `${currentNicheContext.nicheDisplay} • ${currentNicheContext.locationDisplay || 'Kenya'}`;
+        document.getElementById('metaTypePill').textContent = isBiz ? 'Standalone Page (Unclaimed)' : 'Directory Listing (Unclaimed)';
+        document.getElementById('viewLiveLink').href = liveUrl;
+        updateAiCounterUI(record.workerAiUpdateCount || 0);
+
+        document.getElementById('editName').value = record.name || '';
+        document.getElementById('editPhone').value = record.phoneDisplay || record.phone || '';
+        document.getElementById('editWhatsapp').value = record.whatsapp || '';
+        document.getElementById('editEmail').value = record.email || '';
+        document.getElementById('editWebsite').value = record.website || '';
+        document.getElementById('editFb').value = record.socialLinks?.facebook || '';
+        document.getElementById('editIg').value = record.socialLinks?.instagram || '';
+        document.getElementById('editX').value = record.socialLinks?.twitter || '';
+        document.getElementById('editLat').value = record.coordinates?.lat || '';
+        document.getElementById('editLng').value = record.coordinates?.lng || '';
+        document.getElementById('editHours').value = record.hours || '';
+        document.getElementById('editDirections').value = record.directions || '';
+        document.getElementById('editSummary').value = record.summary || '';
+        document.getElementById('editSummaryCount').textContent = `(${(record.summary || '').length} / 500, min 30)`;
+
+        const thumb = safeHttpUrl(record.thumbnail);
+        document.getElementById('editCoverUrl').value = thumb;
+        document.getElementById('editCoverAlt').value = record.thumbnailAlt || '';
+        if (thumb) {
+          const prev = document.getElementById('editCoverPreview');
+          prev.src = thumb;
+          prev.classList.add('show');
+        }
+
+        // Load niche fields
+        if (currentNicheContext.nicheSlug) {
+          try {
+            const nfSnap = await db.collection('nicheFields').doc(currentNicheContext.nicheSlug).get();
+            if (nfSnap.exists && Array.isArray(nfSnap.data().fields)) {
+              renderNicheFields(nfSnap.data().fields, record.nicheSpecific || {});
+            } else if (currentNicheContext.nicheDisplay) {
+              const r = await fnResolveNiche({ nicheName: currentNicheContext.nicheDisplay });
+              if (r.data && Array.isArray(r.data.fields)) renderNicheFields(r.data.fields, record.nicheSpecific || {});
+            }
+          } catch {}
+        }
+      }
+
+      document.getElementById('signOutBtn').addEventListener('click', async () => {
+        await auth.signOut();
+        window.location.replace('index.html');
+      });
+
+      auth.onAuthStateChanged(async (user) => {
+        if (!user) { window.location.replace('index.html'); return; }
+        try {
+          const tok = await user.getIdTokenResult(true);
+          if (!tok || !tok.claims || tok.claims.worker !== true) {
+            await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
+          }
+          const wSnap = await db.collection('workers').doc(user.uid).get();
+          if (!wSnap.exists || wSnap.data().active !== true) {
+            await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
+          }
+          document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
+          await loadPageForEditing(user.uid);
+        } catch (err) {
+          console.error('Edit page load error:', err);
+          await auth.signOut().catch(() => {});
+          window.location.replace('index.html?reason=unauthorized');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

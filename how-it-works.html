@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Playbook | Kedirectory Employee Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #0066cc;
+      --blue-dark: #0052a3;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner {
+      max-width: 1100px; margin: 0 auto; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.12rem; }
+    .ke-badge { background: var(--blue); color: #fff; font-weight: 800; font-size: 0.76rem; padding: 4px 8px; border-radius: 6px; }
+    .portal-pill { background: #fff7ed; color: var(--orange-dark); border: 1px solid #fed7aa; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link { text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
+    .nav-link:hover { background: #f1f5f9; }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; }
+    .btn-create-nav { text-decoration: none; background: var(--orange); color: #fff; font-size: 0.86rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+    .user-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 0.83rem; padding-left: 8px; border-left: 1px solid var(--border); }
+    .user-name { font-weight: 700; color: var(--navy); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-signout { background: #f1f5f9; border: 1px solid var(--border); color: var(--navy); font-size: 0.8rem; font-weight: 700; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+
+    .gate-loading { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; }
+
+    .hero-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+    .hero-box h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .hero-box p { color: #cbd5e1; font-size: 0.95rem; max-width: 720px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .card p { font-size: 0.92rem; color: #334155; margin-bottom: 10px; }
+    .card ul, .card ol { margin-left: 20px; color: #334155; font-size: 0.91rem; }
+    .card li { margin-bottom: 7px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 680px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 999px; background: var(--orange); color: #fff;
+      font-weight: 800; font-size: 0.85rem; margin-bottom: 8px;
+    }
+    .step-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .step-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .checklist { list-style: none !important; margin-left: 0 !important; }
+    .checklist li {
+      padding: 8px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid var(--border);
+      margin-bottom: 8px; font-weight: 600; color: var(--navy);
+    }
+
+    .template-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;
+      font-size: 0.88rem; white-space: pre-wrap; color: var(--navy); margin: 10px 0 12px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 9px;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
+
+    .support-banner {
+      background: var(--blue-bg); border: 1px solid var(--blue-border); border-radius: 14px;
+      padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+
+    .footer { background: var(--navy); color: #cbd5e1; padding: 18px 20px; font-size: 0.85rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .footer a { color: #fff; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="dashboard.html" class="brand"><span class="ke-badge">KE</span><span>Kedirectory</span></a>
+        <span class="portal-pill">Employee Portal</span>
+      </div>
+      <nav class="nav-actions">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="create-page.html" class="btn-create-nav">+ Create Page</a>
+        <a href="how-it-works.html" class="nav-link active">How It Works</a>
+        <div class="user-chip">
+          <span id="employeeNameLabel" class="user-name">Employee</span>
+          <button type="button" id="signOutBtn" class="btn-signout">Sign Out</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="gateLoading" class="gate-loading">Verifying employee session...</div>
+
+  <main id="guideMain" class="main hidden">
+    <section class="hero-box">
+      <h1>Kedirectory Marketing Employee Playbook</h1>
+      <p>Follow this field guide to publish high-quality Kenyan business pages that rank on Google and convert owners into paid Kedirectory subscribers.</p>
+    </section>
+
+    <!-- 4-Step Workflow -->
+    <section class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Check Duplicates &amp; Smart Auto-Fill</h3>
+        <p>Before creating, enter the business name and Kenyan phone so Kedirectory checks if the business already exists. Use Smart Auto-Fill if the business has a website or WhatsApp/Instagram bio.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Fill Real Local Facts + Photo + Pin</h3>
+        <p>Upload 1 clear storefront/service photo (AI auto-writes the alt text), extract the Google Maps pin, and write genuine local landmarks and operating hours.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Publish Site &amp; Verify Live URL</h3>
+        <p>Click <strong>Publish Now</strong> (15-minute cooldown across the team). New pages go live on <strong>kedirectory.co.ke</strong> within 3&ndash;5 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Send 1-Tap WhatsApp Owner Pitch</h3>
+        <p>Open your Pipeline, tap <strong>WhatsApp Pitch</strong> on any unclaimed business, and send the owner their live preview link plus their free 14-day trial Claim Link.</p>
+      </div>
+    </section>
+
+    <!-- E-E-A-T Completeness Checklist -->
+    <section class="card">
+      <h2>✅ E-E-A-T Completeness Checklist (Before Clicking Create)</h2>
+      <p>Google ranks pages higher when real Kenyan local experience and trust details are present:</p>
+      <ul class="checklist">
+        <li>📞 Verified Kenyan Phone &amp; WhatsApp (07xx / 01xx / +254 format)</li>
+        <li>📍 Correct Town &amp; County (e.g., Hindi = Lamu County, Ruaka = Kiambu County)</li>
+        <li>🗺️ Exact Google Maps Coordinates extracted via Maps Link Extractor</li>
+        <li>🧭 Written Landmark Directions (e.g., "Opposite Equity Bank, 2nd floor, blue signage" &mdash; min 15 chars)</li>
+        <li>🕒 Accurate Operating Hours (Mon&ndash;Sun timings)</li>
+        <li>📝 Factual Summary Notes (real services/strengths without exaggerations &mdash; min 30 chars)</li>
+        <li>🏷️ Category-Specific Attributes loaded and ticked accurately</li>
+        <li>📸 1 Crisp Cover Photo (clear exterior/interior/product shot, max 8 MB)</li>
+      </ul>
+    </section>
+
+    <!-- 30-Second Google Maps Guide -->
+    <section class="card">
+      <h2>📍 30-Second Google Maps Pin Guide</h2>
+      <ol>
+        <li>Open <strong>Google Maps</strong> on your phone and find the exact business building (or long-press the spot to drop a red pin).</li>
+        <li>Tap <strong>Share</strong> &rarr; <strong>Copy link</strong> (looks like <code>https://maps.app.goo.gl/...</code>).</li>
+        <li>Paste that link into the <strong>Google Maps Link Extractor</strong> box on Create/Edit Page and click <strong>Extract Pin</strong>.</li>
+        <li>Confirm the Latitude and Longitude fields fill automatically (0 Google Maps API cost).</li>
+      </ol>
+    </section>
+
+    <!-- Placement & Editing Rules -->
+    <section class="card">
+      <h2>🧠 Smart Placement, Editing &amp; Limits</h2>
+      <ul>
+        <li><strong>Create Business Page vs Create Directory Hub:</strong> Use <strong>+ Create Business Page</strong> most of the time &mdash; Kedirectory automatically places the business into an existing town/category directory if one exists, or launches a clean standalone local page. Use <strong>+ Create Directory Hub</strong> only when launching a brand-new town + category hub (and always include the 1st business listing).</li>
+        <li><strong>Editing Unclaimed Pages:</strong> You can update any unclaimed page you created via <strong>Edit</strong> on your Dashboard. Phone, WhatsApp, Email, Website, Socials, Map Pin, and Cover Photo save at <strong>0 AI cost</strong>. Text edits (Name, Summary, Directions, Hours, Category fields) refresh AI copy up to <strong>3 times per page</strong>.</li>
+        <li><strong>Claimed Lock:</strong> The moment a business owner claims their page, they get a 14-day free trial and manage their own gallery, story, and bookings. Employee editing locks permanently and you receive a notification bell alert.</li>
+        <li><strong>Daily Guardrails:</strong> Maximum 25 new pages per 24 hours (60-second spacing between creations) and 25 photo uploads per hour.</li>
+      </ul>
+    </section>
+
+    <!-- WhatsApp Owner Claim Pitch Template -->
+    <section class="card">
+      <h2>💬 WhatsApp Owner Claim Pitch Template</h2>
+      <p>Your Dashboard's <strong>WhatsApp Pitch</strong> button fills this automatically with the business name, live preview link, and direct claim link. You can also copy this outreach script:</p>
+      <div id="pitchTemplateBox" class="template-box">Hello [Owner Name], I added *[Business Name]* ([Category] in [Town]) onto Kedirectory so customers searching Google in Kenya can find your phone, directions, and hours easily.
+
+Preview your page here: [Live Page URL]
+
+You can claim ownership free (includes a 14-day trial with photo gallery &amp; booking tools) using this direct link:
+[Owner Claim Link]
+
+Let me know if you'd like me to update anything before you claim it!</div>
+      <button type="button" id="copyPitchBtn" class="btn btn-outline">Copy Pitch Script</button>
+      <span id="copyPitchMsg" style="margin-left:10px; font-size:0.84rem; color:var(--green); font-weight:700;"></span>
+    </section>
+
+    <!-- Admin Helpline -->
+    <section class="support-banner">
+      <div>
+        <strong style="font-size:1rem; color:var(--navy);">Need Help from Kedirectory Admin?</strong>
+        <p style="font-size:0.88rem; color:#334155; margin-top:2px;">Report duplicate listings, stuck builds, or account issues directly to Admin.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://wa.me/254741986556" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp 0741 986 556</a>
+        <a href="tel:+254741986556" class="btn btn-blue">📞 Call 0741 986 556</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Kedirectory Marketing Employee Portal &bull; <a href="https://kedirectory.co.ke" target="_blank" rel="noopener">kedirectory.co.ke</a></span>
+      <span>Admin Helpline: <a href="https://wa.me/254741986556" target="_blank" rel="noopener">0741 986 556 (WhatsApp)</a> &bull; <a href="tel:+254741986556">Call</a></span>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK v9.23.0 Compat -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      const firebaseConfig = {
+        apiKey: "AIzaSyAhCSuSWNX3cgBf8RCzpXr8zvf6IGrJIho",
+        authDomain: "directory-engine-7a41f.firebaseapp.com",
+        projectId: "directory-engine-7a41f",
+        storageBucket: "directory-engine-7a41f.firebasestorage.app",
+        messagingSenderId: "411515509449",
+        appId: "1:411515509449:web:d148091695d5830b760b18"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+
+      document.getElementById('copyPitchBtn').addEventListener('click', async () => {
+        const text = document.getElementById('pitchTemplateBox').textContent;
+        const msgEl = document.getElementById('copyPitchMsg');
+        try {
+          await navigator.clipboard.writeText(text);
+          msgEl.textContent = 'Copied!';
+          setTimeout(() => { msgEl.textContent = ''; }, 2500);
+        } catch {
+          window.prompt('Copy Pitch Script:', text);
+        }
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', async () => {
+        await auth.signOut();
+        window.location.replace('index.html');
+      });
+
+      auth.onAuthStateChanged(async (user) => {
+        if (!user) { window.location.replace('index.html'); return; }
+        try {
+          const tok = await user.getIdTokenResult(true);
+          if (!tok || !tok.claims || tok.claims.worker !== true) {
+            await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
+          }
+          const wSnap = await db.collection('workers').doc(user.uid).get();
+          if (!wSnap.exists || wSnap.data().active !== true) {
+            await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
+          }
+          document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
+          document.getElementById('gateLoading').classList.add('hidden');
+          document.getElementById('guideMain').classList.remove('hidden');
+        } catch {
+          await auth.signOut().catch(() => {});
+          window.location.replace('index.html?reason=unauthorized');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.2 (PHASE 4C COMPLETE)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.3 (PHASE 4D COMPLETE)
 
 PROJECT OVERVIEW
 Mobile-friendly vanilla HTML/CSS/JS portal for Kedirectory's marketing team ("Employee Portal") to create directory hubs, create unclaimed business pages (via Hybrid Brain Matcher), edit unclaimed pages they created, track follow-up notes, receive claim/payment/renewal/failure notifications, share 1-tap WhatsApp owner claim pitches, and trigger debounced site builds.
@@ -37,14 +37,14 @@ TECH STACK & HOSTING CONFIGURATION
   - Cache Headers (`**/*.@(js|css)` and `**/*.html`): `Cache-Control: no-cache, no-store, must-revalidate`.
 
 SECURITY, ROLE GATE & BLOCKED FIELDS
-1. **Authentication & Instant Revocation Gate (`index.html`, `dashboard.html`, `create-page.html`, and all authenticated pages):**
+1. **Authentication & Instant Revocation Gate (`index.html`, `dashboard.html`, `create-page.html`, `edit-page.html`, `how-it-works.html`):**
    - Verifies BOTH `user.getIdTokenResult(true).claims.worker === true` AND `db.collection('workers').doc(user.uid).get()` exists with `active === true`.
    - If either fails, calls `auth.signOut()` immediately and redirects/displays a clear deactivated/unauthorized message directing the user to Admin (`0741 986 556`).
    - Supports `?reason=deactivated` and `?reason=unauthorized` redirects back to `index.html`.
    - Includes inline Forgot Password (`auth.sendPasswordResetEmail`). No self-signup exists.
    - All dynamic text rendered via `escapeHtml()` and all external links/images validated via `safeHttpUrl()` (`^https?://`).
 2. **Zero Direct Client Writes:**
-   - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`). Read-only `nicheFields` lookup is used solely to populate `<datalist>` category autocomplete suggestions.
+   - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`). Read-only `nicheFields`, `directories`, and `businesses` lookups are used solely for category autocomplete and loading existing unclaimed page data into `edit-page.html`.
 3. **Strictly Blocked Fields (NEVER render or send):**
    - Bookings (`bookings*`), multi-photo `gallery`, `ownerStory`, Wallets, Payments, `annualPriceKES`, `directoryPosition`, approvals, deletes.
 
@@ -80,6 +80,13 @@ IMPLEMENTED PAGES & FEATURES
        - **Success Card:** Shows placement (`existing_directory` vs `standalone`), live URL, Owner Claim Link, 1-tap `💬 WhatsApp Claim Pitch`, `Copy Claim Link`, and `🚀 Publish Site Now`.
      - **Mode B (`+ Create Directory Hub` -> `workerCreateDirectory`):**
        - Niche (`nicheName` + dynamic fields loader), optional `categoryTag`, `location` + auto-filled `county`, optional `subCounty`, live URL slug preview (`{nicheSlug}[-{categoryTag}]-{locationSlug}`), optional `locationDescription` (AI 2-in-1 generates if blank), single Hero Photo (`photoRole: 'hero'`, auto-generates AI alt text on upload), and toggled-ON recommended `firstListing` fields (with duplicate check, Maps extractor, dynamic `nicheSpecific`, cover photo, and strict Pre-Submit Completeness Gate on all required directory & 1st listing fields).
+4. **`edit-page.html` (Phase 4D):**
+   - Loads existing unclaimed page via `?dir={directoryId}&id={targetId}` (supports both `directories` listings and `__business__` standalone docs).
+   - **Ownership & Claim Lock Guard:** Blocks editing with `🔒 Page Claimed & Owner Managed` or `Access Restricted` screen if `ownerUid || verified === true || createdByWorkerUid !== uid` (and handles server `permission-denied` gracefully).
+   - **Smart-Diff AI Counter (`workerAiUpdateCount` / 3 max):** Shows `AI Refreshes Used: X / 3` pill (`MAX_AI_REGENS = 3`). Contact/pin/photo edits save at 0 AI refreshes; text edits (`name`, `summary`, `directions`, `hours`, `nicheSpecific`) trigger AI refresh via `workerUpdatePage` up to 3 times per page.
+   - Allows editing `name`, `phone`, `whatsapp`, `email`, `website`, `socialLinks`, `nicheSpecific`, Maps Pin Extractor (`coordinates`), `hours`, `directions`, `summary`, and single Cover Photo (`workerUploadPhoto`) with completeness validation and quick `🚀 Publish Site Now`. Town, County, Category, and URL Slug remain fixed.
+5. **`how-it-works.html` (Phase 4D):**
+   - Employee Playbook covering the 4-step workflow, E-E-A-T Completeness Checklist, 30-second Google Maps Pin Guide, Smart Placement & 3-regen Editing rules, copyable WhatsApp Owner Claim Pitch template, and direct Admin Helpline (`0741 986 556`).
 
 LIVE BACKEND CALLABLE CONTRACTS (VERIFIED 100%)
 From `functions/worker.js`:
@@ -99,7 +106,7 @@ From `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundl
 - `resolveMapLink({ url })` -> `{ success, lat, lng, suggestedName, resolvedUrl, outsideKenyaWarning }` (30/10m)
 - `extractBusinessDetails({ url, rawText, nicheFields })` -> `{ success, sourceType, blockedBySite, message, outsideKenyaWarning?, extracted: { name, nicheGuess, location, county, phone, whatsapp, email, website, hours, directions, summary, socialLinks, nicheSpecific, coordinates } }` (30/hr)
 
-FILE INVENTORY (PHASE 4C COMPLETE)
+FILE INVENTORY (PHASE 4D COMPLETE)
 C:\Users\stevehungi\Desktop\worker-dashboard\
 ├── .firebaserc — Firebase default project `directory-engine-7a41f`
 ├── .gitignore — Ignores `.firebase/`, `firebase-debug*.log`, `.DS_Store`, `*.backup`
@@ -107,10 +114,11 @@ C:\Users\stevehungi\Desktop\worker-dashboard\
 ├── index.html — Employee Sign-In + Forgot Password + dual `worker:true` claim & `workers/{uid}.active === true` session gate
 ├── dashboard.html — Employee Pipeline, WhatsApp Claim Pitch, Notes Modal, Notification Drawer & Publish Now
 ├── create-page.html — Create Business Page (Mode A) + Create Directory Hub (Mode B) with Pre-Submit Completeness Gate
-└── WORKER-KNOWLEDGE.md — This file (V1.2)
+├── edit-page.html — Edit Unclaimed Pages + Claim-Lock Protection + 3-Regen AI Counter
+├── how-it-works.html — Employee Playbook, E-E-A-T Checklist, 30s Maps Guide & WhatsApp Pitch Script
+└── WORKER-KNOWLEDGE.md — This file (V1.3)
 
-PENDING PHASES
-- Phase 4D: `edit-page.html` & `how-it-works.html`
+PENDING PHASE
 - Phase 4E: Connect live custom subdomain `employee.kedirectory.co.ke` + end-to-end verification
 
 CONTACT
