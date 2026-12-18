@@ -1,0 +1,78 @@
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.0 (PHASE 4A COMPLETE)
+
+PROJECT OVERVIEW
+Mobile-friendly vanilla HTML/CSS/JS portal for Kedirectory's marketing team ("Employee Portal") to create directory hubs, create unclaimed business pages (via Hybrid Brain Matcher), edit unclaimed pages they created, track follow-up notes, receive claim/payment/renewal/failure notifications, share 1-tap WhatsApp owner claim pitches, and trigger debounced site builds.
+- Connects to Firebase project: `directory-engine-7a41f`
+- Shared Ecosystem URLs:
+  - Public Engine (Astro SSG): `https://kedirectory.co.ke`
+  - Owner Dashboard: `https://owners.kedirectory.co.ke`
+  - Admin Dashboard: `https://admin-dashboard-dc821.web.app`
+  - Employee Portal Staging Hosting URL: `https://workers-kedirectory.web.app`
+  - Planned Live Custom Subdomain (Phase 4E): `https://employee.kedirectory.co.ke`
+
+CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
+- **Visual UI Branding:** All human-facing text uses **"Employee"** (`Employee Portal`, `Employee Sign In`, `Employee Dashboard`, `Employee accounts are provisioned by Kedirectory Admin`), never "Worker".
+- **Backend & Database Compatibility (100% Untouched):** All backend Cloud Functions (`worker*`), Firestore collections (`workers`, `workerNotes`, `workerNotifications`, `workerRateLimits`), custom claim (`worker: true`), and `directories.workerUids` / `createdByWorkerUid` remain unchanged so zero backend edits or data migrations are needed.
+
+TECH STACK & HOSTING CONFIGURATION
+- Frontend: Single-page vanilla HTML/CSS/JS + Firebase JS SDK **v9.23.0 compat** (`firebase-app-compat.js`, `firebase-auth-compat.js`, `firebase-firestore-compat.js`, `firebase-functions-compat.js` as needed)
+- Firebase Project Config (`directory-engine-7a41f`):
+  - `apiKey`: `AIzaSyAhCSuSWNX3cgBf8RCzpXr8zvf6IGrJIho`
+  - `authDomain`: `directory-engine-7a41f.firebaseapp.com`
+  - `projectId`: `directory-engine-7a41f`
+  - `storageBucket`: `directory-engine-7a41f.firebasestorage.app`
+  - `messagingSenderId`: `411515509449`
+  - `appId`: `1:411515509449:web:d148091695d5830b760b18`
+- Visual Design Tokens:
+  - KE badge: `#0066cc` (`--blue`), hover `#0052a3`
+  - Primary Navy: `#0f172a` (`--navy`)
+  - Primary Accent / CTA: `#ea580c` (`--orange`), hover `#c2410c`
+  - Page Background: `#f8fafc` (`--bg`), Card Background: `#ffffff`
+  - Footer: `#0f172a` navy footer with Admin Helpline `0741 986 556` (WhatsApp `https://wa.me/254741986556` & Call `tel:+254741986556`)
+- Hosting Site (`firebase.json` & `.firebaserc`):
+  - `.firebaserc`: `projects.default = "directory-engine-7a41f"`
+  - `firebase.json`: `"site": "workers-kedirectory"`, `"public": "."`, ignores `firebase.json`, `**/.*`, `**/node_modules/**`, `*.md`.
+  - Security Headers (`**`): `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`.
+  - Cache Headers (`**/*.@(js|css)` and `**/*.html`): `Cache-Control: no-cache, no-store, must-revalidate`.
+
+SECURITY, ROLE GATE & BLOCKED FIELDS
+1. **Authentication & Instant Revocation Gate (`index.html` & all authenticated pages):**
+   - Verifies BOTH `user.getIdTokenResult(true).claims.worker === true` AND `db.collection('workers').doc(user.uid).get()` exists with `active === true`.
+   - If either fails, calls `auth.signOut()` immediately and displays a clear deactivated/unauthorized message directing the user to Admin (`0741 986 556`).
+   - Supports `?reason=deactivated` and `?reason=unauthorized` redirects back to `index.html`.
+   - Includes inline Forgot Password (`auth.sendPasswordResetEmail`). No self-signup exists.
+2. **Zero Direct Client Writes:**
+   - All creates, edits, image uploads, notes, notification reads, and publish triggers go exclusively through Cloud Functions (`functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, `functions/ai-bundles.js`).
+3. **Strictly Blocked Fields (NEVER render or send):**
+   - Bookings (`bookings*`), multi-photo `gallery`, `ownerStory`, Wallets, Payments, `annualPriceKES`, `directoryPosition`, approvals, deletes.
+
+LIVE BACKEND CALLABLE CONTRACTS (FROM `functions/worker.js`)
+- `workerResolveNiche({ nicheName | nicheSlug })` -> `{ success, isNew, matchType, nicheSlug, nicheName, fields, warnings? }`
+- `workerUploadPhoto({ imageBase64, businessName, niche, photoRole: 'cover'|'hero' })` -> `{ success, url, altText }` (max 8 MB, resized to 1400px WebP in `kedirectory-images`, 25/hr cap)
+- `workerCreateBusinessPage({ name, nicheName, nicheSlug, location, county, phone, whatsapp, email, website, summary, directions, hours, coordinates, socialLinks, nicheSpecific, thumbnail, thumbnailAlt })` -> `{ success, placement: 'existing_directory'|'standalone', targetType, directoryId, targetId, slug, url, fullUrl, claimUrl }` (60s cooldown, 25/day cap; Hindi = Lamu County; min lengths: name >= 2, summary >= 30, directions >= 15, hours required)
+- `workerCreateDirectory({ nicheName, location, county, subCounty, categoryTag, heroImage, heroImageAlt, locationDescription, firstListing? })` -> `{ success, directoryId, url, fullUrl, firstListing }`
+- `workerUpdatePage({ directoryId, targetId, updates })` -> `{ success, aiRegenerated }` (only unclaimed `ownerUid == null && verified !== true` pages created by caller; smart-diff AI capped at 3 regens via `workerAiUpdateCount`)
+- `workerGetMyPipeline()` -> `{ success, counters: { created, unclaimed, claimed, live, paid, renewalDue }, items: [{ targetType, directoryId, targetId, slug, name, nicheSlug, nicheDisplay, locationDisplay, phoneDisplay, whatsapp, thumbnail, url, claimUrl, claimed, paid, standingStatus, liveOnSite, canEdit, createdAt, lastEditedAt }], lastDeployedAt }`
+- `workerTriggerPublish()` -> `{ success, queuedAlready, message }` (15-min per-worker & global debounce)
+- `workerAddNote({ targetType: 'directory'|'listing'|'business', directoryId, targetId, note })` -> `{ success, noteId, createdAt }` (note <= 1000 chars)
+- `workerListNotes({ targetId? })` -> `{ success, notes }`
+- `workerListNotifications()` -> `{ success, notifications, unreadCount }` (types: `page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed`)
+- `workerMarkNotificationRead({ notificationId?, markAll? })` -> `{ success, updated? }`
+- Shared Callables (verified before Phase 4C UI): `checkBusinessDuplicate`, `resolveMapLink`, `extractBusinessDetails`
+
+FILE INVENTORY (PHASE 4A COMPLETE)
+C:\Users\stevehungi\Desktop\worker-dashboard\
+├── .firebaserc — Firebase default project `directory-engine-7a41f`
+├── firebase.json — Hosting config for `workers-kedirectory` with security & no-cache headers
+├── index.html — Employee Sign-In + Forgot Password + dual `worker:true` claim & `workers/{uid}.active === true` session gate
+└── WORKER-KNOWLEDGE.md — This file (V1.0)
+
+PENDING PHASES
+- Phase 4B: `dashboard.html` (Pipeline, Notes, Notifications, WhatsApp Claim Pitch, Publish)
+- Phase 4C: `create-page.html` (Create Business Page + Create Directory + Smart Auto-Fill + Duplicate Check + Dynamic Niche Fields + Maps Extractor + Cover Photo Upload)
+- Phase 4D: `edit-page.html` & `how-it-works.html`
+- Phase 4E: Connect live custom subdomain `employee.kedirectory.co.ke` + end-to-end verification
+
+CONTACT
+Admin WhatsApp / Helpline: 0741 986 556
+Email: stevemacharia356@gmail.com
