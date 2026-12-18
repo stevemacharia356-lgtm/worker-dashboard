@@ -607,6 +607,14 @@
       const fnResolveMapLink = functions.httpsCallable('resolveMapLink');
       const fnExtractDetails = functions.httpsCallable('extractBusinessDetails');
 
+      let workerUnsub = null;
+      function stopWorkerWatcher() {
+        if (workerUnsub) {
+          workerUnsub();
+          workerUnsub = null;
+        }
+      }
+
       const COUNTIES_47 = [
         "Baringo County","Bomet County","Bungoma County","Busia County","Elgeyo-Marakwet County",
         "Embu County","Garissa County","Homa Bay County","Isiolo County","Kajiado County",
@@ -660,6 +668,16 @@
         return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       }
       function safeHttpUrl(u) { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+      function isValidOptionalHttpUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return true;
+        try {
+          const u = new URL(s);
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
       function slugify(s) { return String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
 
       function isValidKenyaPhone(raw) {
@@ -1141,7 +1159,7 @@
         });
       }
 
-      // Submit Business Page (Mode A) with Strict Completeness Gate
+      // Submit Business Page (Mode A) with Strict Completeness + URL Gate
       document.getElementById('createBusinessForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         globalAlert.className = 'alert';
@@ -1157,6 +1175,10 @@
         const dirVal = document.getElementById('bizDirections').value.trim();
         const sumVal = document.getElementById('bizSummary').value.trim();
         const emailVal = document.getElementById('bizEmail').value.trim();
+        const websiteVal = document.getElementById('bizWebsite').value.trim();
+        const fbVal = document.getElementById('bizFb').value.trim();
+        const igVal = document.getElementById('bizIg').value.trim();
+        const xVal = document.getElementById('bizX').value.trim();
         const lat = Number(document.getElementById('bizLat').value);
         const lng = Number(document.getElementById('bizLng').value);
         const coverUrlVal = document.getElementById('bizCoverUrl').value.trim();
@@ -1168,13 +1190,16 @@
         if (!countyVal) errors.push({ id: 'bizCounty', msg: 'County must be selected.' });
         if (nicheVal.length < 2) errors.push({ id: 'bizNiche', msg: 'Business Niche / Category (at least 2 characters).' });
         if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) errors.push({ id: 'bizEmail', msg: 'Business Email is not valid (or leave it blank).' });
+        if (!isValidOptionalHttpUrl(websiteVal)) errors.push({ id: 'bizWebsite', msg: 'Website URL must start with https:// or http:// (or leave blank).' });
+        if (!isValidOptionalHttpUrl(fbVal)) errors.push({ id: 'bizFb', msg: 'Facebook URL must start with https:// or http://.' });
+        if (!isValidOptionalHttpUrl(igVal)) errors.push({ id: 'bizIg', msg: 'Instagram URL must start with https:// or http://.' });
+        if (!isValidOptionalHttpUrl(xVal)) errors.push({ id: 'bizX', msg: 'X (Twitter) URL must start with https:// or http://.' });
         if (!hoursVal) errors.push({ id: 'bizHours', msg: 'Operating Hours are required.' });
         if (dirVal.length < 15) errors.push({ id: 'bizDirections', msg: `Written Directions must be at least 15 characters (currently ${dirVal.length}).` });
         if (sumVal.length < 30) errors.push({ id: 'bizSummary', msg: `Factual Business Notes / Summary must be at least 30 characters (currently ${sumVal.length}).` });
 
         if (!showValidationErrors(errors)) return;
 
-        // Soft completeness confirmation for missing Cover Photo or Map Coordinates
         const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0);
         const missingRecommended = [];
         if (!coverUrlVal) missingRecommended.push('Business Cover Photo');
@@ -1195,15 +1220,15 @@
           phone: phoneVal,
           whatsapp: document.getElementById('bizWhatsapp').value.trim(),
           email: emailVal,
-          website: document.getElementById('bizWebsite').value.trim(),
+          website: websiteVal,
           summary: sumVal,
           directions: dirVal,
           hours: hoursVal,
           coordinates: hasCoords ? { lat, lng } : null,
           socialLinks: {
-            facebook: document.getElementById('bizFb').value.trim(),
-            instagram: document.getElementById('bizIg').value.trim(),
-            twitter: document.getElementById('bizX').value.trim()
+            facebook: fbVal,
+            instagram: igVal,
+            twitter: xVal
           },
           nicheSpecific: collectNicheFields(document.getElementById('bizNicheFieldsContainer')),
           thumbnail: coverUrlVal,
@@ -1281,7 +1306,7 @@
         });
       });
 
-      // Submit Directory Hub (Mode B) with Strict Completeness Gate
+      // Submit Directory Hub (Mode B) with Strict Completeness + URL Gate
       document.getElementById('createDirectoryForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         globalAlert.className = 'alert';
@@ -1302,6 +1327,10 @@
           const flName = document.getElementById('flName').value.trim();
           const flPhone = document.getElementById('flPhone').value.trim();
           const flEmail = document.getElementById('flEmail').value.trim();
+          const flWebsite = document.getElementById('flWebsite').value.trim();
+          const flFb = document.getElementById('flFb').value.trim();
+          const flIg = document.getElementById('flIg').value.trim();
+          const flX = document.getElementById('flX').value.trim();
           const flHours = document.getElementById('flHours').value.trim();
           const flDirections = document.getElementById('flDirections').value.trim();
           const flSummary = document.getElementById('flSummary').value.trim();
@@ -1311,6 +1340,10 @@
           if (flName.length < 2) errors.push({ id: 'flName', msg: '1st Listing: Business Name (at least 2 characters).' });
           if (!isValidKenyaPhone(flPhone)) errors.push({ id: 'flPhone', msg: '1st Listing: Valid Kenyan Phone (07xx, 01xx, or +254...).' });
           if (flEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(flEmail)) errors.push({ id: 'flEmail', msg: '1st Listing: Email is not valid (or leave blank).' });
+          if (!isValidOptionalHttpUrl(flWebsite)) errors.push({ id: 'flWebsite', msg: '1st Listing: Website URL must start with https:// or http://.' });
+          if (!isValidOptionalHttpUrl(flFb)) errors.push({ id: 'flFb', msg: '1st Listing: Facebook URL must start with https:// or http://.' });
+          if (!isValidOptionalHttpUrl(flIg)) errors.push({ id: 'flIg', msg: '1st Listing: Instagram URL must start with https:// or http://.' });
+          if (!isValidOptionalHttpUrl(flX)) errors.push({ id: 'flX', msg: '1st Listing: X URL must start with https:// or http://.' });
           if (!flHours) errors.push({ id: 'flHours', msg: '1st Listing: Operating Hours are required.' });
           if (flDirections.length < 15) errors.push({ id: 'flDirections', msg: `1st Listing: Written Directions must be at least 15 characters (currently ${flDirections.length}).` });
           if (flSummary.length < 30) errors.push({ id: 'flSummary', msg: `1st Listing: Short Summary must be at least 30 characters (currently ${flSummary.length}).` });
@@ -1320,15 +1353,15 @@
             phone: flPhone,
             whatsapp: document.getElementById('flWhatsapp').value.trim(),
             email: flEmail,
-            website: document.getElementById('flWebsite').value.trim(),
+            website: flWebsite,
             hours: flHours,
             directions: flDirections,
             summary: flSummary,
             coordinates: (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) ? { lat, lng } : null,
             socialLinks: {
-              facebook: document.getElementById('flFb').value.trim(),
-              instagram: document.getElementById('flIg').value.trim(),
-              twitter: document.getElementById('flX').value.trim()
+              facebook: flFb,
+              instagram: flIg,
+              twitter: flX
             },
             nicheSpecific: collectNicheFields(document.getElementById('dirNicheFieldsContainer')),
             thumbnail: document.getElementById('flCoverUrl').value.trim(),
@@ -1405,28 +1438,40 @@
         } catch {}
       }
 
-      // Sign Out & Active Employee Gate
       document.getElementById('signOutBtn').addEventListener('click', async () => {
+        stopWorkerWatcher();
         await auth.signOut();
         window.location.replace('index.html');
       });
 
       auth.onAuthStateChanged(async (user) => {
+        stopWorkerWatcher();
         if (!user) { window.location.replace('index.html'); return; }
         try {
           const tok = await user.getIdTokenResult(true);
           if (!tok || !tok.claims || tok.claims.worker !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
           }
-          const wSnap = await db.collection('workers').doc(user.uid).get();
+          const wRef = db.collection('workers').doc(user.uid);
+          const wSnap = await wRef.get();
           if (!wSnap.exists || wSnap.data().active !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
           }
           document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
           document.getElementById('gateLoading').classList.add('hidden');
           document.getElementById('createMain').classList.remove('hidden');
+
+          workerUnsub = wRef.onSnapshot(async (snap) => {
+            if (!snap.exists || snap.data().active !== true) {
+              stopWorkerWatcher();
+              await auth.signOut().catch(() => {});
+              window.location.replace('index.html?reason=deactivated');
+            }
+          }, () => {});
+
           loadNicheSuggestions();
         } catch {
+          stopWorkerWatcher();
           await auth.signOut().catch(() => {});
           window.location.replace('index.html?reason=unauthorized');
         }

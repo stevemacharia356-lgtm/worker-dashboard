@@ -356,11 +356,29 @@
       let currentRecord = null;
       let currentNicheContext = { nicheSlug: '', nicheDisplay: '', locationDisplay: '' };
       let currentAiCount = 0;
+      let workerUnsub = null;
+
+      function stopWorkerWatcher() {
+        if (workerUnsub) {
+          workerUnsub();
+          workerUnsub = null;
+        }
+      }
 
       function escapeHtml(str) {
         return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
       }
       function safeHttpUrl(u) { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+      function isValidOptionalHttpUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return true;
+        try {
+          const u = new URL(s);
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
       function isValidKenyaPhone(raw) {
         const cleaned = String(raw || '').replace(/[\s\-().]/g, '');
         return /^(?:\+?254|0)[17]\d{8}$/.test(cleaned);
@@ -512,7 +530,6 @@
         }
       });
 
-      // Single Photo Upload
       document.getElementById('editCoverFile').addEventListener('change', async (e) => {
         const fileEl = e.target;
         const file = fileEl.files && fileEl.files[0];
@@ -555,7 +572,6 @@
         document.getElementById('editSummaryCount').textContent = `(${e.target.value.length} / 500, min 30)`;
       });
 
-      // Save Updates
       document.getElementById('editPageForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         statusAlert.className = 'alert';
@@ -564,6 +580,10 @@
         const name = document.getElementById('editName').value.trim();
         const phone = document.getElementById('editPhone').value.trim();
         const email = document.getElementById('editEmail').value.trim();
+        const website = document.getElementById('editWebsite').value.trim();
+        const fb = document.getElementById('editFb').value.trim();
+        const ig = document.getElementById('editIg').value.trim();
+        const x = document.getElementById('editX').value.trim();
         const hours = document.getElementById('editHours').value.trim();
         const directions = document.getElementById('editDirections').value.trim();
         const summary = document.getElementById('editSummary').value.trim();
@@ -572,6 +592,10 @@
         if (name.length < 2) errors.push({ id: 'editName', msg: 'Business Name must be at least 2 characters.' });
         if (!isValidKenyaPhone(phone)) errors.push({ id: 'editPhone', msg: 'Valid Kenyan Phone (07xx, 01xx, or +254...) is required.' });
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push({ id: 'editEmail', msg: 'Enter a valid email or leave blank.' });
+        if (!isValidOptionalHttpUrl(website)) errors.push({ id: 'editWebsite', msg: 'Website URL must start with https:// or http:// (or leave blank).' });
+        if (!isValidOptionalHttpUrl(fb)) errors.push({ id: 'editFb', msg: 'Facebook URL must start with https:// or http://.' });
+        if (!isValidOptionalHttpUrl(ig)) errors.push({ id: 'editIg', msg: 'Instagram URL must start with https:// or http://.' });
+        if (!isValidOptionalHttpUrl(x)) errors.push({ id: 'editX', msg: 'X (Twitter) URL must start with https:// or http://.' });
         if (!hours) errors.push({ id: 'editHours', msg: 'Operating Hours are required.' });
         if (directions.length < 15) errors.push({ id: 'editDirections', msg: `Written Directions must be at least 15 characters (currently ${directions.length}).` });
         if (summary.length < 30) errors.push({ id: 'editSummary', msg: `Summary must be at least 30 characters (currently ${summary.length}).` });
@@ -592,14 +616,14 @@
           phone,
           whatsapp: document.getElementById('editWhatsapp').value.trim(),
           email,
-          website: document.getElementById('editWebsite').value.trim(),
+          website,
           hours,
           directions,
           summary,
           socialLinks: {
-            facebook: document.getElementById('editFb').value.trim(),
-            instagram: document.getElementById('editIg').value.trim(),
-            twitter: document.getElementById('editX').value.trim()
+            facebook: fb,
+            instagram: ig,
+            twitter: x
           },
           nicheSpecific: collectNicheFields(),
           thumbnail: document.getElementById('editCoverUrl').value.trim(),
@@ -740,7 +764,6 @@
           prev.classList.add('show');
         }
 
-        // Load niche fields
         if (currentNicheContext.nicheSlug) {
           try {
             const nfSnap = await db.collection('nicheFields').doc(currentNicheContext.nicheSlug).get();
@@ -755,25 +778,38 @@
       }
 
       document.getElementById('signOutBtn').addEventListener('click', async () => {
+        stopWorkerWatcher();
         await auth.signOut();
         window.location.replace('index.html');
       });
 
       auth.onAuthStateChanged(async (user) => {
+        stopWorkerWatcher();
         if (!user) { window.location.replace('index.html'); return; }
         try {
           const tok = await user.getIdTokenResult(true);
           if (!tok || !tok.claims || tok.claims.worker !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
           }
-          const wSnap = await db.collection('workers').doc(user.uid).get();
+          const wRef = db.collection('workers').doc(user.uid);
+          const wSnap = await wRef.get();
           if (!wSnap.exists || wSnap.data().active !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
           }
           document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
+
+          workerUnsub = wRef.onSnapshot(async (snap) => {
+            if (!snap.exists || snap.data().active !== true) {
+              stopWorkerWatcher();
+              await auth.signOut().catch(() => {});
+              window.location.replace('index.html?reason=deactivated');
+            }
+          }, () => {});
+
           await loadPageForEditing(user.uid);
         } catch (err) {
           console.error('Edit page load error:', err);
+          stopWorkerWatcher();
           await auth.signOut().catch(() => {});
           window.location.replace('index.html?reason=unauthorized');
         }

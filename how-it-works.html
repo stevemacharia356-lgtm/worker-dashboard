@@ -149,7 +149,6 @@
       <p>Follow this field guide to publish high-quality Kenyan business pages that rank on Google and convert owners into paid Kedirectory subscribers.</p>
     </section>
 
-    <!-- 4-Step Workflow -->
     <section class="steps-grid">
       <div class="step-card">
         <div class="step-num">1</div>
@@ -173,7 +172,6 @@
       </div>
     </section>
 
-    <!-- E-E-A-T Completeness Checklist -->
     <section class="card">
       <h2>✅ E-E-A-T Completeness Checklist (Before Clicking Create)</h2>
       <p>Google ranks pages higher when real Kenyan local experience and trust details are present:</p>
@@ -189,7 +187,6 @@
       </ul>
     </section>
 
-    <!-- 30-Second Google Maps Guide -->
     <section class="card">
       <h2>📍 30-Second Google Maps Pin Guide</h2>
       <ol>
@@ -200,7 +197,6 @@
       </ol>
     </section>
 
-    <!-- Placement & Editing Rules -->
     <section class="card">
       <h2>🧠 Smart Placement, Editing &amp; Limits</h2>
       <ul>
@@ -211,7 +207,6 @@
       </ul>
     </section>
 
-    <!-- WhatsApp Owner Claim Pitch Template -->
     <section class="card">
       <h2>💬 WhatsApp Owner Claim Pitch Template</h2>
       <p>Your Dashboard's <strong>WhatsApp Pitch</strong> button fills this automatically with the business name, live preview link, and direct claim link. You can also copy this outreach script:</p>
@@ -227,7 +222,6 @@ Let me know if you'd like me to update anything before you claim it!</div>
       <span id="copyPitchMsg" style="margin-left:10px; font-size:0.84rem; color:var(--green); font-weight:700;"></span>
     </section>
 
-    <!-- Admin Helpline -->
     <section class="support-banner">
       <div>
         <strong style="font-size:1rem; color:var(--navy);">Need Help from Kedirectory Admin?</strong>
@@ -267,6 +261,14 @@ Let me know if you'd like me to update anything before you claim it!</div>
       const auth = firebase.auth();
       const db = firebase.firestore();
 
+      let workerUnsub = null;
+      function stopWorkerWatcher() {
+        if (workerUnsub) {
+          workerUnsub();
+          workerUnsub = null;
+        }
+      }
+
       document.getElementById('copyPitchBtn').addEventListener('click', async () => {
         const text = document.getElementById('pitchTemplateBox').textContent;
         const msgEl = document.getElementById('copyPitchMsg');
@@ -280,25 +282,37 @@ Let me know if you'd like me to update anything before you claim it!</div>
       });
 
       document.getElementById('signOutBtn').addEventListener('click', async () => {
+        stopWorkerWatcher();
         await auth.signOut();
         window.location.replace('index.html');
       });
 
       auth.onAuthStateChanged(async (user) => {
+        stopWorkerWatcher();
         if (!user) { window.location.replace('index.html'); return; }
         try {
           const tok = await user.getIdTokenResult(true);
           if (!tok || !tok.claims || tok.claims.worker !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
           }
-          const wSnap = await db.collection('workers').doc(user.uid).get();
+          const wRef = db.collection('workers').doc(user.uid);
+          const wSnap = await wRef.get();
           if (!wSnap.exists || wSnap.data().active !== true) {
             await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
           }
           document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
           document.getElementById('gateLoading').classList.add('hidden');
           document.getElementById('guideMain').classList.remove('hidden');
+
+          workerUnsub = wRef.onSnapshot(async (snap) => {
+            if (!snap.exists || snap.data().active !== true) {
+              stopWorkerWatcher();
+              await auth.signOut().catch(() => {});
+              window.location.replace('index.html?reason=deactivated');
+            }
+          }, () => {});
         } catch {
+          stopWorkerWatcher();
           await auth.signOut().catch(() => {});
           window.location.replace('index.html?reason=unauthorized');
         }

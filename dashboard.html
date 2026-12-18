@@ -844,7 +844,6 @@
       const db = firebase.firestore();
       const functions = firebase.functions();
 
-      // Callables (backend names remain worker* untouched)
       const fnGetPipeline = functions.httpsCallable('workerGetMyPipeline');
       const fnTriggerPublish = functions.httpsCallable('workerTriggerPublish');
       const fnAddNote = functions.httpsCallable('workerAddNote');
@@ -886,6 +885,14 @@
       let activeFilter = 'all';
       let currentNoteTarget = null;
       let notificationsCache = [];
+      let workerUnsub = null;
+
+      function stopWorkerWatcher() {
+        if (workerUnsub) {
+          workerUnsub();
+          workerUnsub = null;
+        }
+      }
 
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -1068,7 +1075,6 @@
         }).join('');
       }
 
-      // Event Delegation for Copy Claim Link & Notes buttons
       pipelineList.addEventListener('click', async (e) => {
         const copyBtn = e.target.closest('.js-copy-claim');
         if (copyBtn) {
@@ -1117,6 +1123,7 @@
         } catch (err) {
           console.error('Pipeline load error:', err);
           if (err.code === 'permission-denied' || err.code === 'unauthenticated') {
+            stopWorkerWatcher();
             await auth.signOut().catch(() => {});
             window.location.replace('index.html?reason=deactivated');
             return;
@@ -1133,7 +1140,6 @@
         loadNotifications();
       });
 
-      // Publish Now (15-min debounce handled server-side)
       publishNowBtn.addEventListener('click', async () => {
         publishNowBtn.disabled = true;
         publishNowBtn.textContent = 'Triggering build...';
@@ -1150,7 +1156,6 @@
         }
       });
 
-      // Notifications
       function formatNotifLabel(type) {
         if (type === 'page_claimed') return 'Page Claimed';
         if (type === 'page_paid') return 'Subscription Paid';
@@ -1231,7 +1236,6 @@
         }
       });
 
-      // Follow-Up Notes Modal
       async function loadNotesForTarget(targetId) {
         notesListContainer.innerHTML = '<p style="color:#64748b; font-size:0.86rem;">Loading notes...</p>';
         try {
@@ -1299,14 +1303,15 @@
         }
       });
 
-      // Sign Out
       signOutBtn.addEventListener('click', async () => {
+        stopWorkerWatcher();
         await auth.signOut();
         window.location.replace('index.html');
       });
 
-      // Auth & Active Employee Gate
+      // Auth, Active Employee Gate & Real-Time Revocation Watcher
       auth.onAuthStateChanged(async (user) => {
+        stopWorkerWatcher();
         if (!user) {
           window.location.replace('index.html');
           return;
@@ -1320,7 +1325,8 @@
             return;
           }
 
-          const workerSnap = await db.collection('workers').doc(user.uid).get();
+          const workerRef = db.collection('workers').doc(user.uid);
+          const workerSnap = await workerRef.get();
           if (!workerSnap.exists || workerSnap.data().active !== true) {
             await auth.signOut();
             window.location.replace('index.html?reason=deactivated');
@@ -1333,9 +1339,19 @@
           gateLoading.classList.add('hidden');
           dashboardMain.classList.remove('hidden');
 
+          // Instant open-tab revocation if Admin deactivates account
+          workerUnsub = workerRef.onSnapshot(async (snap) => {
+            if (!snap.exists || snap.data().active !== true) {
+              stopWorkerWatcher();
+              await auth.signOut().catch(() => {});
+              window.location.replace('index.html?reason=deactivated');
+            }
+          }, () => {});
+
           await Promise.all([loadPipeline(), loadNotifications()]);
         } catch (err) {
           console.error('Dashboard auth gate error:', err);
+          stopWorkerWatcher();
           await auth.signOut().catch(() => {});
           window.location.replace('index.html?reason=unauthorized');
         }
