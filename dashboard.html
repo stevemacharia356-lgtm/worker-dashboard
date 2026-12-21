@@ -32,6 +32,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -226,7 +227,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .hero-bar h1 {
@@ -248,6 +249,33 @@
       align-items: center;
       gap: 10px;
     }
+
+    /* View Tabs (Pipeline vs Work Health & Analytics) */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .view-tabs::-webkit-scrollbar { display: none; }
+
+    .view-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-tab-btn:hover { background: #e2e8f0; color: var(--navy); }
+    .view-tab-btn.active { background: var(--navy); color: #ffffff; }
 
     .btn {
       display: inline-flex;
@@ -473,6 +501,8 @@
     .badge-live { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .badge-pending-build { background: var(--amber-bg); color: #b45309; border-color: var(--amber-border); }
     .badge-type { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .badge-perf { background: #eff6ff; color: #0066cc; border-color: #bfdbfe; }
+    .badge-lead { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
 
     .page-actions {
       display: flex;
@@ -496,6 +526,144 @@
       border: 1px solid var(--border);
       padding: 6px 10px;
       border-radius: 8px;
+    }
+
+    /* Work Health & Analytics Styles (Phase 5E) */
+    .emp-an-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .emp-range-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .emp-range-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .emp-range-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+    .emp-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .emp-kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .emp-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .emp-kpi-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 3px 0;
+    }
+    .emp-kpi-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .emp-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .emp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .emp-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .emp-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+    }
+    .emp-stat-row:last-child { border-bottom: none; }
+    .emp-bars { display: flex; flex-direction: column; gap: 9px; }
+    .emp-bar-head { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 3px; }
+    .emp-bar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .emp-bar-fill { height: 100%; border-radius: 999px; }
+    .emp-chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .emp-chart-tip { font-size: 0.78rem; font-weight: 600; color: var(--blue); background: var(--blue-bg); padding: 3px 10px; border-radius: 999px; }
+    .emp-perf-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .emp-perf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .emp-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .emp-metric-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .emp-metric-chip strong { display: block; font-size: 0.94rem; color: var(--navy); line-height: 1.2; }
+    .emp-metric-chip span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .emp-metric-chip.lead { background: #fff7ed; border-color: #fed7aa; }
+    .emp-metric-chip.lead strong { color: var(--orange-dark); }
+    .emp-tips-line { font-size: 0.8rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; padding: 6px 10px; border-radius: 8px; }
+
+    @media (max-width: 820px) {
+      .emp-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .emp-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 400px) {
+      .emp-kpi-grid { grid-template-columns: 1fr; }
     }
 
     .empty-state {
@@ -736,50 +904,65 @@
       <button type="button" id="toastCloseBtn" class="modal-close" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- 6 Pipeline Counters -->
-    <section class="stats-grid" aria-label="Pipeline Summary">
-      <button type="button" class="stat-card active-stat" data-filter="all">
-        <div class="stat-label">Created</div>
-        <div class="stat-value" id="statCreated">0</div>
-      </button>
-      <button type="button" class="stat-card" data-filter="unclaimed">
-        <div class="stat-label">Unclaimed</div>
-        <div class="stat-value" id="statUnclaimed">0</div>
-      </button>
-      <button type="button" class="stat-card" data-filter="claimed">
-        <div class="stat-label">Claimed</div>
-        <div class="stat-value" id="statClaimed">0</div>
-      </button>
-      <button type="button" class="stat-card" data-filter="live">
-        <div class="stat-label">Live on Site</div>
-        <div class="stat-value" id="statLive">0</div>
-      </button>
-      <button type="button" class="stat-card" data-filter="paid">
-        <div class="stat-label">Paid</div>
-        <div class="stat-value" id="statPaid">0</div>
-      </button>
-      <button type="button" class="stat-card" data-filter="renewal_due">
-        <div class="stat-label">Renewal Due</div>
-        <div class="stat-value" id="statRenewalDue">0</div>
-      </button>
-    </section>
+    <div class="view-tabs" role="tablist">
+      <button type="button" id="tabBtnPipeline" class="view-tab-btn active" role="tab" aria-selected="true">📋 My Pipeline</button>
+      <button type="button" id="tabBtnAnalytics" class="view-tab-btn" role="tab" aria-selected="false">📊 Work Health &amp; Page Performance</button>
+    </div>
 
-    <!-- Search & Filter Toolbar -->
-    <section class="toolbar">
-      <input type="search" id="searchInput" class="search-input" placeholder="Search by business name, town, niche, or phone..." />
-      <div class="filter-pills" id="filterPills">
-        <button type="button" class="filter-pill active" data-filter="all">All</button>
-        <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
-        <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
-        <button type="button" class="filter-pill" data-filter="live">Live</button>
-        <button type="button" class="filter-pill" data-filter="pending_build">Pending Build</button>
-        <button type="button" class="filter-pill" data-filter="paid">Paid</button>
-        <button type="button" class="filter-pill" data-filter="renewal_due">Renewal Due</button>
+    <div id="pipelineView">
+      <!-- 6 Pipeline Counters -->
+      <section class="stats-grid" aria-label="Pipeline Summary">
+        <button type="button" class="stat-card active-stat" data-filter="all">
+          <div class="stat-label">Created</div>
+          <div class="stat-value" id="statCreated">0</div>
+        </button>
+        <button type="button" class="stat-card" data-filter="unclaimed">
+          <div class="stat-label">Unclaimed</div>
+          <div class="stat-value" id="statUnclaimed">0</div>
+        </button>
+        <button type="button" class="stat-card" data-filter="claimed">
+          <div class="stat-label">Claimed</div>
+          <div class="stat-value" id="statClaimed">0</div>
+        </button>
+        <button type="button" class="stat-card" data-filter="live">
+          <div class="stat-label">Live on Site</div>
+          <div class="stat-value" id="statLive">0</div>
+        </button>
+        <button type="button" class="stat-card" data-filter="paid">
+          <div class="stat-label">Paid</div>
+          <div class="stat-value" id="statPaid">0</div>
+        </button>
+        <button type="button" class="stat-card" data-filter="renewal_due">
+          <div class="stat-label">Renewal Due</div>
+          <div class="stat-value" id="statRenewalDue">0</div>
+        </button>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <section class="toolbar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search by business name, town, niche, or phone..." />
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="unclaimed">Unclaimed</button>
+          <button type="button" class="filter-pill" data-filter="claimed">Claimed</button>
+          <button type="button" class="filter-pill" data-filter="live">Live</button>
+          <button type="button" class="filter-pill" data-filter="pending_build">Pending Build</button>
+          <button type="button" class="filter-pill" data-filter="paid">Paid</button>
+          <button type="button" class="filter-pill" data-filter="renewal_due">Renewal Due</button>
+        </div>
+      </section>
+
+      <!-- Pipeline Cards -->
+      <section id="pipelineList" class="pipeline-list"></section>
+    </div>
+
+    <div id="analyticsView" class="hidden">
+      <div id="empAnalyticsContainer">
+        <div class="emp-card" style="text-align:center; color:#64748b; padding:32px 16px;">
+          Loading your Work Health &amp; Page Performance analytics...
+        </div>
       </div>
-    </section>
-
-    <!-- Pipeline Cards -->
-    <section id="pipelineList" class="pipeline-list"></section>
+    </div>
   </main>
 
   <!-- Notifications Slide-Over Drawer -->
@@ -827,8 +1010,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
-
-  <script>
+<script>
     (function () {
       const firebaseConfig = {
         apiKey: "AIzaSyAhCSuSWNX3cgBf8RCzpXr8zvf6IGrJIho",
@@ -845,6 +1027,7 @@
       const functions = firebase.functions();
 
       const fnGetPipeline = functions.httpsCallable('workerGetMyPipeline');
+      const fnGetAnalytics = functions.httpsCallable('workerGetAnalytics');
       const fnTriggerPublish = functions.httpsCallable('workerTriggerPublish');
       const fnAddNote = functions.httpsCallable('workerAddNote');
       const fnListNotes = functions.httpsCallable('workerListNotes');
@@ -862,6 +1045,12 @@
       const toastBanner = document.getElementById('toastBanner');
       const toastText = document.getElementById('toastText');
       const toastCloseBtn = document.getElementById('toastCloseBtn');
+
+      const tabBtnPipeline = document.getElementById('tabBtnPipeline');
+      const tabBtnAnalytics = document.getElementById('tabBtnAnalytics');
+      const pipelineView = document.getElementById('pipelineView');
+      const analyticsView = document.getElementById('analyticsView');
+      const empAnalyticsContainer = document.getElementById('empAnalyticsContainer');
 
       const searchInput = document.getElementById('searchInput');
       const pipelineList = document.getElementById('pipelineList');
@@ -886,6 +1075,13 @@
       let currentNoteTarget = null;
       let notificationsCache = [];
       let workerUnsub = null;
+
+      let activeViewTab = 'pipeline';
+      let empAnalyticsDays = 30;
+      let empAnalyticsCache = null;
+      let empAnalyticsLoading = false;
+      let empPerfFilter = 'all';
+      const analyticsByKey = new Map();
 
       function stopWorkerWatcher() {
         if (workerUnsub) {
@@ -939,6 +1135,24 @@
         toastBanner.className = 'toast-banner';
       });
 
+      function switchMainTab(tab) {
+        activeViewTab = tab === 'analytics' ? 'analytics' : 'pipeline';
+        const isAn = activeViewTab === 'analytics';
+        tabBtnPipeline.classList.toggle('active', !isAn);
+        tabBtnAnalytics.classList.toggle('active', isAn);
+        tabBtnPipeline.setAttribute('aria-selected', String(!isAn));
+        tabBtnAnalytics.setAttribute('aria-selected', String(isAn));
+        pipelineView.classList.toggle('hidden', isAn);
+        analyticsView.classList.toggle('hidden', !isAn);
+
+        if (isAn && !empAnalyticsCache && !empAnalyticsLoading) {
+          loadEmpAnalytics(empAnalyticsDays, false);
+        }
+      }
+
+      tabBtnPipeline.addEventListener('click', () => switchMainTab('pipeline'));
+      tabBtnAnalytics.addEventListener('click', () => switchMainTab('analytics'));
+
       function setFilter(nextFilter) {
         activeFilter = nextFilter;
         document.querySelectorAll('.filter-pill').forEach(btn => {
@@ -957,6 +1171,13 @@
       });
 
       searchInput.addEventListener('input', renderPipeline);
+
+      function getEntityKeyForItem(item) {
+        if (item.targetType === 'business' || item.directoryId === '__business__') {
+          return `biz__${item.targetId}`;
+        }
+        return `dir__${item.directoryId}__${item.targetId}`;
+      }
 
       function renderPipeline() {
         const q = searchInput.value.trim().toLowerCase();
@@ -996,11 +1217,18 @@
             ? `<img class="page-thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
             : `<div class="page-thumb-fallback">${initials}</div>`;
 
+          const eKey = getEntityKeyForItem(item);
+          const pStats = analyticsByKey.get(eKey) || null;
+          const allViews = pStats ? Number((pStats.allTime && pStats.allTime.views) || 0) : 0;
+          const allLeads = pStats ? Number((pStats.allTime && pStats.allTime.leads) || 0) : 0;
+          const qualScore = pStats ? Number(pStats.qualityScore || 0) : null;
+
           let standingBadge = '<span class="badge badge-unclaimed">Unclaimed</span>';
           if (item.standingStatus === 'paid') {
             standingBadge = '<span class="badge badge-paid">Claimed &bull; Paid</span>';
           } else if (item.standingStatus === 'trial') {
-            standingBadge = '<span class="badge badge-trial">Claimed &bull; 14-Day Trial</span>';
+            const dRem = pStats && pStats.daysRemaining != null ? ` (${pStats.daysRemaining}d left)` : '';
+            standingBadge = `<span class="badge badge-trial">Claimed &bull; 14-Day Trial${escapeHtml(dRem)}</span>`;
           } else if (item.standingStatus === 'renewal_due') {
             standingBadge = '<span class="badge badge-renewal">Renewal Due</span>';
           }
@@ -1013,13 +1241,22 @@
             ? '<span class="badge badge-type">Directory Listing</span>'
             : '<span class="badge badge-type">Standalone Page</span>';
 
+          const perfBadges = pStats
+            ? `<span class="badge badge-perf">👁️ ${allViews} views</span>
+               <span class="badge badge-lead">🔥 ${allLeads} leads</span>
+               <span class="badge badge-type">⭐ Quality ${qualScore}/100</span>`
+            : '';
+
           const liveUrl = safeHttpUrl(item.url);
           const claimUrl = safeHttpUrl(item.claimUrl);
 
           const waDigits = normalizeWaPhone(item.whatsapp || item.phoneDisplay);
           let waButtonHtml = '';
           if (!item.claimed && claimUrl) {
-            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory.\n\nPreview your page: ${liveUrl}\n\nClaim ownership free (14-day trial) here: ${claimUrl}`;
+            const tractionLine = allViews > 0
+              ? `\n\nGood news: your page already has *${allViews} views*${allLeads > 0 ? ` and *${allLeads} customer clicks*` : ''} on Kedirectory!`
+              : '';
+            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership free (14-day trial) here: ${claimUrl}`;
             const waHref = waDigits
               ? `https://wa.me/${waDigits}?text=${encodeURIComponent(pitchText)}`
               : `https://wa.me/?text=${encodeURIComponent(pitchText)}`;
@@ -1028,7 +1265,7 @@
               <button type="button" class="btn btn-outline btn-sm js-copy-claim" data-claim="${escapeHtml(claimUrl)}">Copy Claim Link</button>
             `;
           } else if (item.standingStatus === 'renewal_due') {
-            const renewMsg = `Hello! Your Kedirectory page for *${item.name}* is due for annual renewal to keep customer actions active. Manage your page at https://owners.kedirectory.co.ke or view it at ${liveUrl}`;
+            const renewMsg = `Hello! Your Kedirectory page for *${item.name}* has received ${allViews} total views and is due for annual renewal to keep customer actions active. Manage your page at https://owners.kedirectory.co.ke or view it at ${liveUrl}`;
             const waHref = waDigits
               ? `https://wa.me/${waDigits}?text=${encodeURIComponent(renewMsg)}`
               : `https://wa.me/?text=${encodeURIComponent(renewMsg)}`;
@@ -1053,6 +1290,7 @@
                     ${standingBadge}
                     ${liveBadge}
                     ${typeBadge}
+                    ${perfBadges}
                   </div>
                 </div>
               </div>
@@ -1073,6 +1311,322 @@
             </article>
           `;
         }).join('');
+      }
+
+      // =====================================================================
+      // WORK HEALTH & POST-CLAIM ANALYTICS (PHASE 5E)
+      // =====================================================================
+      function renderEmpSvgChart(dailySeries) {
+        const series = Array.isArray(dailySeries) ? dailySeries : [];
+        if (!series.length) {
+          return '<p style="color:#64748b; font-size:0.86rem;">No traffic recorded on your pages in this period yet.</p>';
+        }
+
+        const maxVal = Math.max(4, ...series.map(d => Math.max(Number(d.views || 0), Number(d.leads || 0))));
+        const w = 560;
+        const h = 175;
+        const padL = 30;
+        const padR = 10;
+        const padT = 14;
+        const padB = 26;
+        const chartW = w - padL - padR;
+        const chartH = h - padT - padB;
+        const step = chartW / series.length;
+        const barW = Math.max(2, Math.min(13, step * 0.44));
+
+        const grid = [0, 0.5, 1].map(frac => {
+          const y = padT + chartH - frac * chartH;
+          const val = Math.round(frac * maxVal);
+          return `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />
+            <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${val}</text>
+          `;
+        }).join('');
+
+        const cols = series.map((d, idx) => {
+          const v = Number(d.views || 0);
+          const l = Number(d.leads || 0);
+          const xCenter = padL + idx * step + step / 2;
+          const vH = (v / maxVal) * chartH;
+          const lH = (l / maxVal) * chartH;
+          const vY = padT + chartH - vH;
+          const lY = padT + chartH - lH;
+          const tip = `${d.date}: ${v} views · ${l} leads (${d.callClicks || 0} calls, ${d.whatsappClicks || 0} WA)`;
+          const showTick = idx === 0 || idx === series.length - 1 || (series.length > 10 && idx === Math.floor(series.length / 2));
+          const tick = showTick
+            ? `<text x="${xCenter.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(String(d.date || '').slice(5))}</text>`
+            : '';
+          return `
+            <g class="js-emp-chart-col" style="cursor:pointer;" data-tip="${escapeHtml(tip)}">
+              <rect x="${(xCenter - barW).toFixed(1)}" y="${vY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, vH).toFixed(1)}" rx="2" fill="#0066cc" opacity="0.88" />
+              <rect x="${xCenter.toFixed(1)}" y="${lY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(l > 0 ? 2 : 0, lH).toFixed(1)}" rx="2" fill="#ea580c" />
+              <rect x="${(xCenter - step / 2).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${chartH}" fill="transparent" />
+              ${tick}
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <div class="emp-chart-head">
+            <div style="display:flex; gap:12px; font-size:0.8rem; font-weight:600; color:#334155;">
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#0066cc;margin-right:4px;"></span>Views</span>
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ea580c;margin-right:4px;"></span>Customer Leads</span>
+            </div>
+            <div id="empChartTip" class="emp-chart-tip">Tap or hover a day for details</div>
+          </div>
+          <div style="width:100%; overflow-x:auto;">
+            <svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:290px; height:auto; display:block;" role="img" aria-label="Employee pages daily views and leads">
+              ${grid}
+              ${cols}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderEmpPagesBreakdown() {
+        const listEl = document.getElementById('empPerfPagesList');
+        if (!listEl || !empAnalyticsCache) return;
+
+        const allPages = Array.isArray(empAnalyticsCache.pages) ? empAnalyticsCache.pages : [];
+        let filtered = allPages;
+        if (empPerfFilter === 'claimed') filtered = allPages.filter(p => p.claimed);
+        else if (empPerfFilter === 'unclaimed') filtered = allPages.filter(p => !p.claimed);
+        else if (empPerfFilter === 'needs_work') filtered = allPages.filter(p => Number(p.qualityScore || 0) < 80);
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<p style="color:#64748b; font-size:0.88rem; padding:12px 0;">No pages match this filter.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(p => {
+          const pm = p.period || {};
+          const am = p.allTime || {};
+          const qScore = Number(p.qualityScore || 0);
+          const qCls = qScore >= 85 ? 'badge-paid' : qScore >= 65 ? 'badge-trial' : 'badge-unclaimed';
+
+          let stBadge = '<span class="badge badge-unclaimed">Unclaimed</span>';
+          if (p.standingStatus === 'paid') {
+            const dTxt = p.daysRemaining != null ? ` (${p.daysRemaining}d left)` : '';
+            stBadge = `<span class="badge badge-paid">Claimed &bull; Paid${escapeHtml(dTxt)}</span>`;
+          } else if (p.standingStatus === 'trial') {
+            const dTxt = p.daysRemaining != null ? ` (${p.daysRemaining}d left)` : '';
+            stBadge = `<span class="badge badge-trial">Claimed &bull; Trial${escapeHtml(dTxt)}</span>`;
+          } else if (p.standingStatus === 'renewal_due') {
+            stBadge = '<span class="badge badge-renewal">Renewal Due</span>';
+          }
+
+          const liveUrl = safeHttpUrl(p.url);
+          const tips = Array.isArray(p.qualityTips) ? p.qualityTips : [];
+
+          return `
+            <div class="emp-perf-row">
+              <div class="emp-perf-top">
+                <div>
+                  <div style="font-weight:800; font-size:1rem; color:var(--navy);">${escapeHtml(p.name)}</div>
+                  <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">${escapeHtml(p.nicheDisplay)} &bull; ${escapeHtml(p.locationDisplay)}</div>
+                  <div class="badges-row">
+                    ${stBadge}
+                    ${p.liveOnSite ? '<span class="badge badge-live">Live on Site</span>' : '<span class="badge badge-pending-build">Pending Build</span>'}
+                    <span class="badge ${qCls}">Quality: ${qScore}/100 (${escapeHtml(p.qualityGrade)})</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View ↗</a>` : ''}
+                  ${!p.claimed ? `<a href="edit-page.html?dir=${encodeURIComponent(p.directoryId)}&id=${encodeURIComponent(p.targetId)}" class="btn btn-outline btn-sm">✏️ Improve</a>` : '<span class="locked-pill">🔒 Owner Managed (Tracking Live)</span>'}
+                </div>
+              </div>
+
+              <div class="emp-metrics-grid">
+                <div class="emp-metric-chip"><strong>${Number(pm.views || 0)}</strong><span>Views (${empAnalyticsDays}d)</span></div>
+                <div class="emp-metric-chip"><strong>${Number(am.views || 0)}</strong><span>All-Time Views</span></div>
+                <div class="emp-metric-chip"><strong>${Number(pm.callClicks || 0)}</strong><span>Calls</span></div>
+                <div class="emp-metric-chip"><strong>${Number(pm.whatsappClicks || 0)}</strong><span>WhatsApp</span></div>
+                <div class="emp-metric-chip"><strong>${Number(pm.mapClicks || 0)}</strong><span>Map Pins</span></div>
+                <div class="emp-metric-chip"><strong>${Number(pm.bookClicks || 0)}</strong><span>Book Clicks</span></div>
+                <div class="emp-metric-chip"><strong>${Number(pm.chatOpens || 0)}</strong><span>AI Chats</span></div>
+                <div class="emp-metric-chip lead"><strong>${Number(pm.leads || 0)}</strong><span>Leads (${empAnalyticsDays}d)</span></div>
+              </div>
+
+              ${!p.claimed && tips.length > 0 ? `<div class="emp-tips-line">💡 <strong>Boost before pitching:</strong> ${escapeHtml(tips.join(' • '))}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderEmpAnalyticsView(data) {
+        const s = data.summary || {};
+        const totalCreated = Number(s.totalCreated || 0);
+
+        if (totalCreated === 0) {
+          empAnalyticsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>No work analytics yet</h3>
+              <p>Create your first business page to track your conversion rate, E-E-A-T quality score, and live customer views &amp; leads.</p>
+              <a href="create-page.html" class="btn btn-primary">+ Create First Business Page</a>
+            </div>
+          `;
+          return;
+        }
+
+        const channels = [
+          { label: 'Phone Call Clicks', val: Number(s.totalCallsPeriod || 0), color: '#0066cc' },
+          { label: 'WhatsApp Clicks', val: Number(s.totalWhatsappPeriod || 0), color: '#16a34a' },
+          { label: 'Google Maps Pins', val: Number(s.totalMapsPeriod || 0), color: '#0ea5e9' },
+          { label: 'Book Now Clicks', val: Number(s.totalBookClicksPeriod || 0), color: '#ea580c' },
+          { label: 'AI Chat Opens', val: Number(s.totalChatOpensPeriod || 0), color: '#0f172a' }
+        ];
+        const maxChan = Math.max(1, ...channels.map(c => c.val));
+
+        const qAvg = Number(s.avgQualityScore || 0);
+        const qColor = qAvg >= 85 ? '#16a34a' : qAvg >= 65 ? '#0066cc' : '#d97706';
+
+        empAnalyticsContainer.innerHTML = `
+          <div class="emp-an-toolbar">
+            <div>
+              <h2 style="font-size:1.25rem; font-weight:800; color:var(--navy);">📊 My Work Health &amp; Page Performance</h2>
+              <p style="font-size:0.84rem; color:var(--muted);">Tracks your conversion funnel, page quality, and live customer traffic — including pages already claimed by owners.</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div class="emp-range-group">
+                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 7 ? 'active' : ''}" data-days="7">7d</button>
+                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 30 ? 'active' : ''}" data-days="30">30d</button>
+                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 90 ? 'active' : ''}" data-days="90">90d</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm js-emp-refresh">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="emp-kpi-grid">
+            <div class="emp-kpi-card">
+              <div class="emp-kpi-label">Claim &amp; Paid Conversion</div>
+              <div class="emp-kpi-val" style="color:#0066cc;">${Number(s.claimRatePct || 0)}% Claimed</div>
+              <div class="emp-kpi-sub">${Number(s.claimedCount || 0)}/${totalCreated} claimed &bull; <strong>${Number(s.paidCount || 0)} paid (${Number(s.paidRatePct || 0)}%)</strong></div>
+            </div>
+            <div class="emp-kpi-card">
+              <div class="emp-kpi-label">Avg Page Quality</div>
+              <div class="emp-kpi-val" style="color:${qColor};">${qAvg} / 100</div>
+              <div class="emp-kpi-sub">${Number(s.liveOnSite || 0)} live &bull; ${Number(s.pendingBuild || 0)} pending build</div>
+            </div>
+            <div class="emp-kpi-card">
+              <div class="emp-kpi-label">Creation Pace</div>
+              <div class="emp-kpi-val">${Number(s.createdToday || 0)} / ${Number(s.dailyCap || 25)} today</div>
+              <div class="emp-kpi-sub">Last 7d: <strong>${Number(s.createdLast7d || 0)}</strong> &bull; Last 30d: <strong>${Number(s.createdLast30d || 0)}</strong></div>
+            </div>
+            <div class="emp-kpi-card">
+              <div class="emp-kpi-label">Views &amp; Leads (${empAnalyticsDays}d)</div>
+              <div class="emp-kpi-val" style="color:#ea580c;">${Number(s.totalViewsPeriod || 0)} views</div>
+              <div class="emp-kpi-sub"><strong>${Number(s.totalLeadsPeriod || 0)} leads</strong> &bull; All-time: ${Number(s.totalViewsAllTime || 0)} views</div>
+            </div>
+          </div>
+
+          <div class="emp-two-col">
+            <div class="emp-card" style="margin-bottom:0;">
+              <h3>📈 Daily Traffic &amp; Leads (${empAnalyticsDays}d)</h3>
+              ${renderEmpSvgChart(data.dailySeries)}
+            </div>
+
+            <div class="emp-card" style="margin-bottom:0;">
+              <h3>🎯 Lead Actions &amp; Post-Claim Impact</h3>
+              <div class="emp-bars" style="margin-bottom:14px;">
+                ${channels.map(ch => {
+                  const pct = Math.round((ch.val / maxChan) * 100);
+                  return `
+                    <div>
+                      <div class="emp-bar-head"><span>${escapeHtml(ch.label)}</span><strong>${ch.val}</strong></div>
+                      <div class="emp-bar-track"><div class="emp-bar-fill" style="width:${pct}%; background:${ch.color};"></div></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:9px; padding:10px 12px;">
+                <div class="emp-stat-row"><span>✓ Claimed Pages (All-Time)</span><strong>${Number(s.claimedViewsAllTime || 0)} views &bull; ${Number(s.claimedLeadsAllTime || 0)} leads</strong></div>
+                <div class="emp-stat-row"><span>○ Unclaimed Pages (All-Time)</span><strong>${Number(s.unclaimedViewsAllTime || 0)} views &bull; ${Number(s.unclaimedLeadsAllTime || 0)} leads</strong></div>
+                ${s.bestPageName ? `<div class="emp-stat-row"><span>🏆 Top Performing Page</span><strong>${escapeHtml(s.bestPageName)} (${Number(s.bestPageViews || 0)} views)</strong></div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="emp-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">📄 All Created Pages Performance (Pre-Claim &amp; Post-Claim)</h3>
+              <div class="filter-pills">
+                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'all' ? 'active' : ''}" data-pfilter="all">All (${totalCreated})</button>
+                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'claimed' ? 'active' : ''}" data-pfilter="claimed">Claimed &amp; Paid (${Number(s.claimedCount || 0)})</button>
+                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'unclaimed' ? 'active' : ''}" data-pfilter="unclaimed">Unclaimed (${Number(s.unclaimedCount || 0)})</button>
+                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'needs_work' ? 'active' : ''}" data-pfilter="needs_work">Quality &lt; 80</button>
+              </div>
+            </div>
+            <div id="empPerfPagesList"></div>
+          </div>
+        `;
+
+        renderEmpPagesBreakdown();
+      }
+
+      empAnalyticsContainer.addEventListener('click', (e) => {
+        const rangeBtn = e.target.closest('.js-emp-days');
+        if (rangeBtn) {
+          loadEmpAnalytics(Number(rangeBtn.dataset.days) || 30, false);
+          return;
+        }
+        if (e.target.closest('.js-emp-refresh')) {
+          loadEmpAnalytics(empAnalyticsDays, false);
+          return;
+        }
+        const pFilterBtn = e.target.closest('.js-emp-pfilter');
+        if (pFilterBtn) {
+          empPerfFilter = pFilterBtn.dataset.pfilter || 'all';
+          document.querySelectorAll('.js-emp-pfilter').forEach(b => {
+            b.classList.toggle('active', b.dataset.pfilter === empPerfFilter);
+          });
+          renderEmpPagesBreakdown();
+          return;
+        }
+        const col = e.target.closest('.js-emp-chart-col');
+        if (col) {
+          const tip = document.getElementById('empChartTip');
+          if (tip) tip.textContent = col.dataset.tip || '';
+        }
+      });
+
+      empAnalyticsContainer.addEventListener('mouseover', (e) => {
+        const col = e.target.closest('.js-emp-chart-col');
+        if (col) {
+          const tip = document.getElementById('empChartTip');
+          if (tip) tip.textContent = col.dataset.tip || '';
+        }
+      });
+
+      async function loadEmpAnalytics(days = empAnalyticsDays, silent = false) {
+        empAnalyticsDays = Number(days) || 30;
+        empAnalyticsLoading = true;
+        if (!silent) {
+          empAnalyticsContainer.innerHTML = `<div class="emp-card" style="text-align:center; color:#64748b; padding:32px 16px;">Loading Work Health &amp; Page Performance (${empAnalyticsDays}d)...</div>`;
+        }
+        try {
+          const res = await fnGetAnalytics({ days: empAnalyticsDays });
+          const data = res && res.data ? res.data : null;
+          if (!data || !data.success) throw new Error('Empty analytics response');
+          empAnalyticsCache = data;
+          analyticsByKey.clear();
+          (data.pages || []).forEach(p => {
+            if (p && p.entityKey) analyticsByKey.set(p.entityKey, p);
+          });
+          renderEmpAnalyticsView(data);
+          renderPipeline();
+        } catch (err) {
+          console.warn('loadEmpAnalytics error:', err);
+          if (!silent) {
+            empAnalyticsContainer.innerHTML = `
+              <div class="emp-card">
+                <p style="color:#dc2626; margin-bottom:10px;">Failed to load analytics: ${escapeHtml(err && err.message ? err.message : err)}</p>
+                <button type="button" class="btn btn-outline btn-sm js-emp-refresh">Retry</button>
+              </div>
+            `;
+          }
+        } finally {
+          empAnalyticsLoading = false;
+        }
       }
 
       pipelineList.addEventListener('click', async (e) => {
@@ -1138,6 +1692,7 @@
       refreshBtn.addEventListener('click', () => {
         loadPipeline();
         loadNotifications();
+        loadEmpAnalytics(empAnalyticsDays, activeViewTab !== 'analytics');
       });
 
       publishNowBtn.addEventListener('click', async () => {
@@ -1349,6 +1904,7 @@
           }, () => {});
 
           await Promise.all([loadPipeline(), loadNotifications()]);
+          loadEmpAnalytics(empAnalyticsDays, true);
         } catch (err) {
           console.error('Dashboard auth gate error:', err);
           stopWorkerWatcher();
