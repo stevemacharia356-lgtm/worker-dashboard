@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.4 (PHASE 4 COMPLETE)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.6 (PHASE 5E COMPLETE)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -12,26 +12,27 @@ Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's m
 6. Edit unclaimed worker-created pages with smart-diff AI capped at 3 regenerations (contact/pin/photo edits cost 0 AI regens).
 7. Manage follow-up notes on businesses (`workerNotes`).
 8. Receive real-time alerts on page claims, subscription payments, upcoming renewals, and creation failures (`workerNotifications`).
-9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs and direct Owner Claim links.
+9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, and real page view/click traction when available.
 10. Trigger debounced manual site builds (dispatches to GitHub Actions Astro SSG).
+11. Monitor personal Work Health (Claim Rate %, Paid Rate %, E-E-A-T Quality Score, daily/weekly pace) and live page performance (views, calls, WhatsApp, maps, book clicks, AI chats, leads) both pre-claim and post-claim via `workerGetAnalytics`.
 
 FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V2.9.6)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V2.9.8)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V2.6)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V2.8)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V4.6)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V4.9)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.4)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.6)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -119,9 +120,11 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      * `workerNotes` (`write: if false;`)
      * `workerNotifications` (`write: if false;`)
      * `workerRateLimits` (`read, write: if false;`)
+     * `analyticsTotals` (`read, write: if false;`)
+     * `analyticsDaily` (`read, write: if false;`)
      * `system/*` (`write: if false;`)
    - Storage security rules strictly block all direct client uploads (`allow write: if isAdmin();`).
-   - ALL writes go exclusively through Cloud Functions in `functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, and `functions/ai-bundles.js`.
+   - ALL writes go exclusively through Cloud Functions in `functions/worker.js`, `functions/self-creation.js`, `functions/utils-geo.js`, and `functions/ai-bundles.js`. Analytics reads go strictly through `workerGetAnalytics` in `functions/analytics.js`.
 
 3. STRICTLY BLOCKED FIELDS (NEVER RENDERED OR SENT):
    - Bookings: `bookingsEnabled`, `bookingItems`, `bookingPageIntro`, `bookingPaymentConfig`, `bookingRulesConfig`
@@ -144,7 +147,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
    - AI Regenerations Cap: `MAX_WORKER_AI_REGENS_PER_PAGE = 3` (smart-diff AI allows max 3 text regenerations per page; contact/pin/photo edits use 0 AI calls).
 
 ================================================================================
-6. COMPLETE BACKEND CALLABLE CONTRACTS (FUNCTIONS/WORKER.JS & SHARED)
+6. COMPLETE BACKEND CALLABLE CONTRACTS (FUNCTIONS/WORKER.JS, ANALYTICS.JS & SHARED)
 ================================================================================
 1. `workerResolveNiche({ nicheName | nicheSlug })`
    - Input: `{ nicheName: string }`
@@ -166,9 +169,9 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      * Ensures niche exists safely via `nicheEngine.ensureNicheSafe`.
      * Runs Brain Matcher against existing published directories.
      * Runs 3-in-1 `generateListingContentBundle` IN MEMORY FIRST. On AI failure, writes zero half-baked records and logs notifications.
-     * On match: inserts listing into `directories/{dirId}.listings` via Firestore transaction, appends worker UID to `workerUids`, sets `annualPriceKES: 5000`, `verified: false`, `ownerUid: null`.
-     * On standalone: writes `businesses/{routeDirectory}__{slug}` with `routeType: 'niche_location'`, `status: 'published'`, `verified: false`, `ownerUid: null`.
-     * Alerts Admin (`worker_created_page` and `directory_opportunity` when 3+ standalone pages accumulate) and marks `system/build_status.dirty = true`.
+     * On match: inserts listing into `directories/{dirId}.listings` via Firestore transaction, appends worker UID to `workerUids`, sets `annualPriceKES: 2000` (`DEFAULT_ANNUAL_PRICE_KES`, Admin-overridable), `verified: false`, `ownerUid: null`.
+     * On standalone: writes `businesses/{routeDirectory}__{slug}` with `routeType: 'niche_location'`, `status: 'published'`, `annualPriceKES: 2000` (`DEFAULT_ANNUAL_PRICE_KES`, Admin-overridable), `verified: false`, `ownerUid: null`.
+     * Alerts Admin (`worker_created_page` + `directory_opportunity` when 3+ standalone pages accumulate) and sets `system/build_status.dirty = true`.
 
 4. `workerCreateDirectory(payload)`
    - Input: `{ nicheName, location, county, subCounty, categoryTag, heroImage, heroImageAlt, locationDescription, firstListing?: BusinessPayload }`
@@ -177,7 +180,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      * Generates slug: `[nicheSlug, categoryTag?, locationSlug].filter(Boolean).join('-')`.
      * Checks for duplicate directory upfront.
      * Runs 2-in-1 `generateDirectoryContentBundle` (+ optional 1st listing 3-in-1 bundle) in memory.
-     * Creates published `directories/{dirSlug}` doc with `workerUids: [uid]`.
+     * Creates published `directories/{dirSlug}` doc with `workerUids: [uid]` (optional `firstListing` sets `annualPriceKES: 2000`, Admin-overridable).
      * Marks build dirty and alerts Admin.
 
 5. `workerUpdatePage({ directoryId, targetId, updates })`
@@ -218,6 +221,11 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
     - Output: `{ success: true, updated?: number }`
     - Behavior: Marks one notification or all unread worker notifications as read.
 
+12. `workerGetAnalytics({ days? })` (V1.6 — Phase 5E, in `functions/analytics.js`)
+    - Input: `{ days?: number (7..90, default 30) }`
+    - Output: `{ success: true, days, generatedAt, summary: { totalCreated, liveOnSite, pendingBuild, unclaimedCount, claimedCount, paidCount, renewalDueCount, claimRatePct, paidRatePct, avgQualityScore, createdToday, createdLast7d, createdLast30d, dailyCap, totalViewsPeriod, totalLeadsPeriod, totalCallsPeriod, totalWhatsappPeriod, totalMapsPeriod, totalBookClicksPeriod, totalChatOpensPeriod, totalBookingsPeriod, totalViewsAllTime, totalLeadsAllTime, claimedViewsAllTime, claimedLeadsAllTime, unclaimedViewsAllTime, unclaimedLeadsAllTime, bestPageName, bestPageViews }, dailySeries: Array<{ date, views, leads, callClicks, whatsappClicks, mapClicks }>, pages: Array<{ entityKey, targetType, directoryId, targetId, name, nicheDisplay, locationDisplay, url, claimUrl, phoneDisplay, whatsapp, claimed, paid, standingStatus, daysRemaining, liveOnSite, qualityScore, qualityGrade, qualityTips, period, allTime, createdAt }> }`
+    - Behavior: Queries `directories` (`workerUids array-contains uid`) and `businesses` (`createdByWorkerUid == uid`), fetches `analyticsTotals` + `analyticsDaily` by `entityKey` so employees see full views and leads **both before and after an owner claims & pays**, computes E-E-A-T quality scores (`0–100`), and strips all sensitive owner email/financial fields.
+
 SHARED CALLABLES:
 - `checkBusinessDuplicate({ name, phone, location })`: Checks directories, businesses, and pending submissions. Returns `hasDuplicate: boolean` and `matches[]` with `claimDirectoryId` and `claimListingId`.
 - `resolveMapLink({ url })`: Follows Google Maps redirects up to 5 hops, parses pins, viewport center, query params, place names, and validates against Kenya boundary coordinates.
@@ -237,25 +245,27 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Inline "Forgot password?" toggle calling Firebase `sendPasswordResetEmail`.
    - Admin helpline contact in footer: `0741 986 556`.
 
-2. `dashboard.html` (Employee Pipeline & Management Dashboard):
+2. `dashboard.html` (Employee Pipeline, Work Health & Page Performance Dashboard — V1.6):
    - Sticky topbar with navigation (`Dashboard`, `+ Create Page`, `How It Works`), unread notification bell badge, employee name, and sign out button.
    - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
    - Hero bar with last build deployed timestamp and `🚀 Publish Now` button.
-   - 6 Interactive Pipeline Stat Cards (clicking any card filters the list):
-     * Created: Total pages created by the employee.
-     * Unclaimed: Pages awaiting business owner claim.
-     * Claimed: Pages claimed by owners.
-     * Live on Site: Pages deployed in the latest Astro SSG build.
-     * Paid: Pages with active paid annual subscriptions.
-     * Renewal Due: Pages requiring annual renewal follow-up.
-   - Filter Toolbar: Real-time search input (matches name, niche, town, phone, slug) and filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`).
-   - Business Cards: Displays thumbnail (or initials fallback), title, niche, town, phone, standing badge, live status badge, and placement type badge.
-   - Card Actions:
-     * `View ↗`: Opens live page on `https://kedirectory.co.ke`.
-     * `💬 WhatsApp Pitch`: Pre-fills personalized WhatsApp pitch to owner's phone with live page link and direct claim link (`https://owners.kedirectory.co.ke/claim.html?dir=...&id=...`).
-     * `Copy Claim Link`: Copies direct claim URL to clipboard.
-     * `✏️ Edit`: Opens `edit-page.html` (active only while unclaimed; replaced with `🔒 Owner Managed` once claimed).
-     * `📝 Notes`: Opens Follow-up Notes modal.
+   - **Two View Tabs (`📋 My Pipeline` | `📊 Work Health & Page Performance`):**
+     * **Tab 1 — `📋 My Pipeline`:**
+       - 6 Interactive Pipeline Stat Cards (clicking any card filters the list): `Created`, `Unclaimed`, `Claimed`, `Live on Site`, `Paid`, `Renewal Due`.
+       - Filter Toolbar: Real-time search input (matches name, niche, town, phone, slug) and filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`).
+       - Business Cards: Displays thumbnail (or initials fallback), title, niche, town, phone, standing badge (with trial `daysRemaining` when claimed), live status badge, placement type badge, plus live **Views / Leads / Quality Score** badges populated from `workerGetAnalytics` for **both unclaimed and claimed/paid pages**.
+       - Card Actions:
+         * `View ↗`: Opens live page on `https://kedirectory.co.ke`.
+         * `💬 WhatsApp Pitch`: Pre-fills personalized WhatsApp pitch to owner's phone with live page link, direct claim link (`https://owners.kedirectory.co.ke/claim.html?dir=...&id=...`), and real view/click traction when `allViews > 0` (or renewal follow-up with total views when `renewal_due`).
+         * `Copy Claim Link`: Copies direct claim URL to clipboard.
+         * `✏️ Edit`: Opens `edit-page.html` (active only while unclaimed; replaced with `🔒 Owner Managed` once claimed).
+         * `📝 Notes`: Opens Follow-up Notes modal.
+     * **Tab 2 — `📊 Work Health & Page Performance` (`workerGetAnalytics`, V1.6 — Phase 5E):**
+       - 7d / 30d / 90d range selector + Refresh button (CSP-safe event delegation).
+       - 4 KPI cards: `Claim & Paid Conversion` (`claimRatePct`, `paidRatePct`), `Avg Page Quality` (`0–100` E-E-A-T score + live vs pending counts), `Creation Pace` (`today / 25 cap`, `last 7d`, `last 30d`), and `Views & Leads`.
+       - Inline SVG Daily Traffic & Leads chart with interactive tap/hover day tooltips.
+       - Lead Actions bar breakdown (`Phone Call Clicks`, `WhatsApp Clicks`, `Google Maps Pins`, `Book Now Clicks`, `AI Chat Opens`) + **Post-Claim Impact** (`Claimed Pages` vs `Unclaimed Pages` views/leads + `Top Performing Page`).
+       - Filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list (`All`, `Claimed & Paid`, `Unclaimed`, `Quality < 80`) showing standing + days remaining, quality score, 8 performance metric chips (`Views (Xd)`, `All-Time Views`, `Calls`, `WhatsApp`, `Map Pins`, `Book Clicks`, `AI Chats`, `Leads`), and pre-claim quality fix tips with `✏️ Improve` links.
    - Follow-up Notes Modal: Threaded notes history via `workerListNotes` and new note submission via `workerAddNote`.
    - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts, unread highlight pills, error details, mark single read, and "Mark all read" button.
 
@@ -313,7 +323,7 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
 - Owner Claim Approval (`adminApproveClaim`):
   * When an owner claims a worker-created page, Admin approves in Admin Dashboard.
   * Backend atomically sets `ownerUid`, `verified: true`, grants a 14-day free trial, and creates a `workerNotifications` record (`type: 'page_claimed'`) alerting the recruiting employee.
-  * The page automatically becomes locked from employee editing (`canEdit: false`).
+  * The page automatically becomes locked from employee editing (`canEdit: false`), while `createdByWorkerUid` remains preserved so the employee continues seeing live page views and leads in `workerGetAnalytics`.
 - Owner Payment Approval (`approvePayment`):
   * When the owner pays their annual subscription, Admin approves.
   * Backend unlocks the listing for +1 year and creates a `workerNotifications` record (`type: 'page_paid'`) notifying the employee that their created page has converted to paid.
@@ -329,11 +339,11 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── robots.txt — Blocks search engine crawlers (`Disallow: /`)
 ├── firebase.json — Hosting config for `workers-kedirectory` with strict CSP & security headers
 ├── index.html — Employee Sign-In + Forgot Password + dual claim/active gate
-├── dashboard.html — Pipeline, Stats, Search, WhatsApp Pitch, Notes, Alerts, Publish, live watcher
+├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + live watcher
 ├── how-it-works.html — Employee Playbook, E-E-A-T Checklist, Maps Guide, WhatsApp Pitch Script
-└── WORKER-KNOWLEDGE.md — This file (V1.4)
+└── WORKER-KNOWLEDGE.md — This file (V1.6)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -353,8 +363,9 @@ DEPLOYMENT & REPO COMMANDS:
 - Phase 4D (Edit Unclaimed Pages & Playbook): COMPLETE & VERIFIED
 - Security Hardening (robots.txt, strict CSP, open-tab revocation, URL validation): COMPLETE & VERIFIED
 - Phase 4E (Custom Domain & Ecosystem Verification): COMPLETE & VERIFIED
+- Phase 5E (Work Health & Post-Claim Page Performance Analytics): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine, Owner Dashboard, Admin Dashboard, Employee Portal) are now fully operational, synchronized, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V2.9.8, Owner Dashboard V2.8, Admin Dashboard V4.9, Employee Portal V1.6) are now fully operational, synchronized with Phase 5 Ecosystem Analytics & Page Health, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
