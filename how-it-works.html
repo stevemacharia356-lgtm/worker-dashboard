@@ -112,9 +112,13 @@
     .compare-box { border-radius: 12px; padding: 15px 16px; border: 1px solid var(--border); }
     .compare-box.old { background: #fef2f2; border-color: #fecaca; }
     .compare-box.new { background: var(--green-bg); border-color: var(--green-border); }
+    .compare-box.blue-box { background: var(--blue-bg); border-color: var(--blue-border); }
+    .compare-box.amber-box { background: var(--amber-bg); border-color: var(--amber-border); }
     .compare-box h4 { font-size: 0.93rem; font-weight: 800; margin-bottom: 8px; }
     .compare-box.old h4 { color: #991b1b; }
     .compare-box.new h4 { color: #166534; }
+    .compare-box.blue-box h4 { color: #1e3a8a; }
+    .compare-box.amber-box h4 { color: var(--amber-text); }
     .compare-box ul { margin-left: 18px; font-size: 0.87rem; }
 
     .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
@@ -132,6 +136,13 @@
     .portal-card h4 { font-size: 0.96rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .portal-card p { font-size: 0.86rem; color: #475569; margin-bottom: 6px; }
     .portal-url { font-size: 0.79rem; font-weight: 700; color: var(--blue); word-break: break-all; }
+
+    .ai-question-list {
+      background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 8px;
+      padding: 8px 10px; margin-top: 8px; font-size: 0.82rem; color: var(--navy);
+    }
+    .ai-question-list strong { display: block; margin-bottom: 4px; color: var(--blue); }
+    .ai-question-list span { display: block; margin-bottom: 3px; }
 
     .callout {
       border-radius: 11px; padding: 13px 15px; margin: 12px 0; font-size: 0.9rem;
@@ -244,16 +255,17 @@
     <section class="hero-box">
       <span class="hero-eyebrow">Complete Beginner's Guide &amp; Step-by-Step Training</span>
       <h1>Welcome to Kedirectory &mdash; How Everything Works</h1>
-      <p>You do not need any computer, web search, or digital marketing background. Read this simple explanation first, then complete the <strong>6-step hands-on practice test</strong> below so you experience the entire system yourself before visiting real businesses.</p>
+      <p>You do not need any computer, web search, or digital marketing background. Read this simple explanation first, learn how our 3 Smart AI Assistants work, and then complete the <strong>6-step practice test</strong> so you experience everything before meeting real business owners.</p>
     </section>
 
     <nav class="quick-nav" aria-label="Guide sections">
       <a href="#why-it-exists" class="quick-pill">1. Why Kedirectory Exists</a>
       <a href="#three-portals" class="quick-pill">2. The 3 Parts</a>
-      <a href="#hands-on-test" class="quick-pill">3. Hands-On Practice Test (Steps 1&ndash;6)</a>
-      <a href="#field-checklist" class="quick-pill">4. Field Quality Checklist</a>
-      <a href="#maps-guide" class="quick-pill">5. 30-Sec Maps Pin Guide</a>
-      <a href="#owner-pitch" class="quick-pill">6. What to Tell Owners</a>
+      <a href="#three-ais" class="quick-pill">3. The 3 AIs &amp; Niche Details</a>
+      <a href="#hands-on-test" class="quick-pill">4. Practice Test (Steps 1&ndash;6)</a>
+      <a href="#field-checklist" class="quick-pill">5. Real Business Checklist</a>
+      <a href="#maps-guide" class="quick-pill">6. Maps Guide &amp; Rules</a>
+      <a href="#owner-pitch" class="quick-pill">7. Payments, SMS Top-Up &amp; Pitch</a>
     </nav>
 
     <!-- SECTION 1: WHY IT EXISTS (PLAIN LANGUAGE) -->
@@ -314,11 +326,70 @@
       </div>
     </section>
 
-    <!-- SECTION 3: HANDS-ON PRACTICE SANDBOX (DETAILED STEP BY STEP) -->
+    <!-- SECTION 3: THE 3 SMART AIs + WHY NICHE DETAILS ARE CRITICAL -->
+    <section id="three-ais" class="card">
+      <h2>🤖 3. How the 3 AI Assistants Work (And Why Category Details Are a Big Win!)</h2>
+      <p>One of the biggest reasons Kenyan business owners love Kedirectory is that it is <strong>not just a dead page</strong> &mdash; it comes with <strong>3 smart AI helpers</strong> that work 24 hours a day for free to bring customers straight to the owner:</p>
+
+      <div class="portal-grid">
+        <div class="portal-card">
+          <span class="portal-tag tag-blue">AI #1 &bull; Homepage AI</span>
+          <h4>Kenya-Wide Guide</h4>
+          <p>Lives on the main homepage (<strong>kedirectory.co.ke</strong>). A visitor can ask anything across Kenya &mdash; in <strong>English, Swahili, or Sheng</strong> (even with spelling mistakes!) &mdash; and the AI finds the right business with direct links and contacts.</p>
+          <div class="ai-question-list">
+            <strong>Try asking Homepage AI:</strong>
+            <span>&bull; "Is there a bakery in Mpeketoni?"</span>
+            <span>&bull; "Ninataka guesthouse ya bei nafuu Hindi yenye Wi-Fi"</span>
+            <span>&bull; "What is their WhatsApp number?"</span>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <span class="portal-tag tag-orange">AI #2 &bull; Directory AI</span>
+          <h4>Side-by-Side Comparison Helper</h4>
+          <p>Lives inside every category list page (for example <em>Guesthouses in Mpeketoni</em>). Instead of reading 10 pages one by one, a busy customer asks the AI to compare prices, features, or locations and give them the best match.</p>
+          <div class="ai-question-list">
+            <strong>Try asking Directory AI:</strong>
+            <span>&bull; "Which ones have free Wi-Fi and parking?"</span>
+            <span>&bull; "Compare prices of all options here"</span>
+            <span>&bull; "Give me phone numbers for the top 3"</span>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <span class="portal-tag tag-green">AI #3 &bull; Business Page AI</span>
+          <h4>24/7 Personal Salesperson</h4>
+          <p>Lives on <strong>every single business page</strong>. It acts like a trained shop attendant who knows the business's prices, services, hours, directions, M-Pesa info, and booking rules &mdash; and hands customers <strong>Call, WhatsApp &amp; Book Now</strong> buttons at 2 AM!</p>
+          <div class="ai-question-list">
+            <strong>Try asking Business AI:</strong>
+            <span>&bull; "What services or items do you offer and prices?"</span>
+            <span>&bull; "Where are you located and when do you open?"</span>
+            <span>&bull; "How can I pay and can I book now?"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:16px;">
+        <strong>🔥 BIG ADVICE: Always Add As Many True Category (Niche) Details As Possible!</strong>
+        <p style="margin-top:6px; margin-bottom:6px;">Think of it like this: <strong>The AI and Google can ONLY recommend what you write on the page!</strong></p>
+        <ul>
+          <li><strong>Why skipping details loses customers:</strong> Suppose a guesthouse actually has <em>Free Wi-Fi, Hot Shower, Backup Generator, and Parking</em>, or a signage shop makes <em>3D Letters, LED Light Boxes, and Banners</em>, but you only tick 1 or 2 boxes. When a customer asks Google or the AI <em>"Who has LED light boxes in Mpeketoni?"</em> or <em>"Which guesthouse has backup power?"</em>, the AI will <strong>skip that business</strong> because that detail wasn't ticked!</li>
+          <li><strong>Why ticking every true detail is a massive win:</strong>
+            <ol style="margin-top:4px;">
+              <li><strong>Shows up in way more Google searches</strong> (people search specific things like <em>"24-hour pharmacy"</em>, <em>"wedding cakes"</em>, <em>"solar installation"</em>).</li>
+              <li><strong>All 3 AIs recommend the business with confidence</strong> and quote exact services and amenities.</li>
+              <li><strong>Customers trust the business faster</strong> and tap Call, WhatsApp, or Book Now immediately instead of looking elsewhere.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HANDS-ON PRACTICE SANDBOX (DETAILED STEP BY STEP) -->
     <section id="hands-on-test" class="card">
       <div class="practice-header">
         <div>
-          <h2 style="margin-bottom:2px;">🧪 3. Your Hands-On Practice Test (Step-by-Step)</h2>
+          <h2 style="margin-bottom:2px;">🧪 4. Your Hands-On Practice Test (Step-by-Step)</h2>
           <p style="margin:0; color:var(--muted); font-size:0.88rem;">Follow every step slowly on your phone or computer. Tick each step as you finish it.</p>
         </div>
         <span id="practiceProgressPill" class="progress-pill">0 / 6 Steps Done</span>
@@ -338,7 +409,7 @@
           <div class="practice-title-wrap">
             <span class="step-num">1</span>
             <div>
-              <h3>Create Your Imaginary Test Business</h3>
+              <h3>Create Your Imaginary Test Business (With Full Details)</h3>
               <span class="practice-sub">In Employee Portal &bull; ~5 minutes</span>
             </div>
           </div>
@@ -349,9 +420,10 @@
             <li>Tap the orange <strong>+ Create Page</strong> button at the top of this screen.</li>
             <li>Make up an imaginary business, e.g., <strong>Test - Amina Fresh Bakery</strong> (or a guesthouse, salon, hardware, etc.) in your current town.</li>
             <li>Put <strong>your own Kenyan phone number</strong> in both Phone and WhatsApp.</li>
-            <li>Type the business category (for example <em>Bakery</em>) and tap <strong>Load Niche Fields</strong>, then tick a few options it offers.</li>
+            <li>Type the business category (for example <em>Bakery</em>) and tap <strong>Load Niche Fields</strong>.</li>
+            <li><strong>Important &mdash; Add lots of Category Details:</strong> Tick as many services, products, amenities, and payment options as fit your test business (this feeds both Google Search and all 3 AI assistants!).</li>
             <li>Open Google Maps on your phone, copy any nearby location share link, paste it into the <strong>Maps Link Extractor</strong>, and tap <strong>Extract Pin</strong> (see <a href="#maps-guide">Maps Guide below</a>).</li>
-            <li>Write short directions (e.g., <em>"Test shop opposite main stage, blue gate"</em>), opening hours (e.g., <em>"Mon-Sat 8am - 8pm"</em>), a short 2-sentence description, and upload 1 clear photo from your phone.</li>
+            <li>Write clear directions (e.g., <em>"Test shop opposite main stage, blue gate"</em>), opening hours (e.g., <em>"Mon-Sat 8am - 8pm"</em>), a 2&ndash;3 sentence description, and upload 1 clear photo from your phone.</li>
             <li>Tap <strong>Create Business Page</strong>. On the green success box, tap <strong>🚀 Publish Now</strong>, then wait <strong>3 to 5 minutes</strong> for the public website to rebuild.</li>
           </ol>
           <div class="step-links">
@@ -367,33 +439,31 @@
           <div class="practice-title-wrap">
             <span class="step-num">2</span>
             <div>
-              <h3>Find Your Test Business on the Public Website (Just Like a Customer!)</h3>
-              <span class="practice-sub">Learn all 3 ways customers discover businesses on kedirectory.co.ke</span>
+              <h3>Find Your Test Business &amp; Test All 3 AI Assistants</h3>
+              <span class="practice-sub">Practice searching &amp; chatting just like a real Kenyan customer</span>
             </div>
           </div>
           <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s2" /> Mark Done</label>
         </div>
         <div class="practice-body">
-          <p>After 3&ndash;5 minutes, open <a href="https://kedirectory.co.ke" target="_blank" rel="noopener"><strong>kedirectory.co.ke</strong></a> in a new tab (refresh with <code>Ctrl+F5</code> or pull down on your phone). Practice finding your test business using <strong>all 3 ways</strong> a real customer uses:</p>
+          <p>After 3&ndash;5 minutes, open <a href="https://kedirectory.co.ke" target="_blank" rel="noopener"><strong>kedirectory.co.ke</strong></a> in a new tab (refresh with <code>Ctrl+F5</code> or pull down on your phone). Practice finding your test business using <strong>all 3 ways</strong> and test <strong>all 3 AI helpers</strong>:</p>
 
           <div class="sub-box">
-            <div class="sub-box-title">🔍 Way A: Search Using the AI Search Bar (Top of Homepage)</div>
+            <div class="sub-box-title">🔍 Way A &amp; AI #1: Search Using the Homepage AI Search Bar</div>
             <ol>
               <li>Click inside the white search bar at the top of <strong>kedirectory.co.ke</strong>.</li>
-              <li>Type a natural question like: <em>"Is there a bakery in [Your Town]?"</em> or type <em>"Test - Amina Fresh Bakery"</em> and tap <strong>Ask AI</strong>.</li>
-              <li>Watch the Kedirectory AI find your business, explain what it offers, and give you a <strong>clickable blue link</strong> straight to the page!</li>
+              <li>Ask a real question like: <em>"Is there a bakery in [Your Town]?"</em> (or try Swahili: <em>"Ninataka bakery [Your Town]"</em>) and tap <strong>Ask AI</strong>.</li>
+              <li>Watch the <strong>Homepage AI</strong> find your business, list its details, and give you a <strong>clickable blue link</strong>. Ask a follow-up question like <em>"What services do they offer and what is their WhatsApp?"</em>!</li>
             </ol>
           </div>
 
           <div class="sub-box">
-            <div class="sub-box-title">📍 Way B: Find by Town Under "Find Directories &amp; Businesses by Location"</div>
+            <div class="sub-box-title">📍 Way B &amp; AI #2: Find by Town + Test the Directory Comparison AI</div>
             <ol>
-              <li>Scroll down to <strong>Find Directories &amp; Businesses by Location</strong>.</li>
-              <li>Tap the dropdown <strong>"-- Choose a location in Kenya --"</strong> and select your town.</li>
-              <li>You will see all categories and businesses in that town:
+              <li>Scroll down to <strong>Find Directories &amp; Businesses by Location</strong>, pick your town in <strong>"-- Choose a location in Kenya --"</strong>, and look at the cards:
                 <ul>
-                  <li>If your business was placed inside a <strong>Category Directory</strong> (blue pill like <em>1 listing</em> or <em>2 listings</em>), tap the category name, then tap your business on that list.</li>
-                  <li>If your business has its own <strong>Standalone Page</strong> (green <em>Business</em> pill), tap your business name directly!</li>
+                  <li>If your business is inside a <strong>Category Directory</strong> (blue pill like <em>1 listing</em> or <em>5 listings</em>), open that directory page, tap the blue <strong>Ask AI</strong> button at bottom-right, and test <strong>Directory AI</strong>: ask <em>"Compare these options"</em> or <em>"Which one has [a detail you added]?"</em></li>
+                  <li>If your business has its own <strong>Standalone Page</strong> (green <em>Business</em> pill), tap your business name directly! (You can also open any town directory like <em>Guesthouses</em> to practice testing Directory AI.)</li>
                 </ul>
               </li>
             </ol>
@@ -403,12 +473,24 @@
             <div class="sub-box-title">🏪 Way C: Search Under "Featured Local Businesses Across Kenya"</div>
             <ol>
               <li>Scroll down to <strong>Featured Local Businesses Across Kenya</strong> (for standalone business pages).</li>
-              <li>Either pick your town in the <strong>"-- Choose a location in Kenya --"</strong> dropdown, OR type part of your business name/service (e.g., <em>"Amina"</em> or <em>"Bakery"</em>) into the <strong>Search business or service</strong> box.</li>
-              <li>Your business card pops up instantly &mdash; tap it to open the page! <em>(Tip: From your Employee Dashboard, you can also tap <strong>View ↗</strong> anytime as a shortcut.)</em></li>
+              <li>Pick your town in the dropdown OR type part of your business name/service (e.g., <em>"Amina"</em> or <em>"Bakery"</em>) into the search box &mdash; tap your card to open the page! <em>(Tip: You can also tap <strong>View ↗</strong> on your Employee Dashboard anytime.)</em></li>
             </ol>
           </div>
 
-          <p><strong>Once on your test page:</strong> Notice the <strong>orange "Unclaimed" badge</strong> and the yellow <strong>"Claim this business &rarr;"</strong> box. Scroll down to see <em>Call, WhatsApp, On This Page, Quick Facts, Details, Directions, Map, FAQs, and Full Review</em>, and tap <strong>Ask AI</strong> (bottom-right) to ask a question about your page.</p>
+          <div class="sub-box">
+            <div class="sub-box-title">🤖 Test AI #3: The Business Page Salesperson AI</div>
+            <ol>
+              <li>On your test business page, notice the <strong>orange "Unclaimed" badge</strong> and yellow <strong>"Claim this business &rarr;"</strong> box. Scroll through <em>Quick Facts</em> and <em>Details</em> to see all the category details you added!</li>
+              <li>Tap the blue <strong>Ask AI</strong> button at bottom-right and test it with real customer questions:
+                <ul>
+                  <li><em>"What services or products do you offer?"</em></li>
+                  <li><em>"Do you have [mention a specific detail you ticked]?"</em></li>
+                  <li><em>"Where are you located and what time do you open?"</em></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
           <div class="step-links">
             <a href="https://kedirectory.co.ke" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Open kedirectory.co.ke ↗</a>
           </div>
@@ -471,7 +553,7 @@
               <li>Tap <strong>✏️ Edit Details</strong> (or <strong>Continue Setup</strong>) on your card.</li>
               <li><strong>Step 1 (Contacts &amp; Hours):</strong> Confirm phone, WhatsApp, opening hours, and optional website/social links, then tap <strong>Next &rarr;</strong>.</li>
               <li><strong>Step 2 (Story &amp; Info):</strong> Write a short <strong>Your Business Story</strong> (e.g., <em>"Started in 2022 to bake fresh cakes and bread every morning..."</em>).</li>
-              <li><strong>Step 3 (Location &amp; Details):</strong> Check your Map pin &amp; category features.</li>
+              <li><strong>Step 3 (Location &amp; Details):</strong> Check your Map pin &amp; add/verify even more niche details!</li>
               <li><strong>Step 4 (Photos):</strong> Tap a gallery folder chip (e.g., <em>Cakes &amp; Pastries</em> or <em>Interior</em>) and upload 2&ndash;3 extra photos to see how the Photo Gallery builds!</li>
               <li><strong>Step 5 (Review &amp; Save):</strong> Check the summary and tap <strong>Save Changes</strong>.</li>
             </ol>
@@ -489,17 +571,23 @@
                   <li>Optionally upload 1&ndash;3 photos for that item, then tap <strong>Save Item</strong>. Add at least 2 items!</li>
                 </ul>
               </li>
-              <li><strong>Step 2 &mdash; Direct Payments:</strong> Tick how customers can pay you (*Pay when I arrive*, *Pay after confirmation*, *I have paid via M-Pesa*), and enter your test M-Pesa phone, Till, or Paybill (customers pay you directly &mdash; 0% fee).</li>
+              <li><strong>Step 2 &mdash; Direct Payments:</strong> Tick how customers can pay you (<em>Pay when I arrive</em>, <em>Pay after confirmation</em>, <em>I have paid via M-Pesa</em>), and enter your test M-Pesa phone, Till, or Paybill (customers pay you directly &mdash; 0% fee).</li>
               <li><strong>Step 3 &mdash; Booking Rules:</strong> Choose advance notice (e.g., <em>At least 2 hours before</em>), service mode, and add 1 simple rule (e.g., <em>"Orders must be confirmed before pickup"</em>).</li>
               <li><strong>Step 4 &mdash; Preview &amp; Finish:</strong> Check the live customer preview and click <strong>Save Booking Setup</strong>!</li>
             </ol>
           </div>
 
           <div class="sub-box">
-            <div class="sub-box-title">D. Page Health &amp; Analytics + SMS Wallet Tabs</div>
+            <div class="sub-box-title">D. Page Health &amp; Analytics + Why Owners Top Up Their SMS Wallet</div>
             <ul>
-              <li><strong>📊 Page Health &amp; Analytics tab:</strong> See the <strong>0&ndash;100 Page Health Score</strong>, 1-tap tips to get 100/100, and where owners watch their Views, Phone Call clicks, WhatsApp clicks, and Booking clicks.</li>
-              <li><strong>💳 SMS Wallet &amp; Statement tab:</strong> Owners load small SMS credits (via M-Pesa) so both the owner and customer receive instant SMS notifications when a booking is placed or confirmed. <em>(Note: Ask Admin if you want a small KES 5 test SMS credit added for Step 5, or you can still test the free WhatsApp Customer confirmation button!)</em></li>
+              <li><strong>📊 Page Health &amp; Analytics tab:</strong> See the <strong>0&ndash;100 Page Health Score</strong>, 1-tap tips to reach 100/100, and where owners watch their Views, Phone Call clicks, WhatsApp clicks, and Booking clicks.</li>
+              <li><strong>💳 SMS Wallet &amp; Statement tab (Why Owners Top Up!):</strong>
+                <ul>
+                  <li>Most busy Kenyan business owners do not sit watching a website all day &mdash; and many work in areas where mobile data is off.</li>
+                  <li>When an owner tops up a small amount (e.g., <strong>KES 50 or KES 100</strong> via M-Pesa, at only <strong>KES 1 per SMS</strong>), Kedirectory sends <strong>instant SMS alerts to their phone</strong> the moment a customer books, AND sends an <strong>instant confirmation SMS to the customer's phone</strong> when the owner accepts!</li>
+                  <li><strong>Important:</strong> Their business page, Call/WhatsApp buttons, and the 24/7 AI Chat stay <strong>100% free</strong> and NEVER use SMS wallet credit. <em>(Ask Admin if you want KES 5 test SMS credit added for Step 5 &mdash; or you can still test bookings and confirm for free via WhatsApp!)</em></li>
+                </ul>
+              </li>
             </ul>
           </div>
 
@@ -516,7 +604,7 @@
           <div class="practice-title-wrap">
             <span class="step-num">5</span>
             <div>
-              <h3>Test Bookings, SMS/Phone Alerts &amp; Every Button End-to-End</h3>
+              <h3>Test Bookings, AI Salesperson, SMS/Phone Alerts &amp; Every Button End-to-End</h3>
               <span class="practice-sub">Act as the Customer first, then switch to Owner to accept the booking</span>
             </div>
           </div>
@@ -532,7 +620,7 @@
                   <li><strong>📞 Call:</strong> Tap it and check that it dials your phone number.</li>
                   <li><strong>💬 WhatsApp:</strong> Tap it and check that WhatsApp opens ready to chat with your number.</li>
                   <li><strong>🗺️ Map / Directions:</strong> Tap it and confirm Google Maps opens at your pin.</li>
-                  <li><strong>🤖 Ask AI:</strong> Tap <strong>Ask AI</strong> at bottom-right, ask <em>"What are your prices and can I book?"</em>, watch the AI quote your exact KES prices, then tap <strong>📅 Book / Order Now</strong> inside the chat!</li>
+                  <li><strong>🤖 Ask AI (Salesperson Test):</strong> Tap <strong>Ask AI</strong> at bottom-right, ask <em>"How much are your items, what are your booking rules, and how can I pay?"</em> &mdash; watch how the AI now quotes your exact KES prices, rules, and M-Pesa options! Then tap <strong>📅 Book / Order Now</strong> inside the chat!</li>
                 </ul>
               </li>
               <li><strong>Fill &amp; Submit a Test Booking:</strong>
@@ -576,7 +664,7 @@
           <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s6" /> Mark Done</label>
         </div>
         <div class="practice-body">
-          <p>Never leave practice pages on the live website. Once you have finished testing all 5 steps above and feel confident explaining every button, message Admin on WhatsApp so he deletes your test business, test claim, and test bookings cleanly:</p>
+          <p>Never leave practice pages on the live website. Once you have finished testing all 5 steps above and feel confident explaining the 3 AIs, bookings, SMS wallet, and owner tools, message Admin on WhatsApp so he deletes your test business, test claim, and test bookings cleanly:</p>
           <div class="step-links">
             <a href="https://wa.me/254741986556?text=Hi%20Steve%2C%20I%20finished%20my%20full%20end-to-end%20practice%20test.%20Please%20clean%20up%20my%20test%20business%20%22Test%20-%20...%22%20and%20test%20bookings.%20I%20am%20ready%20for%20real%20businesses!" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 Tell Admin to Clean Up My Test Page</a>
           </div>
@@ -584,10 +672,10 @@
       </div>
     </section>
 
-    <!-- SECTION 4: FIELD QUALITY CHECKLIST -->
+    <!-- SECTION 5: FIELD QUALITY CHECKLIST -->
     <section id="field-checklist" class="card">
-      <h2>✅ 4. Real Business Checklist (Before Clicking Create)</h2>
-      <p>When creating real pages for businesses in the field, complete all 8 items so Google shows their page higher and owners say <em>"Wow!"</em> when they open their link:</p>
+      <h2>✅ 5. Real Business Checklist (Before Clicking Create)</h2>
+      <p>When creating real pages for businesses in the field, complete all 8 items &mdash; especially <strong>Category Details</strong> &mdash; so Google shows their page higher and all 3 AI assistants recommend them:</p>
       <ul class="checklist">
         <li>📞 Real Phone &amp; WhatsApp Number (07xx / 01xx / +254 format)</li>
         <li>📍 Exact Town &amp; County (check carefully &mdash; e.g., Hindi is in Lamu County, Ruaka is in Kiambu County)</li>
@@ -595,14 +683,14 @@
         <li>🧭 Clear Landmark Directions (e.g., <em>"Opposite Equity Bank, 2nd floor, blue signage"</em>)</li>
         <li>🕒 Real Opening &amp; Closing Hours (Mon&ndash;Sun)</li>
         <li>📝 Honest, Clear Description of what the business actually does (at least 2&ndash;3 sentences)</li>
-        <li>🏷️ Category Services &amp; Features ticked accurately</li>
+        <li>🏷️ <strong>As Many Real Category (Niche) Details As Possible</strong> (ask the owner about Wi-Fi, parking, delivery, M-Pesa, products, services, materials, warranty &mdash; never leave these thin!)</li>
         <li>📸 1 Bright, Clear Front Photo of the business or their work (under 8 MB)</li>
       </ul>
     </section>
 
-    <!-- SECTION 5: 30-SECOND MAPS GUIDE + RULES -->
+    <!-- SECTION 6: 30-SECOND MAPS GUIDE + RULES -->
     <section id="maps-guide" class="card">
-      <h2>📍 5. 30-Second Google Maps Pin Guide &amp; Important Rules</h2>
+      <h2>📍 6. 30-Second Google Maps Pin Guide &amp; Important Rules</h2>
       <ol>
         <li>Stand near or search the business on <strong>Google Maps</strong> on your phone (or press and hold on the building on the map until a red pin drops).</li>
         <li>Tap <strong>Share</strong> &rarr; <strong>Copy link</strong> (looks like <code>https://maps.app.goo.gl/...</code>).</li>
@@ -613,21 +701,42 @@
       <h3>Good Rules to Know</h3>
       <ul>
         <li><strong>Create Business Page vs. Create Directory Hub:</strong> Almost always use <strong>+ Create Business Page</strong> &mdash; the system automatically puts the business into the right town category list or makes a clean standalone page for them. Only use <strong>+ Create Directory Hub</strong> if you are starting a brand-new town + category list from scratch (and include the 1st business).</li>
-        <li><strong>Fixing Mistakes Before Claiming:</strong> If a business is still <em>Unclaimed</em>, tap <strong>Edit</strong> on your Dashboard to fix any phone number, photo, map pin, or text (up to 3 text refreshes per page).</li>
+        <li><strong>Fixing Mistakes Before Claiming:</strong> If a business is still <em>Unclaimed</em>, tap <strong>Edit</strong> on your Dashboard to fix any phone number, photo, map pin, or add more category details (up to 3 text refreshes per page).</li>
         <li><strong>Once the Owner Claims:</strong> They get 14 days free to try everything, your Edit button locks so their account stays private to them, and you can still watch their views and leads grow in your <strong>Work Health &amp; Page Performance</strong> tab!</li>
         <li><strong>Daily Pace:</strong> You can create up to 25 quality pages per day (1 minute gap between pages) and upload up to 25 photos per hour.</li>
       </ul>
     </section>
 
-    <!-- SECTION 6: HOW TO EXPLAIN TO A BUSINESS OWNER -->
+    <!-- SECTION 7: PAYMENTS, SMS TOP-UP & OWNER PITCH -->
     <section id="owner-pitch" class="card">
-      <h2>💬 6. How to Explain Kedirectory to a Business Owner (Simple Words)</h2>
-      <p>Never confuse a business owner with technical words. Keep it to <strong>3 simple benefits</strong> they care about:</p>
+      <h2>💬 7. Explaining Payments, SMS Wallet Top-Ups &amp; Pitching Owners</h2>
+      <p>Business owners often ask: <em>"How much do I pay, and why is there an SMS Wallet?"</em> Explain these two clearly so there is zero confusion:</p>
+
+      <div class="compare-grid">
+        <div class="compare-box blue-box">
+          <h4>📅 1. Annual Plan (KES 2,000 / Year)</h4>
+          <ul>
+            <li><strong>First 14 days are 100% FREE</strong> after claiming.</li>
+            <li>After 14 days, <strong>KES 2,000/year</strong> (via M-Pesa <code>0741 986 556</code>) keeps their <strong>Call, WhatsApp, Book Now, Website, Socials, and Full Photo Gallery</strong> active for 12 months.</li>
+            <li>If not renewed, the page stays on Google, but contact &amp; booking buttons pause until paid.</li>
+          </ul>
+        </div>
+        <div class="compare-box amber-box">
+          <h4>📩 2. SMS Wallet Top-Up (From KES 50, ~KES 1/SMS)</h4>
+          <ul>
+            <li><strong>Why owners top up:</strong> So they get an <strong>instant SMS on their phone</strong> when a customer books (even when their data is off!) AND the customer gets an <strong>instant confirmation SMS</strong> when the owner accepts.</li>
+            <li><strong>100% optional &amp; separate:</strong> Their listing page and <strong>24/7 AI Chat NEVER use SMS credit</strong>.</li>
+            <li>Even at KES 0 SMS credit, bookings still show in their dashboard and they can confirm for free on WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3 Simple Benefits to Tell Every Business Owner</h3>
       <div class="callout callout-green">
         <ol>
-          <li><strong>"I already built your page &mdash; look at it on your phone right now."</strong> (Show them their live page on <code>kedirectory.co.ke</code> first!)</li>
-          <li><strong>"When people in town search Google, they find your phone, WhatsApp, and directions directly &mdash; with zero middlemen."</strong></li>
-          <li><strong>"Try it 100% free for 14 days, including an AI assistant and online booking page. If you love it, it's only KES 2,000 for a full year (less than KES 6 a day)."</strong></li>
+          <li><strong>"I already built your page &mdash; look at it on your phone right now."</strong> (Show them their live page on <code>kedirectory.co.ke</code> and let them tap <strong>Ask AI</strong>!)</li>
+          <li><strong>"When people in town search Google or ask our AI, they find your phone, WhatsApp, and directions directly &mdash; with zero middlemen."</strong></li>
+          <li><strong>"Try it 100% free for 14 days, including your 24/7 AI salesperson and online booking page. If you love it, it's only KES 2,000 for a full year (less than KES 6 a day)."</strong></li>
         </ol>
       </div>
 
@@ -636,10 +745,10 @@
 
 Preview your page here: [Live Page URL]
 
-You can claim ownership free (includes a 14-day trial with photo gallery, AI chat &amp; online booking tools) using this direct link:
+You can claim ownership free (includes a 14-day trial with photo gallery, 24/7 AI assistant &amp; online booking tools) using this direct link:
 [Owner Claim Link]
 
-Let me know if you'd like me to update anything before you claim it!</div>
+Let me know if you'd like me to add more details before you claim it!</div>
       <button type="button" id="copyPitchBtn" class="btn btn-outline">Copy Pitch Script</button>
       <span id="copyPitchMsg" style="margin-left:10px; font-size:0.84rem; color:var(--green); font-weight:700;"></span>
     </section>
