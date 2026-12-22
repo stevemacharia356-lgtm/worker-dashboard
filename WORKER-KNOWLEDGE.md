@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.6 (PHASE 5E COMPLETE)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.7 (PHASE 5E + BEGINNER TRAINING PLAYBOOK)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -15,24 +15,25 @@ Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's m
 9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, and real page view/click traction when available.
 10. Trigger debounced manual site builds (dispatches to GitHub Actions Astro SSG).
 11. Monitor personal Work Health (Claim Rate %, Paid Rate %, E-E-A-T Quality Score, daily/weekly pace) and live page performance (views, calls, WhatsApp, maps, book clicks, AI chats, leads) both pre-claim and post-claim via `workerGetAnalytics`.
+12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`).
 
 FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V2.9.8)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V2.9.9)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V2.8)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V2.9)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V4.9)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.1)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.6)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.7)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -61,7 +62,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Visual Design System:
   * Brand KE Badge: `#0066cc` (`--blue`), hover `#0052a3`
   * Primary Navy Background/Text: `#0f172a` (`--navy`), `#1e293b` (`--navy-light`)
-  * Primary Accent / CTA Orange: `#ea580c` (`--orange`), hover `#c2410c` (`--orange-dark`)
+  * Primary Accent / CTA Orange: `#ea580c` (`--orange`), hover `#c2410c`
   * Neutral Background: `#f8fafc` (`--bg`), Card Background: `#ffffff` (`--card`)
   * Borders: `#e2e8f0` (`--border`), Inputs: `#cbd5e1`
   * Status Pills:
@@ -294,14 +295,14 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Pre-Submit Completeness & URL Gate: Enforces the same strict validation and URL format checks before saving.
    - Save & Publish: Saves via `workerUpdatePage` and provides instant `🚀 Publish Site Now` button.
 
-5. `how-it-works.html` (Employee Playbook & Field Guide):
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
-   - 4-Step Field Workflow: Check Duplicates &rarr; Fill Real Local Facts + Photo + Pin &rarr; Publish Site &rarr; Send 1-Tap WhatsApp Owner Pitch.
-   - E-E-A-T Completeness Checklist: 8 quality checkpoints for top Google ranking.
-   - 30-Second Google Maps Pin Guide: Step-by-step phone instructions for copying clean map links.
-   - Placement & Editing Rules: Explains Hybrid Brain Matcher routing, 3-regen AI limit, 0-cost contact edits, claimed-page lock, and daily guardrails.
-   - Copyable WhatsApp Owner Claim Pitch Template with 1-click "Copy Pitch Script" button.
-   - Direct Admin Helpline banner with 1-tap WhatsApp and Phone call links to `0741 986 556`.
+5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.7):
+   - Real-time `onSnapshot` revocation watcher on `workers/{uid}` + quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`).
+   - **Section 1 (Why Kedirectory Exists):** Non-technical explanation contrasting WhatsApp Status / Facebook posts / costly custom websites with Kedirectory's permanent Google-searchable shop, 1-tap direct calls/WhatsApp, 24/7 AI assistant, and KES 2,000/year after 14-day free trial.
+   - **Section 2 (The 3 Parts):** Visual explanation of `employee.kedirectory.co.ke`, `kedirectory.co.ke`, and `owners.kedirectory.co.ke`.
+   - **Section 3 (The 3 AI Assistants & Category Details):** Explains Homepage AI (Kenya-wide, English/Swahili/Sheng), Directory AI (side-by-side comparison), and Business Page AI (24/7 personal salesperson with Call/WhatsApp/Book buttons) with real sample questions, plus strong guidance on ticking as many true Category (Niche) Details as possible.
+   - **Section 4 (Interactive 6-Step Hands-On Practice Walkthrough):** Per-user `localStorage` checkbox tracker (`ke_emp_practice_v1_{uid}`) guiding beginners through: (1) Creating a `"Test - ..."` business with their own phone/WhatsApp & rich category details + publishing, (2) Finding it on `kedirectory.co.ke` via all 3 search paths (AI Search Bar, Town Directory dropdown, Featured Businesses search) & testing all 3 AIs, (3) Tapping Claim, signing up a test Owner account, and messaging Admin (`0741 986 556`) to approve, (4) Exploring Owner Dashboard (`Share & Link`, 5-step Edit Details + Gallery Photos, 4-step Booking Setup with items/KES prices/M-Pesa/rules, Page Health & Analytics, SMS Wallet), (5) End-to-end customer test (Call, WhatsApp, Map, AI Salesperson, Booking Form submission, `📋 My Bookings` 30-day tracker, Owner Dashboard refresh & Confirm, and phone SMS alerts), and (6) Messaging Admin to clean up test pages.
+   - **Section 5 & 6:** 8-item Real Business Checklist, 30-second Google Maps Pin Guide, and placement/edit/daily rules.
+   - **Section 7 (Payments, SMS Wallet Top-Up & Owner Pitch):** Clear side-by-side comparison of **Annual Plan (`KES 2,000/year`)** vs. **SMS Wallet Top-Up (`From KES 50, ~KES 1/SMS`)** explaining why owners top up for instant offline booking SMS alerts (`TALK-SASA`) while their listing page and 24/7 AI Chat remain 100% free, 3 simple pitch points, copyable WhatsApp Owner Claim Pitch template (`#copyPitchBtn`), and Admin Helpline (`0741 986 556`).
 
 6. `robots.txt`:
    - Contains `User-agent: *` / `Disallow: /` to block all search engine crawlers from indexing employee portal routes.
@@ -342,8 +343,8 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + live watcher
-├── how-it-works.html — Employee Playbook, E-E-A-T Checklist, Maps Guide, WhatsApp Pitch Script
-└── WORKER-KNOWLEDGE.md — This file (V1.6)
+├── how-it-works.html — Beginner Employee Playbook, 3 AIs Guide, 6-Step End-to-End Practice Walkthrough, SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
+└── WORKER-KNOWLEDGE.md — This file (V1.7)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -364,8 +365,9 @@ DEPLOYMENT & REPO COMMANDS:
 - Security Hardening (robots.txt, strict CSP, open-tab revocation, URL validation): COMPLETE & VERIFIED
 - Phase 4E (Custom Domain & Ecosystem Verification): COMPLETE & VERIFIED
 - Phase 5E (Work Health & Post-Claim Page Performance Analytics): COMPLETE & VERIFIED
+- Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.7): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V2.9.8, Owner Dashboard V2.8, Admin Dashboard V4.9, Employee Portal V1.6) are now fully operational, synchronized with Phase 5 Ecosystem Analytics & Page Health, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V2.9.9, Owner Dashboard V2.9, Admin Dashboard V5.1, Employee Portal V1.7) are now fully operational, synchronized with Phase 5 Ecosystem Analytics & Page Health, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
