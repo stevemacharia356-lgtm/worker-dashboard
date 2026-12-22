@@ -22,9 +22,13 @@
       --green-border: #bbf7d0;
       --blue-bg: #eff6ff;
       --blue-border: #bfdbfe;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -32,7 +36,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .topbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
@@ -57,43 +61,134 @@
     .gate-loading { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; color: var(--muted); }
     .hidden { display: none !important; }
 
-    .main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; }
+    .main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 16px 44px; }
 
     .hero-box {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 26px 24px;
-      margin-bottom: 22px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
-    .hero-box h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
-    .hero-box p { color: #cbd5e1; font-size: 0.95rem; max-width: 720px; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(186, 230, 253, 0.3);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .hero-box h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
+    .hero-box p { color: #dbeafe; font-size: 0.96rem; max-width: 740px; }
+
+    .quick-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    }
+    .quick-pill {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      color: var(--navy); background: var(--card); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; transition: all 0.15s ease;
+    }
+    .quick-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); }
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+      scroll-margin-top: 76px;
     }
-    .card h2 { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .card p { font-size: 0.92rem; color: #334155; margin-bottom: 10px; }
-    .card ul, .card ol { margin-left: 20px; color: #334155; font-size: 0.91rem; }
-    .card li { margin-bottom: 7px; }
+    .card h2 { font-size: 1.16rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin: 14px 0 6px; }
+    .card p { font-size: 0.93rem; color: #334155; margin-bottom: 10px; }
+    .card ul, .card ol { margin-left: 20px; color: #334155; font-size: 0.92rem; }
+    .card li { margin-bottom: 8px; }
+
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    @media (max-width: 680px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-box { border-radius: 12px; padding: 15px 16px; border: 1px solid var(--border); }
+    .compare-box.old { background: #fef2f2; border-color: #fecaca; }
+    .compare-box.new { background: var(--green-bg); border-color: var(--green-border); }
+    .compare-box h4 { font-size: 0.93rem; font-weight: 800; margin-bottom: 8px; }
+    .compare-box.old h4 { color: #991b1b; }
+    .compare-box.new h4 { color: #166534; }
+    .compare-box ul { margin-left: 18px; font-size: 0.87rem; }
+
+    .portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 760px) { .portal-grid { grid-template-columns: 1fr; } }
+    .portal-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+    }
+    .portal-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .tag-orange { background: #fff7ed; color: var(--orange-dark); border: 1px solid #fed7aa; }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .portal-card h4 { font-size: 0.96rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .portal-card p { font-size: 0.86rem; color: #475569; margin-bottom: 6px; }
+    .portal-url { font-size: 0.79rem; font-weight: 700; color: var(--blue); word-break: break-all; }
+
+    .callout {
+      border-radius: 11px; padding: 13px 15px; margin: 12px 0; font-size: 0.9rem;
+    }
+    .callout-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); }
+    .callout-blue { background: var(--blue-bg); border: 1px solid var(--blue-border); color: #1e3a8a; }
+    .callout-green { background: var(--green-bg); border: 1px solid var(--green-border); color: #166534; }
+
+    /* Interactive Hands-On Sandbox Steps */
+    .practice-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border);
+      font-size: 0.82rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    }
+    .practice-step {
+      border: 1px solid var(--border); border-radius: 13px; padding: 16px 18px; margin-bottom: 12px;
+      background: #ffffff; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .practice-step.done { border-color: var(--green-border); background: #f7fee7; }
+    .practice-step-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px;
+    }
+    .practice-title-wrap { display: flex; align-items: flex-start; gap: 10px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 999px; background: var(--orange); color: #fff;
+      font-weight: 800; font-size: 0.85rem; margin-top: 1px;
+    }
+    .practice-step.done .step-num { background: var(--green); }
+    .practice-step h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 0 0 2px; }
+    .practice-sub { font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+    .done-toggle {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700;
+      color: var(--navy); background: #f8fafc; border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .done-toggle input { width: 15px; height: 15px; accent-color: var(--green); cursor: pointer; }
+    .practice-body { padding-left: 38px; font-size: 0.9rem; color: #334155; }
+    @media (max-width: 540px) { .practice-body { padding-left: 0; margin-top: 8px; } }
+    .practice-body ul, .practice-body ol { margin-left: 18px; margin-top: 6px; }
+    .practice-body li { margin-bottom: 6px; }
+    .step-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 680px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px;
     }
-    .step-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 999px; background: var(--orange); color: #fff;
-      font-weight: 800; font-size: 0.85rem; margin-bottom: 8px;
-    }
     .step-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .step-card p { font-size: 0.86rem; color: var(--muted); }
 
     .checklist { list-style: none !important; margin-left: 0 !important; }
     .checklist li {
-      padding: 8px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 9px; background: #f8fafc; border: 1px solid var(--border);
       margin-bottom: 8px; font-weight: 600; color: var(--navy);
     }
 
@@ -104,13 +199,14 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 9px;
+      font-size: 0.85rem; font-weight: 700; padding: 8px 13px; border-radius: 9px;
       border: 1px solid transparent; cursor: pointer; text-decoration: none;
     }
     .btn-primary { background: var(--orange); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-whatsapp { background: #16a34a; color: #fff; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
+    .btn-sm { font-size: 0.8rem; padding: 6px 11px; }
 
     .support-banner {
       background: var(--blue-bg); border: 1px solid var(--blue-border); border-radius: 14px;
@@ -145,76 +241,330 @@
 
   <main id="guideMain" class="main hidden">
     <section class="hero-box">
-      <h1>Kedirectory Marketing Employee Playbook</h1>
-      <p>Follow this field guide to publish high-quality Kenyan business pages that rank on Google and convert owners into paid Kedirectory subscribers.</p>
+      <span class="hero-eyebrow">Complete Beginner's Guide &amp; Hands-On Training</span>
+      <h1>Welcome to Kedirectory &mdash; How Everything Works</h1>
+      <p>No marketing or computer background needed. Read this simple guide, then follow the <strong>6-step practice test</strong> below so you experience the exact system as an employee, as a business owner, and as a customer before meeting real clients.</p>
     </section>
 
-    <section class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Check Duplicates &amp; Smart Auto-Fill</h3>
-        <p>Before creating, enter the business name and Kenyan phone so Kedirectory checks if the business already exists. Use Smart Auto-Fill if the business has a website or WhatsApp/Instagram bio.</p>
+    <nav class="quick-nav" aria-label="Guide sections">
+      <a href="#why-it-exists" class="quick-pill">1. Why Kedirectory Exists</a>
+      <a href="#three-portals" class="quick-pill">2. The 3 Parts</a>
+      <a href="#hands-on-test" class="quick-pill">3. Hands-On Practice Test (Steps 1&ndash;6)</a>
+      <a href="#field-checklist" class="quick-pill">4. Field Quality Checklist</a>
+      <a href="#maps-guide" class="quick-pill">5. 30-Sec Maps Pin Guide</a>
+      <a href="#owner-pitch" class="quick-pill">6. What to Tell Owners</a>
+    </nav>
+
+    <!-- SECTION 1: WHY IT EXISTS (PLAIN LANGUAGE) -->
+    <section id="why-it-exists" class="card">
+      <h2>💡 1. Why Kedirectory Exists (In Simple Everyday Words)</h2>
+      <p>Imagine you are travelling to a Kenyan town like Mpeketoni, Hindi, Malindi, or Nakuru, and you urgently need a clean guesthouse, a welder, a pharmacy, or someone to make a signboard for your shop. <strong>Where do you look first?</strong> You open <strong>Google</strong> on your phone and search <em>"guesthouse in Mpeketoni"</em> or <em>"signage in Lamu"</em>.</p>
+      <p>The big problem in Kenya today is that thousands of great local businesses are <strong>invisible on Google</strong>. Even when a business has WhatsApp or Facebook, customers still cannot find them when they actually want to buy.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box old">
+          <h4>❌ What Most Businesses Do Today</h4>
+          <ul>
+            <li><strong>WhatsApp Status disappears in 24 hours</strong> &mdash; and only people who already saved the owner's number see it.</li>
+            <li><strong>Facebook / TikTok posts get buried</strong> &mdash; strangers searching Google for a shop today will never see a post from 3 months ago.</li>
+            <li><strong>Normal websites are expensive</strong> &mdash; paying a developer costs KES 20,000&ndash;50,000+ and still does not show up on Google without extra work.</li>
+          </ul>
+        </div>
+        <div class="compare-box new">
+          <h4>✅ What Kedirectory Gives Every Business</h4>
+          <ul>
+            <li><strong>Permanent Mini-Website on Google</strong> &mdash; shows their photos, services, hours, directions, and Google Maps pin 24/7.</li>
+            <li><strong>1-Tap Direct Contacts (Zero Middlemen)</strong> &mdash; customers call or WhatsApp the owner directly.</li>
+            <li><strong>24/7 Smart AI Assistant</strong> &mdash; answers customer questions (prices, Wi-Fi, directions) even at midnight while the owner sleeps.</li>
+            <li><strong>Online Booking &amp; Direct M-Pesa</strong> &mdash; customers book rooms/services and pay the owner's Till/Paybill directly with <strong>0% commission</strong>, for only <strong>KES 2,000/year</strong> after a <strong>14-day FREE trial</strong>.</li>
+          </ul>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>Fill Real Local Facts + Photo + Pin</h3>
-        <p>Upload 1 clear storefront/service photo (AI auto-writes the alt text), extract the Google Maps pin, and write genuine local landmarks and operating hours.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>Publish Site &amp; Verify Live URL</h3>
-        <p>Click <strong>Publish Now</strong> (15-minute cooldown across the team). New pages go live on <strong>kedirectory.co.ke</strong> within 3&ndash;5 minutes.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">4</div>
-        <h3>Send 1-Tap WhatsApp Owner Pitch</h3>
-        <p>Open your Pipeline, tap <strong>WhatsApp Pitch</strong> on any unclaimed business, and send the owner their live preview link plus their free 14-day trial Claim Link.</p>
+
+      <div class="callout callout-blue">
+        <strong>Why your job is so powerful:</strong> You don't ask business owners to imagine anything. You build their real page <em>first</em>, show it to them already live on Google/Kedirectory, and let them claim it free for 14 days!
       </div>
     </section>
 
-    <section class="card">
-      <h2>✅ E-E-A-T Completeness Checklist (Before Clicking Create)</h2>
-      <p>Google ranks pages higher when real Kenyan local experience and trust details are present:</p>
+    <!-- SECTION 2: HOW THE 3 PARTS WORK TOGETHER -->
+    <section id="three-portals" class="card">
+      <h2>🧩 2. How the 3 Parts of Kedirectory Work Together</h2>
+      <p>Kedirectory has three connected websites. Once you understand all three, you will be able to answer any question a business owner asks:</p>
+
+      <div class="portal-grid">
+        <div class="portal-card">
+          <span class="portal-tag tag-orange">1. Employee Portal</span>
+          <h4>Where YOU Create Starter Pages</h4>
+          <p>You enter real local facts, 1 clear photo, and the Google Maps pin. Kedirectory automatically writes a clean summary, FAQs, and full review for the business.</p>
+          <span class="portal-url">employee.kedirectory.co.ke</span>
+        </div>
+        <div class="portal-card">
+          <span class="portal-tag tag-blue">2. Public Website</span>
+          <h4>Where CUSTOMERS Find Businesses</h4>
+          <p>Customers search on Google or Kedirectory, view photos and prices, tap <strong>Call</strong> or <strong>WhatsApp</strong>, ask the <strong>AI Assistant</strong>, and submit online bookings.</p>
+          <span class="portal-url">kedirectory.co.ke</span>
+        </div>
+        <div class="portal-card">
+          <span class="portal-tag tag-green">3. Owner Dashboard</span>
+          <h4>Where the OWNER Manages Everything</h4>
+          <p>After claiming their page (14 days free), the owner logs in here to upload gallery photos, add their menu/prices, receive booking SMS alerts, and track views &amp; calls.</p>
+          <span class="portal-url">owners.kedirectory.co.ke</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HANDS-ON PRACTICE SANDBOX (STEP BY STEP) -->
+    <section id="hands-on-test" class="card">
+      <div class="practice-header">
+        <div>
+          <h2 style="margin-bottom:2px;">🧪 3. Your Hands-On Practice Test (Do This First!)</h2>
+          <p style="margin:0; color:var(--muted); font-size:0.88rem;">Create an imaginary test business, claim it yourself, test every button, then let Admin delete your test page.</p>
+        </div>
+        <span id="practiceProgressPill" class="progress-pill">0 / 6 Steps Done</span>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Two Golden Rules Before You Start Your Practice Test:</strong>
+        <ol style="margin-top:6px;">
+          <li>Always start your test business name with <strong>"Test - "</strong> (for example: <strong>Test - Amina Fresh Bakery</strong>) so Admin knows it is for training and can clean it up afterwards.</li>
+          <li>Use <strong>your own real phone &amp; WhatsApp number</strong> on the test business so you can actually test calls, WhatsApp messages, and booking alerts on your own phone.</li>
+        </ol>
+      </div>
+
+      <!-- PRACTICE STEP 1 -->
+      <div class="practice-step" data-step="1">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Create an Imaginary Test Business</h3>
+              <span class="practice-sub">Time: ~5 minutes &bull; In Employee Portal</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s1" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <ol>
+            <li>Click <strong>+ Create Page</strong> at the top right of this screen.</li>
+            <li>Make up a simple business, e.g., <strong>Test - Amina Fresh Bakery</strong> (or a salon, guesthouse, hardware, etc.) in your current town.</li>
+            <li>Enter <strong>your own phone number</strong> and WhatsApp number.</li>
+            <li>Type a category (for example <em>Bakery</em>) and click <strong>Load Niche Fields</strong> &mdash; tick a few services it offers.</li>
+            <li>Open Google Maps on your phone, copy a nearby pin link, paste it in the Maps Extractor, and click <strong>Extract Pin</strong> (see <a href="#maps-guide">Maps Guide below</a>).</li>
+            <li>Write short directions (e.g., <em>"Test shop opposite main stage, blue gate"</em>), opening hours, a 2-sentence description, and upload 1 clear photo from your phone.</li>
+            <li>Click <strong>Create Business Page</strong>. When the green success box appears, click <strong>🚀 Publish Now</strong> (Wait <strong>3&ndash;5 minutes</strong> for the public site to rebuild).</li>
+          </ol>
+          <div class="step-links">
+            <a href="create-page.html" class="btn btn-primary btn-sm">+ Go to Create Page</a>
+            <a href="dashboard.html" class="btn btn-outline btn-sm">Open My Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE STEP 2 -->
+      <div class="practice-step" data-step="2">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Visit Your Test Page on the Public Website</h3>
+              <span class="practice-sub">See what customers &amp; business owners see</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s2" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <ol>
+            <li>After 3&ndash;5 minutes, open your <strong>Dashboard</strong>, find your test business, and tap <strong>View ↗</strong> to open it on <strong>kedirectory.co.ke</strong>.</li>
+            <li>Notice the <strong>orange "Unclaimed" badge</strong> and the yellow box saying <em>"Are you the owner? Claim this business &rarr;"</em> &mdash; this is what convinces a real owner that their page is already built and waiting for them!</li>
+            <li>Scroll down the entire page slowly so you understand every section:
+              <ul>
+                <li><strong>Call &amp; WhatsApp buttons:</strong> Instant 1-tap contact for customers.</li>
+                <li><strong>On This Page:</strong> Quick jump menu so visitors don't have to scroll endlessly.</li>
+                <li><strong>Quick Facts &amp; Details:</strong> Clean highlights of what the business offers.</li>
+                <li><strong>How to Get There &amp; Map:</strong> Written landmarks + Google Map pin.</li>
+                <li><strong>FAQs &amp; Full Review:</strong> Answers common questions and helps Google rank the business.</li>
+              </ul>
+            </li>
+            <li>Tap the blue <strong>Ask AI</strong> button at the bottom-right and ask: <em>"What do you sell and where are you located?"</em> Watch how the AI replies like a helpful salesperson!</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- PRACTICE STEP 3 -->
+      <div class="practice-step" data-step="3">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Claim the Test Business &amp; Ask Admin to Approve</h3>
+              <span class="practice-sub">Pretend you are the business owner claiming their page</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s3" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <ol>
+            <li>On your live test page on <strong>kedirectory.co.ke</strong>, tap the orange <strong>Claim this business &rarr;</strong> button.</li>
+            <li>It takes you to <strong>owners.kedirectory.co.ke</strong>. Tap <strong>Sign Up</strong> and create a test owner account using a <strong>second email address</strong> (do NOT use your Employee login email).</li>
+            <li>Confirm the business name shown and tap <strong>Submit Ownership Claim</strong>.</li>
+            <li>Now <strong>message Admin (Steve) on WhatsApp</strong> using the button below and tell him:<br>
+              <em>"Hi Steve, I created my test business [Test Business Name] and claimed it using [Your Test Owner Email]. Please approve my test claim so I can test the Owner Dashboard."</em></li>
+            <li>Once Admin approves it, check the <strong>🔔 Bell icon</strong> in your Employee Portal &mdash; you will see a real notification saying your page was claimed, and the Edit button will lock (just like with real owners!).</li>
+          </ol>
+          <div class="step-links">
+            <a href="https://wa.me/254741986556?text=Hi%20Steve%2C%20I%20submitted%20a%20test%20claim%20for%20my%20practice%20business%20and%20would%20like%20you%20to%20approve%20it%20so%20I%20can%20test%20the%20Owner%20Dashboard." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 Ask Admin to Approve Test Claim</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE STEP 4 -->
+      <div class="practice-step" data-step="4">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Explore Everything Inside the Owner Dashboard</h3>
+              <span class="practice-sub">Log into owners.kedirectory.co.ke with your test owner email</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s4" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <ol>
+            <li>Open <strong>owners.kedirectory.co.ke</strong> and sign in with your <strong>test owner account</strong>.</li>
+            <li><strong>My Businesses tab:</strong> See the 14-day free trial status, the 4-step setup checklist, and tap <strong>📤 Share &amp; Link</strong> to see how owners share their link to WhatsApp, Facebook, Instagram, and Google Maps.</li>
+            <li><strong>Edit Details (5 Steps):</strong> Open your listing and test each step:
+              <ul>
+                <li><strong>Step 1:</strong> Check phone, WhatsApp, hours, email, social links.</li>
+                <li><strong>Step 2:</strong> Write a short <strong>Business Story</strong> (e.g., <em>"Started in 2021 to bake fresh bread daily..."</em>).</li>
+                <li><strong>Step 3:</strong> Inspect the Map pin &amp; niche details.</li>
+                <li><strong>Step 4:</strong> Upload 2&ndash;3 extra <strong>Gallery Photos</strong> under categories.</li>
+                <li><strong>Step 5:</strong> Save your changes.</li>
+              </ul>
+            </li>
+            <li><strong>Booking Page Setup (4 Steps):</strong> Click <strong>📅 Booking Setup</strong> on your card:
+              <ul>
+                <li>Turn <strong>Online Bookings ON</strong> at the top.</li>
+                <li><strong>Step 1:</strong> Add 2 test items/services with prices (e.g., <em>Birthday Cake &mdash; KES 1,500</em>).</li>
+                <li><strong>Step 2:</strong> Add a test M-Pesa phone or Till number (customers pay the owner directly, 0% fee).</li>
+                <li><strong>Step 3 &amp; 4:</strong> Pick 1 booking rule, preview how it looks, and Save!</li>
+              </ul>
+            </li>
+            <li><strong>Page Health &amp; Analytics tab:</strong> Check the <strong>0&ndash;100 Page Health Score</strong> and see how owners view their visitor counts, calls, WhatsApp clicks, and 1-tap tips to improve their score.</li>
+            <li><strong>SMS Wallet tab:</strong> See how owners top up small SMS credits (from KES 50) for instant booking alerts while their business page and AI Chat stay 100% free.</li>
+          </ol>
+          <p style="margin-top:8px;"><em>Tip: Ask Admin to click Publish (or wait for the next site update / click Publish on Employee Dashboard) before Step 5 so your new Booking items &amp; Gallery appear on the public page!</em></p>
+          <div class="step-links">
+            <a href="https://owners.kedirectory.co.ke" target="_blank" rel="noopener" class="btn btn-blue btn-sm">Open Owner Dashboard ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE STEP 5 -->
+      <div class="practice-step" data-step="5">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">5</span>
+            <div>
+              <h3>Test Every Button &amp; Booking End-to-End (Like a Customer)</h3>
+              <span class="practice-sub">Test Call, WhatsApp, Map, AI Chat, Booking Form &amp; Confirmation</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s5" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <ol>
+            <li>Open your updated test business page on <strong>kedirectory.co.ke</strong> (refresh with <code>Ctrl+F5</code> or pull down on your phone).</li>
+            <li>Notice it now has a blue <strong>✓ Claimed</strong> badge, your new <strong>Photo Gallery</strong>, and your <strong>Prices &amp; Booking Showcase</strong>!</li>
+            <li>Test every customer button one by one:
+              <ul>
+                <li><strong>📞 Call button:</strong> Tap it and confirm your phone dialer opens with the right number.</li>
+                <li><strong>💬 WhatsApp button:</strong> Tap it and confirm WhatsApp opens ready to chat with your number.</li>
+                <li><strong>🗺️ View on Google Maps:</strong> Tap it and confirm Google Maps opens at the right location.</li>
+                <li><strong>🤖 Ask AI button:</strong> Ask about your new menu prices (e.g., <em>"How much is the Birthday Cake and can I book?"</em>) and tap the <strong>📅 Book / Order Now</strong> button inside the chat.</li>
+              </ul>
+            </li>
+            <li><strong>Submit a Test Booking:</strong> Tap <strong>Book Now</strong> (or <strong>Book This &rarr;</strong> on an item), select quantity <code>1</code>, enter your name and phone number, pick <em>"Pay when I arrive"</em>, tick the rules agreement, solve the quick math question, and submit.</li>
+            <li>Check the <strong>📋 My Bookings</strong> button at the <strong>bottom-left</strong> of the screen &mdash; you will see your booking reference (<code>BK-2026-XXXX</code>) showing <strong>Pending</strong>.</li>
+            <li>Now switch back to <strong>owners.kedirectory.co.ke &rarr; Customer Bookings</strong>, find the test booking, and tap <strong>Confirm</strong> (and test <strong>WhatsApp Customer</strong>). Refresh <strong>📋 My Bookings</strong> on <strong>kedirectory.co.ke</strong> to see it turn <strong>Confirmed</strong>!</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- PRACTICE STEP 6 -->
+      <div class="practice-step" data-step="6">
+        <div class="practice-step-top">
+          <div class="practice-title-wrap">
+            <span class="step-num">6</span>
+            <div>
+              <h3>Ask Admin to Clean Up Your Test Pages</h3>
+              <span class="practice-sub">Final step before pitching real Kenyan businesses</span>
+            </div>
+          </div>
+          <label class="done-toggle"><input type="checkbox" class="practice-check" data-step-key="s6" /> Mark Done</label>
+        </div>
+        <div class="practice-body">
+          <p>Never leave practice pages on the live website. Once you have finished testing all 5 steps above, message Admin on WhatsApp so he deletes your test business, test claim, and test bookings cleanly:</p>
+          <div class="step-links">
+            <a href="https://wa.me/254741986556?text=Hi%20Steve%2C%20I%20finished%20my%20full%20end-to-end%20practice%20test.%20Please%20clean%20up%20my%20test%20business%20%22Test%20-%20...%22%20and%20test%20bookings.%20I%20am%20ready%20for%20real%20businesses!" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 Tell Admin to Clean Up My Test Page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FIELD QUALITY CHECKLIST -->
+    <section id="field-checklist" class="card">
+      <h2>✅ 4. Real Business Checklist (Before Clicking Create)</h2>
+      <p>When creating real pages for businesses in the field, complete all 8 items so Google shows their page higher and owners say <em>"Wow!"</em> when they open their link:</p>
       <ul class="checklist">
-        <li>📞 Verified Kenyan Phone &amp; WhatsApp (07xx / 01xx / +254 format)</li>
-        <li>📍 Correct Town &amp; County (e.g., Hindi = Lamu County, Ruaka = Kiambu County)</li>
-        <li>🗺️ Exact Google Maps Coordinates extracted via Maps Link Extractor</li>
-        <li>🧭 Written Landmark Directions (e.g., "Opposite Equity Bank, 2nd floor, blue signage" &mdash; min 15 chars)</li>
-        <li>🕒 Accurate Operating Hours (Mon&ndash;Sun timings)</li>
-        <li>📝 Factual Summary Notes (real services/strengths without exaggerations &mdash; min 30 chars)</li>
-        <li>🏷️ Category-Specific Attributes loaded and ticked accurately</li>
-        <li>📸 1 Crisp Cover Photo (clear exterior/interior/product shot, max 8 MB)</li>
+        <li>📞 Real Phone &amp; WhatsApp Number (07xx / 01xx / +254 format)</li>
+        <li>📍 Exact Town &amp; County (check carefully &mdash; e.g., Hindi is in Lamu County, Ruaka is in Kiambu County)</li>
+        <li>🗺️ Exact Google Maps Pin extracted from Google Maps</li>
+        <li>🧭 Clear Landmark Directions (e.g., <em>"Opposite Equity Bank, 2nd floor, blue signage"</em>)</li>
+        <li>🕒 Real Opening &amp; Closing Hours (Mon&ndash;Sun)</li>
+        <li>📝 Honest, Clear Description of what the business actually does (at least 2&ndash;3 sentences)</li>
+        <li>🏷️ Category Services &amp; Features ticked accurately</li>
+        <li>📸 1 Bright, Clear Front Photo of the business or their work (under 8 MB)</li>
       </ul>
     </section>
 
-    <section class="card">
-      <h2>📍 30-Second Google Maps Pin Guide</h2>
+    <!-- SECTION 5: 30-SECOND MAPS GUIDE + RULES -->
+    <section id="maps-guide" class="card">
+      <h2>📍 5. 30-Second Google Maps Pin Guide &amp; Important Rules</h2>
       <ol>
-        <li>Open <strong>Google Maps</strong> on your phone and find the exact business building (or long-press the spot to drop a red pin).</li>
+        <li>Stand near or search the business on <strong>Google Maps</strong> on your phone (or press and hold on the building on the map until a red pin drops).</li>
         <li>Tap <strong>Share</strong> &rarr; <strong>Copy link</strong> (looks like <code>https://maps.app.goo.gl/...</code>).</li>
         <li>Paste that link into the <strong>Google Maps Link Extractor</strong> box on Create/Edit Page and click <strong>Extract Pin</strong>.</li>
-        <li>Confirm the Latitude and Longitude fields fill automatically (0 Google Maps API cost).</li>
+        <li>Confirm the map numbers appear automatically.</li>
       </ol>
-    </section>
 
-    <section class="card">
-      <h2>🧠 Smart Placement, Editing &amp; Limits</h2>
+      <h3>Good Rules to Know</h3>
       <ul>
-        <li><strong>Create Business Page vs Create Directory Hub:</strong> Use <strong>+ Create Business Page</strong> most of the time &mdash; Kedirectory automatically places the business into an existing town/category directory if one exists, or launches a clean standalone local page. Use <strong>+ Create Directory Hub</strong> only when launching a brand-new town + category hub (and always include the 1st business listing).</li>
-        <li><strong>Editing Unclaimed Pages:</strong> You can update any unclaimed page you created via <strong>Edit</strong> on your Dashboard. Phone, WhatsApp, Email, Website, Socials, Map Pin, and Cover Photo save at <strong>0 AI cost</strong>. Text edits (Name, Summary, Directions, Hours, Category fields) refresh AI copy up to <strong>3 times per page</strong>.</li>
-        <li><strong>Claimed Lock:</strong> The moment a business owner claims their page, they get a 14-day free trial and manage their own gallery, story, and bookings. Employee editing locks permanently and you receive a notification bell alert.</li>
-        <li><strong>Daily Guardrails:</strong> Maximum 25 new pages per 24 hours (60-second spacing between creations) and 25 photo uploads per hour.</li>
+        <li><strong>Create Business Page vs. Create Directory Hub:</strong> Almost always use <strong>+ Create Business Page</strong> &mdash; the system automatically puts the business into the right town category list or makes a clean standalone page for them. Only use <strong>+ Create Directory Hub</strong> if you are starting a brand-new town + category list from scratch (and include the 1st business).</li>
+        <li><strong>Fixing Mistakes Before Claiming:</strong> If a business is still <em>Unclaimed</em>, tap <strong>Edit</strong> on your Dashboard to fix any phone number, photo, map pin, or text (up to 3 text refreshes per page).</li>
+        <li><strong>Once the Owner Claims:</strong> They get 14 days free to try everything, your Edit button locks so their account stays private to them, and you can still watch their views and leads grow in your <strong>Work Health &amp; Page Performance</strong> tab!</li>
+        <li><strong>Daily Pace:</strong> You can create up to 25 quality pages per day (1 minute gap between pages) and upload up to 25 photos per hour.</li>
       </ul>
     </section>
 
-    <section class="card">
-      <h2>💬 WhatsApp Owner Claim Pitch Template</h2>
-      <p>Your Dashboard's <strong>WhatsApp Pitch</strong> button fills this automatically with the business name, live preview link, and direct claim link. You can also copy this outreach script:</p>
-      <div id="pitchTemplateBox" class="template-box">Hello [Owner Name], I added *[Business Name]* ([Category] in [Town]) onto Kedirectory so customers searching Google in Kenya can find your phone, directions, and hours easily.
+    <!-- SECTION 6: HOW TO EXPLAIN TO A BUSINESS OWNER -->
+    <section id="owner-pitch" class="card">
+      <h2>💬 6. How to Explain Kedirectory to a Business Owner (Simple Words)</h2>
+      <p>Never confuse a business owner with technical words. Keep it to <strong>3 simple benefits</strong> they care about:</p>
+      <div class="callout callout-green">
+        <ol>
+          <li><strong>"I already built your page &mdash; look at it on your phone right now."</strong> (Show them their live page on <code>kedirectory.co.ke</code> first!)</li>
+          <li><strong>"When people in town search Google, they find your phone, WhatsApp, and directions directly &mdash; with zero middlemen."</strong></li>
+          <li><strong>"Try it 100% free for 14 days, including an AI assistant and online booking page. If you love it, it's only KES 2,000 for a full year (less than KES 6 a day)."</strong></li>
+        </ol>
+      </div>
+
+      <p>Your Dashboard's <strong>WhatsApp Pitch</strong> button fills this message automatically with the business name, live preview link, real view count, and direct claim link. You can also copy it here:</p>
+      <div id="pitchTemplateBox" class="template-box">Hello [Owner Name], I added *[Business Name]* ([Category] in [Town]) onto Kedirectory so customers searching Google in Kenya can find your phone, WhatsApp, directions, and hours easily.
 
 Preview your page here: [Live Page URL]
 
-You can claim ownership free (includes a 14-day trial with photo gallery &amp; booking tools) using this direct link:
+You can claim ownership free (includes a 14-day trial with photo gallery, AI chat &amp; online booking tools) using this direct link:
 [Owner Claim Link]
 
 Let me know if you'd like me to update anything before you claim it!</div>
@@ -225,7 +575,7 @@ Let me know if you'd like me to update anything before you claim it!</div>
     <section class="support-banner">
       <div>
         <strong style="font-size:1rem; color:var(--navy);">Need Help from Kedirectory Admin?</strong>
-        <p style="font-size:0.88rem; color:#334155; margin-top:2px;">Report duplicate listings, stuck builds, or account issues directly to Admin.</p>
+        <p style="font-size:0.88rem; color:#334155; margin-top:2px;">Ask for test claim approvals, test page cleanup, duplicate checks, or field support.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a href="https://wa.me/254741986556" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp 0741 986 556</a>
@@ -269,6 +619,53 @@ Let me know if you'd like me to update anything before you claim it!</div>
         }
       }
 
+      // Local interactive progress tracker for the 6-step beginner practice walkthrough
+      function initPracticeTracker(uid) {
+        const storageKey = 'ke_emp_practice_v1_' + (uid || 'anon');
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+        } catch {
+          saved = {};
+        }
+
+        const checks = Array.from(document.querySelectorAll('.practice-check'));
+        const pill = document.getElementById('practiceProgressPill');
+
+        function refreshUI() {
+          let doneCount = 0;
+          checks.forEach((cb) => {
+            const key = cb.getAttribute('data-step-key');
+            const isChecked = Boolean(saved[key]);
+            cb.checked = isChecked;
+            if (isChecked) doneCount += 1;
+            const stepBox = cb.closest('.practice-step');
+            if (stepBox) {
+              stepBox.classList.toggle('done', isChecked);
+            }
+          });
+          if (pill) {
+            pill.textContent = doneCount === checks.length
+              ? '6 / 6 Steps Done — Ready for Field!'
+              : `${doneCount} / ${checks.length} Steps Done`;
+          }
+        }
+
+        checks.forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const key = cb.getAttribute('data-step-key');
+            if (!key) return;
+            saved[key] = cb.checked;
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(saved));
+            } catch {}
+            refreshUI();
+          });
+        });
+
+        refreshUI();
+      }
+
       document.getElementById('copyPitchBtn').addEventListener('click', async () => {
         const text = document.getElementById('pitchTemplateBox').textContent;
         const msgEl = document.getElementById('copyPitchMsg');
@@ -301,6 +698,7 @@ Let me know if you'd like me to update anything before you claim it!</div>
             await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
           }
           document.getElementById('employeeNameLabel').textContent = wSnap.data().name || user.email || 'Employee';
+          initPracticeTracker(user.uid);
           document.getElementById('gateLoading').classList.add('hidden');
           document.getElementById('guideMain').classList.remove('hidden');
 
