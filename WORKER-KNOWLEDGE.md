@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.8 (PHASE 7 SYNC: 45-DAY TRIAL, 20 FREE SMS, MARKETPLACE PLAYBOOK, AUTO GPS & BRANDED BANNERS)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.9 (PHASE 7 POLISH: 45-DAY TRIAL WHATSAPP PITCH, HOT LEAD BADGE & PLAYBOOK HTML SYNC)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -12,7 +12,7 @@ Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's m
 6. Edit unclaimed worker-created pages with smart-diff AI capped at 3 regenerations (contact/pin/photo edits cost 0 AI regens; exact pin/photo edits upgrade `coordinatesSource: 'exact_pin'` and `thumbnailSource: 'uploaded'`).
 7. Manage follow-up notes on businesses (`workerNotes`).
 8. Receive real-time alerts on page claims, subscription payments, upcoming renewals, creation failures, and **5-Lead Hot Lead Milestones** (`hot_lead_milestone` incl. `chatOpens`) (`workerNotifications`).
-9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, and real page view/click traction when available.
+9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, real page view/click traction when available, Free Online Shop / Zero-Commission Marketplace (0% commission), 24/7 AI assistant, 45-day free trial, and 20 free welcome SMS alerts.
 10. Trigger debounced manual site builds (dispatches to GitHub Actions Astro SSG).
 11. Monitor personal Work Health (Claim Rate %, Paid Rate %, E-E-A-T Quality Score, daily/weekly pace) and live page performance (views, calls, WhatsApp, maps, book clicks, AI chats, leads) both pre-claim and post-claim via `workerGetAnalytics`.
 12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`, updated for Zero-Commission Marketplace, AI Magic Catalog Importer, 45-day trial & 20 free welcome SMS).
@@ -24,16 +24,16 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.0)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.0)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.1)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.3)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.4)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.8)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.9)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -249,7 +249,7 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Inline "Forgot password?" toggle calling Firebase `sendPasswordResetEmail`.
    - Admin helpline contact in footer: `0741 986 556`.
 
-2. `dashboard.html` (Employee Pipeline, Work Health & Page Performance Dashboard — V1.6):
+2. `dashboard.html` (Employee Pipeline, Work Health & Page Performance Dashboard — V1.6 / V1.9):
    - Sticky topbar with navigation (`Dashboard`, `+ Create Page`, `How It Works`), unread notification bell badge, employee name, and sign out button.
    - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
    - Hero bar with last build deployed timestamp and `🚀 Publish Now` button.
@@ -257,10 +257,10 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
      * **Tab 1 — `📋 My Pipeline`:**
        - 6 Interactive Pipeline Stat Cards (clicking any card filters the list): `Created`, `Unclaimed`, `Claimed`, `Live on Site`, `Paid`, `Renewal Due`.
        - Filter Toolbar: Real-time search input (matches name, niche, town, phone, slug) and filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`).
-       - Business Cards: Displays thumbnail (or initials fallback), title, niche, town, phone, standing badge (with trial `daysRemaining` when claimed), live status badge, placement type badge, plus live **Views / Leads / Quality Score** badges populated from `workerGetAnalytics` for **both unclaimed and claimed/paid pages**.
+       - Business Cards: Displays thumbnail (or initials fallback), title, niche, town, phone, standing badge (`45-Day Trial` with `daysRemaining` when claimed), live status badge, placement type badge, plus live **Views / Leads / Quality Score** badges populated from `workerGetAnalytics` for **both unclaimed and claimed/paid pages**.
        - Card Actions:
          * `View ↗`: Opens live page on `https://kedirectory.co.ke`.
-         * `💬 WhatsApp Pitch`: Pre-fills personalized WhatsApp pitch to owner's phone with live page link, direct claim link (`https://owners.kedirectory.co.ke/claim.html?dir=...&id=...`), and real view/click traction when `allViews > 0` (or renewal follow-up with total views when `renewal_due`).
+         * `💬 WhatsApp Pitch`: Pre-fills personalized WhatsApp pitch to owner's phone highlighting Free Online Shop / Marketplace listing (0% commission), 24/7 AI assistant, live page link, direct claim link (`https://owners.kedirectory.co.ke/claim.html?dir=...&id=...`), **45-day free trial + 20 free welcome SMS alerts**, and real view/click traction when `allViews > 0` (or renewal follow-up with total views when `renewal_due`).
          * `Copy Claim Link`: Copies direct claim URL to clipboard.
          * `✏️ Edit`: Opens `edit-page.html` (active only while unclaimed; replaced with `🔒 Owner Managed` once claimed).
          * `📝 Notes`: Opens Follow-up Notes modal.
@@ -271,7 +271,7 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
        - Lead Actions bar breakdown (`Phone Call Clicks`, `WhatsApp Clicks`, `Google Maps Pins`, `Book Now Clicks`, `AI Chat Opens`) + **Post-Claim Impact** (`Claimed Pages` vs `Unclaimed Pages` views/leads + `Top Performing Page`).
        - Filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list (`All`, `Claimed & Paid`, `Unclaimed`, `Quality < 80`) showing standing + days remaining, quality score, 8 performance metric chips (`Views (Xd)`, `All-Time Views`, `Calls`, `WhatsApp`, `Map Pins`, `Book Clicks`, `AI Chats`, `Leads`), and pre-claim quality fix tips with `✏️ Improve` links.
    - Follow-up Notes Modal: Threaded notes history via `workerListNotes` and new note submission via `workerAddNote`.
-   - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts (incl. `hot_lead_milestone`), unread highlight pills, error details, mark single read, and "Mark all read" button.
+   - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts with styled pill badges (`hot_lead_milestone` rendered with `.notif-type-hot` `🔥 Hot Lead Milestone (5+ Leads)`, plus `.notif-type-paid`, `.notif-type-renewal`, and `.notif-type-error`), unread highlight pills, error details, mark single read, and "Mark all read" button.
 
 3. `create-page.html` (Hybrid Business & Directory Creator):
    - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
@@ -298,8 +298,8 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Pre-Submit Completeness & URL Gate: Enforces the same strict validation and URL format checks before saving.
    - Save & Publish: Saves via `workerUpdatePage` and provides instant `🚀 Publish Site Now` button.
 
-5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.8):
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}` + quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`).
+5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.9):
+   - Real-time `onSnapshot` revocation watcher on `workers/{uid}` + quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`). Clean HTML `<strong>` tags throughout (stray Markdown asterisks removed).
    - **Section 1 (Why Kedirectory Exists):** Non-technical explanation contrasting WhatsApp Status / Facebook posts / costly custom websites with Kedirectory's permanent Google-searchable shop, 1-tap direct calls/WhatsApp, 24/7 AI assistant, Online Shop/Bookings (0% commission), and KES 2,000/year after **45-day FREE trial + 20 free welcome SMS alerts**.
    - **Section 2 (The 3 Parts):** Visual explanation of `employee.kedirectory.co.ke`, `kedirectory.co.ke` (incl. Marketplace), and `owners.kedirectory.co.ke`.
    - **Section 3 (The 3 AI Assistants & Category Details):** Explains Homepage AI (Kenya-wide, English/Swahili/Sheng), Directory AI (side-by-side comparison), and Business Page AI (24/7 personal salesperson & shopkeeper with Call/WhatsApp/Order buttons) with real sample questions, plus strong guidance on ticking as many true Category (Niche) Details as possible.
@@ -345,11 +345,11 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── robots.txt — Blocks search engine crawlers (`Disallow: /`)
 ├── firebase.json — Hosting config for `workers-kedirectory` with strict CSP & security headers
 ├── index.html — Employee Sign-In + Forgot Password + dual claim/active gate
-├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
+├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch (45-day trial, 20 free SMS, Marketplace 0% commission), `hot_lead_milestone` alert badge, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + live watcher
-├── how-it-works.html — Beginner Employee Playbook (V1.8), 3 AIs Guide, 6-Step End-to-End Practice Walkthrough (Marketplace, AI Importer, 45-day trial, 20 free SMS), SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
-└── WORKER-KNOWLEDGE.md — This file (V1.8)
+├── how-it-works.html — Beginner Employee Playbook (V1.9), 3 AIs Guide, 6-Step End-to-End Practice Walkthrough (Marketplace, AI Importer, 45-day trial, 20 free SMS), SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
+└── WORKER-KNOWLEDGE.md — This file (V1.9)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -370,10 +370,10 @@ DEPLOYMENT & REPO COMMANDS:
 - Security Hardening (robots.txt, strict CSP, open-tab revocation, URL validation): COMPLETE & VERIFIED
 - Phase 4E (Custom Domain & Ecosystem Verification): COMPLETE & VERIFIED
 - Phase 5E (Work Health & Post-Claim Page Performance Analytics): COMPLETE & VERIFIED
-- Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.8): COMPLETE & VERIFIED
-- Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone`, auto GPS & branded cover banner): COMPLETE & VERIFIED
+- Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.9): COMPLETE & VERIFIED
+- Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone` badge, auto GPS & branded cover banner): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.0, Owner Dashboard V3.0, Admin Dashboard V5.3, Employee Portal V1.8) are fully operational, synchronized, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.0, Owner Dashboard V3.1, Admin Dashboard V5.4, Employee Portal V1.9) are fully operational, synchronized, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
