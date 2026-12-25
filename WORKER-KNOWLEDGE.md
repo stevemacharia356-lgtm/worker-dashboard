@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.7 (PHASE 5E + BEGINNER TRAINING PLAYBOOK)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.8 (PHASE 7 SYNC: 45-DAY TRIAL, 20 FREE SMS, MARKETPLACE PLAYBOOK, AUTO GPS & BRANDED BANNERS)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -7,33 +7,33 @@ Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's m
 1. Create new category + town Directory Hubs on Kedirectory (mirroring Admin directory creation).
 2. Create unclaimed business listings via the Hybrid Brain Matcher (auto-routing into existing published directories or creating standalone local pages).
 3. Use SSRF-safe URL/Text Smart Auto-Fill to extract facts from business websites, social text, and Google Maps links.
-4. Upload single cover/hero photos (WebP 1400px with AI-generated alt text in `kedirectory-images`).
-5. Extract Google Maps coordinates at $0 cost via local regex and the `resolveMapLink` callable.
-6. Edit unclaimed worker-created pages with smart-diff AI capped at 3 regenerations (contact/pin/photo edits cost 0 AI regens).
+4. Upload single cover/hero photos (WebP 1400px with AI-generated alt text in `kedirectory-images`), with automatic **Deterministic Branded Cover Banner** generation (`1400×788` WebP via `@resvg/resvg-js` + bundled `dejavu-fonts-ttf` + `sharp`) when no photo is uploaded.
+5. Extract Google Maps coordinates at $0 cost via local regex and the `resolveMapLink` callable, with automatic **unlimited Kenyan Town-Center GPS fallback** (`resolveKenyaTownCenterAsync`: local verified map → permanent Firestore `townCoords` cache → free OpenStreetMap Nominatim locked to Kenya) when no exact pin is provided.
+6. Edit unclaimed worker-created pages with smart-diff AI capped at 3 regenerations (contact/pin/photo edits cost 0 AI regens; exact pin/photo edits upgrade `coordinatesSource: 'exact_pin'` and `thumbnailSource: 'uploaded'`).
 7. Manage follow-up notes on businesses (`workerNotes`).
-8. Receive real-time alerts on page claims, subscription payments, upcoming renewals, and creation failures (`workerNotifications`).
+8. Receive real-time alerts on page claims, subscription payments, upcoming renewals, creation failures, and **5-Lead Hot Lead Milestones** (`hot_lead_milestone` incl. `chatOpens`) (`workerNotifications`).
 9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, and real page view/click traction when available.
 10. Trigger debounced manual site builds (dispatches to GitHub Actions Astro SSG).
 11. Monitor personal Work Health (Claim Rate %, Paid Rate %, E-E-A-T Quality Score, daily/weekly pace) and live page performance (views, calls, WhatsApp, maps, book clicks, AI chats, leads) both pre-claim and post-claim via `workerGetAnalytics`.
-12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`).
+12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`, updated for Zero-Commission Marketplace, AI Magic Catalog Importer, 45-day trial & 20 free welcome SMS).
 
 FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V2.9.9)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.0)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V2.9)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.0)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.1)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.3)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.7)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.8)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -168,8 +168,10 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      * Checks duplicates across directories, businesses, and pending submissions.
      * Enforces Hindi = Lamu County.
      * Ensures niche exists safely via `nicheEngine.ensureNicheSafe`.
+     * **Phase 7 Auto Town-Center GPS:** Uses submitted pin (`coordinatesSource: 'exact_pin'`), or automatically resolves unlimited Kenyan Town-Center GPS via `resolveKenyaTownCenterAsync` (`coordinatesSource: 'town_center'`).
      * Runs Brain Matcher against existing published directories.
      * Runs 3-in-1 `generateListingContentBundle` IN MEMORY FIRST. On AI failure, writes zero half-baked records and logs notifications.
+     * **Phase 7 Branded Cover Banner:** If no `thumbnail` was uploaded, generates and uploads a crisp `1400×788` WebP branded cover banner (`generateAndUploadBrandedBanner`, `thumbnailSource: 'generated_banner'`).
      * On match: inserts listing into `directories/{dirId}.listings` via Firestore transaction, appends worker UID to `workerUids`, sets `annualPriceKES: 2000` (`DEFAULT_ANNUAL_PRICE_KES`, Admin-overridable), `verified: false`, `ownerUid: null`.
      * On standalone: writes `businesses/{routeDirectory}__{slug}` with `routeType: 'niche_location'`, `status: 'published'`, `annualPriceKES: 2000` (`DEFAULT_ANNUAL_PRICE_KES`, Admin-overridable), `verified: false`, `ownerUid: null`.
      * Alerts Admin (`worker_created_page` + `directory_opportunity` when 3+ standalone pages accumulate) and sets `system/build_status.dirty = true`.
@@ -181,6 +183,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
      * Generates slug: `[nicheSlug, categoryTag?, locationSlug].filter(Boolean).join('-')`.
      * Checks for duplicate directory upfront.
      * Runs 2-in-1 `generateDirectoryContentBundle` (+ optional 1st listing 3-in-1 bundle) in memory.
+     * Optional `firstListing` applies Phase 7 auto Town-Center GPS fallback (`coordinatesSource: 'town_center'`) and Branded Cover Banner (`thumbnailSource: 'generated_banner'`) if omitted.
      * Creates published `directories/{dirSlug}` doc with `workerUids: [uid]` (optional `firstListing` sets `annualPriceKES: 2000`, Admin-overridable).
      * Marks build dirty and alerts Admin.
 
@@ -189,7 +192,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
    - Output: `{ success: true, aiRegenerated: boolean }`
    - Behavior:
      * Enforces ownership gate: only allowed when `ownerUid == null && verified !== true && createdByWorkerUid === uid`.
-     * Smart-diff check: contact/coordinates/social/photo updates run at 0 AI cost.
+     * Smart-diff check: contact/coordinates/social/photo updates run at 0 AI cost (updating `coordinates` tags `coordinatesSource: 'exact_pin'`; uploading `thumbnail` tags `thumbnailSource: 'uploaded'`).
      * Substantive text changes (`name`, `summary`, `directions`, `hours`, `nicheSpecific`) re-run the 3-in-1 bundle, capped at 3 times via `workerAiUpdateCount`.
 
 6. `workerGetMyPipeline()`
@@ -215,21 +218,21 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 10. `workerListNotifications()`
     - Input: `{}`
     - Output: `{ success: true, notifications: Array<{ id, workerUid, type, targetType, directoryId, targetId, targetName, message, errorDetail, read, createdAt }>, unreadCount: number }`
-    - Behavior: Reads last 40 alerts from `workerNotifications` for the worker (`page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed`).
+    - Behavior: Reads last 40 alerts from `workerNotifications` for the worker (`page_claimed`, `page_paid`, `renewal_due`, `page_creation_failed`, `hot_lead_milestone`).
 
 11. `workerMarkNotificationRead({ notificationId?, markAll?: boolean })`
     - Input: `{ notificationId?: string, markAll?: boolean }`
     - Output: `{ success: true, updated?: number }`
     - Behavior: Marks one notification or all unread worker notifications as read.
 
-12. `workerGetAnalytics({ days? })` (V1.6 — Phase 5E, in `functions/analytics.js`)
+12. `workerGetAnalytics({ days? })` (V1.6 — Phase 5E / V1.8 — Phase 7, in `functions/analytics.js`)
     - Input: `{ days?: number (7..90, default 30) }`
     - Output: `{ success: true, days, generatedAt, summary: { totalCreated, liveOnSite, pendingBuild, unclaimedCount, claimedCount, paidCount, renewalDueCount, claimRatePct, paidRatePct, avgQualityScore, createdToday, createdLast7d, createdLast30d, dailyCap, totalViewsPeriod, totalLeadsPeriod, totalCallsPeriod, totalWhatsappPeriod, totalMapsPeriod, totalBookClicksPeriod, totalChatOpensPeriod, totalBookingsPeriod, totalViewsAllTime, totalLeadsAllTime, claimedViewsAllTime, claimedLeadsAllTime, unclaimedViewsAllTime, unclaimedLeadsAllTime, bestPageName, bestPageViews }, dailySeries: Array<{ date, views, leads, callClicks, whatsappClicks, mapClicks }>, pages: Array<{ entityKey, targetType, directoryId, targetId, name, nicheDisplay, locationDisplay, url, claimUrl, phoneDisplay, whatsapp, claimed, paid, standingStatus, daysRemaining, liveOnSite, qualityScore, qualityGrade, qualityTips, period, allTime, createdAt }> }`
-    - Behavior: Queries `directories` (`workerUids array-contains uid`) and `businesses` (`createdByWorkerUid == uid`), fetches `analyticsTotals` + `analyticsDaily` by `entityKey` so employees see full views and leads **both before and after an owner claims & pays**, computes E-E-A-T quality scores (`0–100`), and strips all sensitive owner email/financial fields.
+    - Behavior: Queries `directories` (`workerUids array-contains uid`) and `businesses` (`createdByWorkerUid == uid`), fetches `analyticsTotals` + `analyticsDaily` by `entityKey` so employees see full views and leads **both before and after an owner claims & pays**, computes E-E-A-T quality scores (`0–100`, awarding partial points for `coordinatesSource: 'town_center'` & `thumbnailSource: 'generated_banner'` vs full points for real shop pins & photos), and strips all sensitive owner email/financial fields.
 
 SHARED CALLABLES:
 - `checkBusinessDuplicate({ name, phone, location })`: Checks directories, businesses, and pending submissions. Returns `hasDuplicate: boolean` and `matches[]` with `claimDirectoryId` and `claimListingId`.
-- `resolveMapLink({ url })`: Follows Google Maps redirects up to 5 hops, parses pins, viewport center, query params, place names, and validates against Kenya boundary coordinates.
+- `resolveMapLink({ url })`: Follows Google Maps redirects up to 7 hops, parses pins, viewport center, query params, place names, and validates against Kenya boundary coordinates.
 - `extractBusinessDetails({ url?, rawText?, nicheFields? })`: SSRF-safe scraper and AI auto-filler. Parses websites, JSON-LD, meta tags, and pasted social text; returns extracted business facts.
 
 ================================================================================
@@ -268,7 +271,7 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
        - Lead Actions bar breakdown (`Phone Call Clicks`, `WhatsApp Clicks`, `Google Maps Pins`, `Book Now Clicks`, `AI Chat Opens`) + **Post-Claim Impact** (`Claimed Pages` vs `Unclaimed Pages` views/leads + `Top Performing Page`).
        - Filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list (`All`, `Claimed & Paid`, `Unclaimed`, `Quality < 80`) showing standing + days remaining, quality score, 8 performance metric chips (`Views (Xd)`, `All-Time Views`, `Calls`, `WhatsApp`, `Map Pins`, `Book Clicks`, `AI Chats`, `Leads`), and pre-claim quality fix tips with `✏️ Improve` links.
    - Follow-up Notes Modal: Threaded notes history via `workerListNotes` and new note submission via `workerAddNote`.
-   - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts, unread highlight pills, error details, mark single read, and "Mark all read" button.
+   - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts (incl. `hot_lead_milestone`), unread highlight pills, error details, mark single read, and "Mark all read" button.
 
 3. `create-page.html` (Hybrid Business & Directory Creator):
    - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
@@ -295,14 +298,14 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Pre-Submit Completeness & URL Gate: Enforces the same strict validation and URL format checks before saving.
    - Save & Publish: Saves via `workerUpdatePage` and provides instant `🚀 Publish Site Now` button.
 
-5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.7):
+5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.8):
    - Real-time `onSnapshot` revocation watcher on `workers/{uid}` + quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`).
-   - **Section 1 (Why Kedirectory Exists):** Non-technical explanation contrasting WhatsApp Status / Facebook posts / costly custom websites with Kedirectory's permanent Google-searchable shop, 1-tap direct calls/WhatsApp, 24/7 AI assistant, and KES 2,000/year after 14-day free trial.
-   - **Section 2 (The 3 Parts):** Visual explanation of `employee.kedirectory.co.ke`, `kedirectory.co.ke`, and `owners.kedirectory.co.ke`.
-   - **Section 3 (The 3 AI Assistants & Category Details):** Explains Homepage AI (Kenya-wide, English/Swahili/Sheng), Directory AI (side-by-side comparison), and Business Page AI (24/7 personal salesperson with Call/WhatsApp/Book buttons) with real sample questions, plus strong guidance on ticking as many true Category (Niche) Details as possible.
-   - **Section 4 (Interactive 6-Step Hands-On Practice Walkthrough):** Per-user `localStorage` checkbox tracker (`ke_emp_practice_v1_{uid}`) guiding beginners through: (1) Creating a `"Test - ..."` business with their own phone/WhatsApp & rich category details + publishing, (2) Finding it on `kedirectory.co.ke` via all 3 search paths (AI Search Bar, Town Directory dropdown, Featured Businesses search) & testing all 3 AIs, (3) Tapping Claim, signing up a test Owner account, and messaging Admin (`0741 986 556`) to approve, (4) Exploring Owner Dashboard (`Share & Link`, 5-step Edit Details + Gallery Photos, 4-step Booking Setup with items/KES prices/M-Pesa/rules, Page Health & Analytics, SMS Wallet), (5) End-to-end customer test (Call, WhatsApp, Map, AI Salesperson, Booking Form submission, `📋 My Bookings` 30-day tracker, Owner Dashboard refresh & Confirm, and phone SMS alerts), and (6) Messaging Admin to clean up test pages.
-   - **Section 5 & 6:** 8-item Real Business Checklist, 30-second Google Maps Pin Guide, and placement/edit/daily rules.
-   - **Section 7 (Payments, SMS Wallet Top-Up & Owner Pitch):** Clear side-by-side comparison of **Annual Plan (`KES 2,000/year`)** vs. **SMS Wallet Top-Up (`From KES 50, ~KES 1/SMS`)** explaining why owners top up for instant offline booking SMS alerts (`TALK-SASA`) while their listing page and 24/7 AI Chat remain 100% free, 3 simple pitch points, copyable WhatsApp Owner Claim Pitch template (`#copyPitchBtn`), and Admin Helpline (`0741 986 556`).
+   - **Section 1 (Why Kedirectory Exists):** Non-technical explanation contrasting WhatsApp Status / Facebook posts / costly custom websites with Kedirectory's permanent Google-searchable shop, 1-tap direct calls/WhatsApp, 24/7 AI assistant, Online Shop/Bookings (0% commission), and KES 2,000/year after **45-day FREE trial + 20 free welcome SMS alerts**.
+   - **Section 2 (The 3 Parts):** Visual explanation of `employee.kedirectory.co.ke`, `kedirectory.co.ke` (incl. Marketplace), and `owners.kedirectory.co.ke`.
+   - **Section 3 (The 3 AI Assistants & Category Details):** Explains Homepage AI (Kenya-wide, English/Swahili/Sheng), Directory AI (side-by-side comparison), and Business Page AI (24/7 personal salesperson & shopkeeper with Call/WhatsApp/Order buttons) with real sample questions, plus strong guidance on ticking as many true Category (Niche) Details as possible.
+   - **Section 4 (Interactive 6-Step Hands-On Practice Walkthrough):** Per-user `localStorage` checkbox tracker (`ke_emp_practice_v1_{uid}`) updated for **45-day trial**, **20 free welcome SMS alerts**, **AI Magic Catalog Importer** (`owners.kedirectory.co.ke`), **#shop share link**, **`kedirectory.co.ke/marketplace/` browsing & Shopkeeper AI**, **Quick-Order Decision Drawer**, **`📋 My Orders & Bookings` 30-day tracker**, and **`Orders & Bookings` tab Delivery/Pickup & Customer Area badges**.
+   - **Section 5 & 6:** 8-item Real Business Checklist (noting auto town-center GPS & auto branded cover banner fallbacks) and 30-second Google Maps Pin Guide + placement/edit/daily rules (45-day trial + 20 free SMS).
+   - **Section 7 (Payments, SMS Wallet Top-Up & Owner Pitch):** Clear side-by-side comparison of **Annual Plan (`KES 2,000/year` after 45-day FREE trial + 20 free welcome SMS)** vs. **SMS Wallet Top-Up (`From KES 50, ~KES 1/SMS`)**, 3 simple pitch points, copyable WhatsApp Owner Claim Pitch template (`#copyPitchBtn`) highlighting the zero-commission online store, 45-day trial & 20 free order SMS alerts, and Admin Helpline (`0741 986 556`).
 
 6. `robots.txt`:
    - Contains `User-agent: *` / `Disallow: /` to block all search engine crawlers from indexing employee portal routes.
@@ -311,7 +314,7 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
    - Configures site `workers-kedirectory` with strict CSP, `X-Robots-Tag: noindex, nofollow`, `COOP: same-origin`, security headers, and no-cache headers on HTML/JS/CSS.
 
 ================================================================================
-8. DOWNSTREAM CLAIM & OWNER PIPELINE (PHASES 3A & 3B COMPATIBILITY)
+8. DOWNSTREAM CLAIM & OWNER PIPELINE (PHASES 3A, 3B & 7 COMPATIBILITY)
 ================================================================================
 - Standalone Business Pages (`businesses/{routeDirectory}__{slug}`):
   * Public Engine URL: `https://kedirectory.co.ke/{routeDirectory}/{slug}/`
@@ -323,13 +326,15 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
     `https://owners.kedirectory.co.ke/claim.html?dir={directoryId}&id={listingId}`
 - Owner Claim Approval (`adminApproveClaim`):
   * When an owner claims a worker-created page, Admin approves in Admin Dashboard.
-  * Backend atomically sets `ownerUid`, `verified: true`, grants a 14-day free trial, and creates a `workerNotifications` record (`type: 'page_claimed'`) alerting the recruiting employee.
+  * Backend atomically sets `ownerUid`, `verified: true`, grants a **45-day free trial**, credits **20 free welcome SMS alerts** (`welcomeSmsCredited: true` on `wallets/{ownerUid}`), and creates a `workerNotifications` record (`type: 'page_claimed'`) alerting the recruiting employee.
   * The page automatically becomes locked from employee editing (`canEdit: false`), while `createdByWorkerUid` remains preserved so the employee continues seeing live page views and leads in `workerGetAnalytics`.
+- Hot Lead Milestone (`trackAnalyticsEvent` / `maybeSendHotLead5Alert`):
+  * When a claimed trial page crosses `>= 5` total lead events (`callClicks + whatsappClicks + mapClicks + bookClicks + chatOpens + bookingsSubmitted`), backend fires a ONE-TIME `workerNotifications` (`type: 'hot_lead_milestone'`) alert to the recruiting employee (plus `adminNotifications` + Admin TalkSasa SMS).
 - Owner Payment Approval (`approvePayment`):
   * When the owner pays their annual subscription, Admin approves.
   * Backend unlocks the listing for +1 year and creates a `workerNotifications` record (`type: 'page_paid'`) notifying the employee that their created page has converted to paid.
 - Lifecycle Scheduler (`runDailyLifecycleChecks`):
-  * When an annual plan expires and locks, backend sends `workerNotifications` (`type: 'renewal_due'`) so the employee can follow up with the owner.
+  * When a trial or annual plan expires and locks, backend sends `workerNotifications` (`type: 'renewal_due'`) so the employee can follow up with the owner.
 
 ================================================================================
 9. FILE INVENTORY & DEPLOYMENT COMMANDS
@@ -343,8 +348,8 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + live watcher
-├── how-it-works.html — Beginner Employee Playbook, 3 AIs Guide, 6-Step End-to-End Practice Walkthrough, SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
-└── WORKER-KNOWLEDGE.md — This file (V1.7)
+├── how-it-works.html — Beginner Employee Playbook (V1.8), 3 AIs Guide, 6-Step End-to-End Practice Walkthrough (Marketplace, AI Importer, 45-day trial, 20 free SMS), SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
+└── WORKER-KNOWLEDGE.md — This file (V1.8)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -365,9 +370,10 @@ DEPLOYMENT & REPO COMMANDS:
 - Security Hardening (robots.txt, strict CSP, open-tab revocation, URL validation): COMPLETE & VERIFIED
 - Phase 4E (Custom Domain & Ecosystem Verification): COMPLETE & VERIFIED
 - Phase 5E (Work Health & Post-Claim Page Performance Analytics): COMPLETE & VERIFIED
-- Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.7): COMPLETE & VERIFIED
+- Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.8): COMPLETE & VERIFIED
+- Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone`, auto GPS & branded cover banner): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V2.9.9, Owner Dashboard V2.9, Admin Dashboard V5.1, Employee Portal V1.7) are now fully operational, synchronized with Phase 5 Ecosystem Analytics & Page Health, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.0, Owner Dashboard V3.0, Admin Dashboard V5.3, Employee Portal V1.8) are fully operational, synchronized, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
