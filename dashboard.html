@@ -527,8 +527,7 @@
       padding: 6px 10px;
       border-radius: 8px;
     }
-
-    /* Work Health & Analytics Styles (Phase 5E) */
+/* Work Health & Analytics Styles (Phase 5E) */
     .emp-an-toolbar {
       display: flex;
       justify-content: space-between;
@@ -742,6 +741,34 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--blue);
+    }
+    .notif-type-hot {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .notif-type-paid {
+      background: var(--green-bg);
+      color: #15803d;
+      border: 1px solid var(--green-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .notif-type-renewal {
+      background: var(--amber-bg);
+      color: #b45309;
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .notif-type-error {
+      background: var(--red-bg);
+      color: #b91c1c;
+      border: 1px solid var(--red-border);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .notif-time { font-size: 0.74rem; color: var(--muted); }
     .notif-msg { font-size: 0.87rem; color: var(--navy); font-weight: 600; }
@@ -1004,8 +1031,7 @@
       <span>Admin Helpline: <a href="https://wa.me/254741986556" target="_blank" rel="noopener">0741 986 556 (WhatsApp)</a> &bull; <a href="tel:+254741986556">Call</a></span>
     </div>
   </footer>
-
-  <!-- Firebase SDK v9.23.0 Compat -->
+<!-- Firebase SDK v9.23.0 Compat -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -1228,7 +1254,7 @@
             standingBadge = '<span class="badge badge-paid">Claimed &bull; Paid</span>';
           } else if (item.standingStatus === 'trial') {
             const dRem = pStats && pStats.daysRemaining != null ? ` (${pStats.daysRemaining}d left)` : '';
-            standingBadge = `<span class="badge badge-trial">Claimed &bull; 14-Day Trial${escapeHtml(dRem)}</span>`;
+            standingBadge = `<span class="badge badge-trial">Claimed &bull; 45-Day Trial${escapeHtml(dRem)}</span>`;
           } else if (item.standingStatus === 'renewal_due') {
             standingBadge = '<span class="badge badge-renewal">Renewal Due</span>';
           }
@@ -1256,7 +1282,7 @@
             const tractionLine = allViews > 0
               ? `\n\nGood news: your page already has *${allViews} views*${allLeads > 0 ? ` and *${allLeads} customer clicks*` : ''} on Kedirectory!`
               : '';
-            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership free (14-day trial) here: ${claimUrl}`;
+            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory — including a free Online Shop / Marketplace listing (0% commission) and 24/7 AI assistant.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership FREE (45-day free trial + 20 free welcome SMS alerts) here: ${claimUrl}`;
             const waHref = waDigits
               ? `https://wa.me/${waDigits}?text=${encodeURIComponent(pitchText)}`
               : `https://wa.me/?text=${encodeURIComponent(pitchText)}`;
@@ -1712,6 +1738,7 @@
       });
 
       function formatNotifLabel(type) {
+        if (type === 'hot_lead_milestone') return '🔥 Hot Lead Milestone (5+ Leads)';
         if (type === 'page_claimed') return 'Page Claimed';
         if (type === 'page_paid') return 'Subscription Paid';
         if (type === 'renewal_due') return 'Renewal Due';
@@ -1719,16 +1746,24 @@
         return 'Update';
       }
 
+      function getNotifBadgeClass(type) {
+        if (type === 'hot_lead_milestone') return 'notif-type notif-type-hot';
+        if (type === 'page_paid') return 'notif-type notif-type-paid';
+        if (type === 'renewal_due') return 'notif-type notif-type-renewal';
+        if (type === 'page_creation_failed') return 'notif-type notif-type-error';
+        return 'notif-type';
+      }
+
       function renderNotifications() {
         if (!notificationsCache.length) {
-          notifList.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">No notifications yet. You will see alerts here when owners claim or pay for pages you created.</p>';
+          notifList.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">No notifications yet. You will see alerts here when owners claim, pay, or hit 5+ hot customer leads on pages you created.</p>';
           return;
         }
 
         notifList.innerHTML = notificationsCache.map(n => `
           <div class="notif-item ${n.read !== true ? 'unread' : ''}" data-id="${escapeHtml(n.id)}" data-read="${n.read === true ? '1' : '0'}">
             <div class="notif-top">
-              <span class="notif-type">${escapeHtml(formatNotifLabel(n.type))}</span>
+              <span class="${getNotifBadgeClass(n.type)}">${escapeHtml(formatNotifLabel(n.type))}</span>
               <span class="notif-time">${escapeHtml(formatDate(n.createdAt))}</span>
             </div>
             <div class="notif-msg">${escapeHtml(n.message || n.targetName || '')}</div>
