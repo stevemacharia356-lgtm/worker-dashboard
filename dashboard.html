@@ -3,294 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KE Employee" />
   <title>Employee Dashboard | Kedirectory</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-light: #1e293b;
-      --blue: #0066cc;
-      --blue-dark: #0052a3;
-      --orange: #ea580c;
-      --orange-dark: #c2410c;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --green-bg: #f0fdf4;
-      --green-border: #bbf7d0;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --red: #dc2626;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
-      --blue-bg: #eff6ff;
-      --blue-border: #bfdbfe;
+      --navy: #0f172a; --navy-light: #1e293b; --blue: #0066cc; --blue-dark: #0052a3;
+      --orange: #ea580c; --orange-dark: #c2410c; --bg: #f8fafc; --card: #ffffff;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --green: #16a34a; --green-bg: #f0fdf4; --green-border: #bbf7d0;
+      --amber: #d97706; --amber-bg: #fffbeb; --amber-border: #fde68a;
+      --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+      --blue-bg: #eff6ff; --blue-border: #bfdbfe;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { max-width: 100%; overflow-x: clip; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
+      background-color: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; line-height: 1.5;
     }
-
-    /* Header & Nav */
-    .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 1.12rem;
-      letter-spacing: -0.02em;
-    }
-
-    .ke-badge {
-      background: var(--blue);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.76rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.04em;
-    }
-
-    .portal-pill {
-      background: #fff7ed;
-      color: var(--orange-dark);
-      border: 1px solid #fed7aa;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--navy);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      transition: background 0.15s;
-    }
-
+    .topbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .ke-badge { background: var(--blue); color: #ffffff; font-weight: 800; font-size: 0.76rem; padding: 4px 8px; border-radius: 6px; letter-spacing: 0.04em; }
+    .portal-pill { background: #fff7ed; color: var(--orange-dark); border: 1px solid #fed7aa; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-link { text-decoration: none; color: var(--navy); font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 8px; transition: background 0.15s; }
     .nav-link:hover { background: #f1f5f9; }
     .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; }
-
-    .btn-create-nav {
-      text-decoration: none;
-      background: var(--orange);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: background 0.15s;
-    }
+    .btn-create-nav { text-decoration: none; background: var(--orange); color: #ffffff; font-size: 0.86rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; transition: background 0.15s; }
     .btn-create-nav:hover { background: var(--orange-dark); }
-
-    .bell-btn {
-      position: relative;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 10px;
-      cursor: pointer;
-      font-size: 1rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .bell-btn { position: relative; background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; cursor: pointer; font-size: 1rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
     .bell-btn:hover { background: #f1f5f9; }
-
-    .bell-badge {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      background: var(--red);
-      color: #ffffff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #ffffff;
-    }
+    .bell-badge { position: absolute; top: -6px; right: -6px; background: var(--red); color: #ffffff; font-size: 0.68rem; font-weight: 800; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: none; align-items: center; justify-content: center; border: 2px solid #ffffff; }
     .bell-badge.show { display: inline-flex; }
-
-    .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.83rem;
-      color: var(--muted);
-      padding-left: 6px;
-      border-left: 1px solid var(--border);
-    }
-
-    .user-name {
-      font-weight: 700;
-      color: var(--navy);
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .btn-signout {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
+    .user-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 0.83rem; color: var(--muted); padding-left: 6px; border-left: 1px solid var(--border); }
+    .user-name { font-weight: 700; color: var(--navy); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-signout { background: #f1f5f9; border: 1px solid var(--border); color: var(--navy); font-size: 0.8rem; font-weight: 700; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
     .btn-signout:hover { background: #e2e8f0; }
-
-    /* Loading Gate */
-    .gate-loading {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    /* Main Content */
-    .main {
-      flex: 1;
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px 18px 36px;
-    }
-
+    .gate-loading { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; color: var(--muted); font-size: 0.96rem; }
+    .main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 22px 18px 36px; }
     .hidden { display: none !important; }
-
-    /* Hero Action Strip */
-    .hero-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .hero-bar h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-    }
-
-    .hero-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* View Tabs (Pipeline vs Work Health & Analytics) */
-    .view-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .hero-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .hero-bar h1 { font-size: 1.45rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .hero-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .view-tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
     .view-tabs::-webkit-scrollbar { display: none; }
-
-    .view-tab-btn {
-      background: transparent;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
+    .view-tab-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
     .view-tab-btn:hover { background: #e2e8f0; color: var(--navy); }
     .view-tab-btn.active { background: var(--navy); color: #ffffff; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 10px 15px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.15s, opacity 0.15s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.88rem; font-weight: 700; padding: 10px 15px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background 0.15s, opacity 0.15s; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--orange); color: #ffffff; }
     .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
@@ -300,200 +71,35 @@
     .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
     .btn-whatsapp { background: #16a34a; color: #ffffff; }
     .btn-whatsapp:hover:not(:disabled) { background: #15803d; }
-
-    /* Feedback Banner */
-    .toast-banner {
-      display: none;
-      padding: 12px 15px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
+    .toast-banner { display: none; padding: 12px 15px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; margin-bottom: 16px; }
     .toast-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .toast-success { background: var(--green-bg); border: 1px solid var(--green-border); color: #166534; }
     .toast-error { background: var(--red-bg); border: 1px solid var(--red-border); color: #991b1b; }
     .toast-info { background: var(--blue-bg); border: 1px solid var(--blue-border); color: #1e40af; }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 980px) {
-      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 15px;
-      cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      text-align: left;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    @media (max-width: 980px) { .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; text-align: left; }
     .stat-card:hover { border-color: #94a3b8; }
-    .stat-card.active-stat {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .stat-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 4px;
-      line-height: 1.15;
-    }
-
-    /* Filter Toolbar */
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .search-input {
-      flex: 1 1 250px;
-      padding: 10px 13px;
-      font-size: 0.92rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      outline: none;
-    }
-    .search-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-pill {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .filter-pill.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    /* Pipeline List */
-    .pipeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .page-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .page-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1 1 340px;
-      min-width: 0;
-    }
-
-    .page-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #e2e8f0;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-
-    .page-thumb-fallback {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      background: #eff6ff;
-      color: var(--blue);
-      border: 1px solid var(--blue-border);
-      font-weight: 800;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .stat-card.active-stat { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1); }
+    .stat-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-value { font-size: 1.65rem; font-weight: 800; color: var(--navy); margin-top: 4px; line-height: 1.15; }
+    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .search-input { flex: 1 1 250px; padding: 10px 13px; font-size: 0.92rem; border: 1px solid #cbd5e1; border-radius: 9px; outline: none; }
+    .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+    .filter-pill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .pipeline-list { display: flex; flex-direction: column; gap: 12px; }
+    .page-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .page-left { display: flex; align-items: flex-start; gap: 14px; flex: 1 1 340px; min-width: 0; }
+    .page-thumb { width: 68px; height: 68px; border-radius: 10px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; border: 1px solid var(--border); }
+    .page-thumb-fallback { width: 68px; height: 68px; border-radius: 10px; background: #eff6ff; color: var(--blue); border: 1px solid var(--blue-border); font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .page-info { min-width: 0; flex: 1; }
-
-    .page-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 3px;
-      word-break: break-word;
-    }
-
-    .page-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
+    .page-title { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 3px; word-break: break-word; }
+    .page-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
     .badge-unclaimed { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
     .badge-trial { background: var(--blue-bg); color: #1d4ed8; border-color: var(--blue-border); }
     .badge-paid { background: var(--green-bg); color: #15803d; border-color: var(--green-border); }
@@ -503,119 +109,22 @@
     .badge-type { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
     .badge-perf { background: #eff6ff; color: #0066cc; border-color: #bfdbfe; }
     .badge-lead { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-
-    .page-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-sm {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 8px;
-    }
-
-    .locked-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-/* Work Health & Analytics Styles (Phase 5E) */
-    .emp-an-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .emp-range-group {
-      display: inline-flex;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
-    }
-    .emp-range-btn {
-      border: none;
-      background: transparent;
-      color: #334155;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .emp-range-btn.active {
-      background: #ffffff;
-      color: var(--blue);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
-    }
-    .emp-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .emp-kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .emp-kpi-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .emp-kpi-val {
-      font-size: 1.48rem;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.2;
-      margin: 3px 0;
-    }
-    .emp-kpi-sub {
-      font-size: 0.78rem;
-      color: #475569;
-    }
-    .emp-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .emp-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .emp-card h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .emp-stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.85rem;
-    }
+    .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-sm { font-size: 0.8rem; font-weight: 700; padding: 7px 11px; border-radius: 8px; }
+    .locked-pill { font-size: 0.78rem; font-weight: 700; color: var(--muted); background: #f8fafc; border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; }
+    .emp-an-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .emp-range-group { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 8px; gap: 2px; }
+    .emp-range-btn { border: none; background: transparent; color: #334155; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; border-radius: 6px; cursor: pointer; }
+    .emp-range-btn.active { background: #ffffff; color: var(--blue); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1); }
+    .emp-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .emp-kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .emp-kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .emp-kpi-val { font-size: 1.48rem; font-weight: 800; color: var(--navy); line-height: 1.2; margin: 3px 0; }
+    .emp-kpi-sub { font-size: 0.78rem; color: #475569; }
+    .emp-two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .emp-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .emp-card h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .emp-stat-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
     .emp-stat-row:last-child { border-bottom: none; }
     .emp-bars { display: flex; flex-direction: column; gap: 9px; }
     .emp-bar-head { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 3px; }
@@ -623,258 +132,52 @@
     .emp-bar-fill { height: 100%; border-radius: 999px; }
     .emp-chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .emp-chart-tip { font-size: 0.78rem; font-weight: 600; color: var(--blue); background: var(--blue-bg); padding: 3px 10px; border-radius: 999px; }
-    .emp-perf-row {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      background: #ffffff;
-    }
-    .emp-perf-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .emp-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-    .emp-metric-chip {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 5px;
-      text-align: center;
-    }
+    .emp-perf-row { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #ffffff; }
+    .emp-perf-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .emp-metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 7px; margin-bottom: 8px; }
+    .emp-metric-chip { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 6px 5px; text-align: center; }
     .emp-metric-chip strong { display: block; font-size: 0.94rem; color: var(--navy); line-height: 1.2; }
     .emp-metric-chip span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
     .emp-metric-chip.lead { background: #fff7ed; border-color: #fed7aa; }
     .emp-metric-chip.lead strong { color: var(--orange-dark); }
     .emp-tips-line { font-size: 0.8rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; padding: 6px 10px; border-radius: 8px; }
-
-    @media (max-width: 820px) {
-      .emp-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .emp-two-col { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 400px) {
-      .emp-kpi-grid { grid-template-columns: 1fr; }
-    }
-
-    .empty-state {
-      background: var(--card);
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
+    @media (max-width: 820px) { .emp-kpi-grid { grid-template-columns: repeat(2, 1fr); } .emp-two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 400px) { .emp-kpi-grid { grid-template-columns: 1fr; } }
+    .empty-state { background: var(--card); border: 1px dashed #cbd5e1; border-radius: 14px; padding: 40px 20px; text-align: center; color: var(--muted); }
     .empty-state h3 { color: var(--navy); margin-bottom: 6px; }
     .empty-state p { margin-bottom: 16px; font-size: 0.92rem; }
-
-    /* Drawer (Notifications) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 60;
-      display: none;
-      justify-content: flex-end;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 60; display: none; justify-content: flex-end; }
     .drawer-backdrop.open { display: flex; }
-
-    .drawer {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.15);
-    }
-
-    .drawer-header {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .drawer { width: 100%; max-width: 420px; background: #ffffff; height: 100%; display: flex; flex-direction: column; box-shadow: -8px 0 28px rgba(15, 23, 42, 0.15); }
+    .drawer-header { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .drawer-header h2 { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .notif-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .notif-item.unread {
-      background: #eff6ff;
-      border-color: #93c5fd;
-    }
-    .notif-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .notif-type {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--blue);
-    }
-    .notif-type-hot {
-      background: #fff7ed;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .notif-type-paid {
-      background: var(--green-bg);
-      color: #15803d;
-      border: 1px solid var(--green-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .notif-type-renewal {
-      background: var(--amber-bg);
-      color: #b45309;
-      border: 1px solid var(--amber-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .notif-type-error {
-      background: var(--red-bg);
-      color: #b91c1c;
-      border: 1px solid var(--red-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .notif-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; transition: background 0.15s; }
+    .notif-item.unread { background: #eff6ff; border-color: #93c5fd; }
+    .notif-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .notif-type { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--blue); }
+    .notif-type-hot { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; padding: 2px 8px; border-radius: 999px; }
+    .notif-type-paid { background: var(--green-bg); color: #15803d; border: 1px solid var(--green-border); padding: 2px 8px; border-radius: 999px; }
+    .notif-type-renewal { background: var(--amber-bg); color: #b45309; border: 1px solid var(--amber-border); padding: 2px 8px; border-radius: 999px; }
+    .notif-type-error { background: var(--red-bg); color: #b91c1c; border: 1px solid var(--red-border); padding: 2px 8px; border-radius: 999px; }
     .notif-time { font-size: 0.74rem; color: var(--muted); }
     .notif-msg { font-size: 0.87rem; color: var(--navy); font-weight: 600; }
     .notif-err { font-size: 0.78rem; color: var(--red); margin-top: 4px; }
-
-    /* Modal (Notes) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      z-index: 70;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 70; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      background: #ffffff;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
-    }
-
-    .modal-header {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; background: #ffffff; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2); }
+    .modal-header { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-header h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
-
-    .modal-close {
-      background: #f1f5f9;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--navy);
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .notes-form textarea {
-      width: 100%;
-      min-height: 82px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      resize: vertical;
-      margin-bottom: 10px;
-    }
-    .notes-form textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
-    }
-
-    .notes-list {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .note-entry {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-    }
+    .modal-close { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 8px; font-weight: 800; cursor: pointer; color: var(--navy); }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .notes-form textarea { width: 100%; min-height: 82px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; font-size: 0.9rem; resize: vertical; margin-bottom: 10px; }
+    .notes-form textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12); }
+    .notes-list { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+    .note-entry { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
     .note-date { font-size: 0.74rem; color: var(--muted); margin-bottom: 3px; }
     .note-text { font-size: 0.88rem; color: var(--navy); white-space: pre-wrap; word-break: break-word; }
-
-    /* Footer */
-    .footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      padding: 18px 20px;
-      font-size: 0.85rem;
-    }
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .footer { background: var(--navy); color: #cbd5e1; padding: 18px 20px; font-size: 0.85rem; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .footer a { color: #ffffff; font-weight: 700; text-decoration: none; }
     .footer a:hover { text-decoration: underline; }
   </style>
@@ -937,7 +240,6 @@
     </div>
 
     <div id="pipelineView">
-      <!-- 6 Pipeline Counters -->
       <section class="stats-grid" aria-label="Pipeline Summary">
         <button type="button" class="stat-card active-stat" data-filter="all">
           <div class="stat-label">Created</div>
@@ -965,7 +267,6 @@
         </button>
       </section>
 
-      <!-- Search & Filter Toolbar -->
       <section class="toolbar">
         <input type="search" id="searchInput" class="search-input" placeholder="Search by business name, town, niche, or phone..." />
         <div class="filter-pills" id="filterPills">
@@ -979,7 +280,6 @@
         </div>
       </section>
 
-      <!-- Pipeline Cards -->
       <section id="pipelineList" class="pipeline-list"></section>
     </div>
 
@@ -992,7 +292,6 @@
     </div>
   </main>
 
-  <!-- Notifications Slide-Over Drawer -->
   <div id="notifDrawerBackdrop" class="drawer-backdrop" aria-hidden="true">
     <aside class="drawer" role="dialog" aria-label="Employee Notifications">
       <div class="drawer-header">
@@ -1008,7 +307,6 @@
     </aside>
   </div>
 
-  <!-- Follow-Up Notes Modal -->
   <div id="notesModalBackdrop" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-label="Follow-up Notes">
       <div class="modal-header">
@@ -1031,11 +329,12 @@
       <span>Admin Helpline: <a href="https://wa.me/254741986556" target="_blank" rel="noopener">0741 986 556 (WhatsApp)</a> &bull; <a href="tel:+254741986556">Call</a></span>
     </div>
   </footer>
-<!-- Firebase SDK v9.23.0 Compat -->
+
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
+  <script src="/pwa.js"></script>
 <script>
     (function () {
       const firebaseConfig = {
@@ -1046,6 +345,7 @@
         messagingSenderId: "411515509449",
         appId: "1:411515509449:web:d148091695d5830b760b18"
       };
+      const PIPELINE_CACHE_KEY = 'ke_emp_pipeline_cache_v1';
 
       firebase.initializeApp(firebaseConfig);
       const auth = firebase.auth();
@@ -1067,27 +367,22 @@
       const lastBuildLabel = document.getElementById('lastBuildLabel');
       const refreshBtn = document.getElementById('refreshBtn');
       const publishNowBtn = document.getElementById('publishNowBtn');
-
       const toastBanner = document.getElementById('toastBanner');
       const toastText = document.getElementById('toastText');
       const toastCloseBtn = document.getElementById('toastCloseBtn');
-
       const tabBtnPipeline = document.getElementById('tabBtnPipeline');
       const tabBtnAnalytics = document.getElementById('tabBtnAnalytics');
       const pipelineView = document.getElementById('pipelineView');
       const analyticsView = document.getElementById('analyticsView');
       const empAnalyticsContainer = document.getElementById('empAnalyticsContainer');
-
       const searchInput = document.getElementById('searchInput');
       const pipelineList = document.getElementById('pipelineList');
-
       const notifBellBtn = document.getElementById('notifBellBtn');
       const notifUnreadBadge = document.getElementById('notifUnreadBadge');
       const notifDrawerBackdrop = document.getElementById('notifDrawerBackdrop');
       const closeDrawerBtn = document.getElementById('closeDrawerBtn');
       const markAllReadBtn = document.getElementById('markAllReadBtn');
       const notifList = document.getElementById('notifList');
-
       const notesModalBackdrop = document.getElementById('notesModalBackdrop');
       const notesModalTitle = document.getElementById('notesModalTitle');
       const closeNotesModalBtn = document.getElementById('closeNotesModalBtn');
@@ -1101,7 +396,7 @@
       let currentNoteTarget = null;
       let notificationsCache = [];
       let workerUnsub = null;
-
+      let currentUserUid = '';
       let activeViewTab = 'pipeline';
       let empAnalyticsDays = 30;
       let empAnalyticsCache = null;
@@ -1109,40 +404,10 @@
       let empPerfFilter = 'all';
       const analyticsByKey = new Map();
 
-      function stopWorkerWatcher() {
-        if (workerUnsub) {
-          workerUnsub();
-          workerUnsub = null;
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function safeHttpUrl(url) {
-        const s = String(url || '').trim();
-        return /^https?:\/\//i.test(s) ? s : '';
-      }
-
-      function formatDate(iso) {
-        if (!iso) return '—';
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return '—';
-        return d.toLocaleString('en-KE', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-      }
-
+      function stopWorkerWatcher() { if (workerUnsub) { workerUnsub(); workerUnsub = null; } }
+      function escapeHtml(str) { return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+      function safeHttpUrl(url) { const s = String(url || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; }
+      function formatDate(iso) { if (!iso) return '—'; const d = new Date(iso); if (Number.isNaN(d.getTime())) return '—'; return d.toLocaleString('en-KE', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
       function normalizeWaPhone(raw) {
         const digits = String(raw || '').replace(/\D+/g, '');
         if (!digits) return '';
@@ -1151,15 +416,45 @@
         if (digits.length === 9 && (digits.startsWith('7') || digits.startsWith('1'))) return '254' + digits;
         return digits;
       }
-
       function showToast(type, message) {
         toastBanner.className = 'toast-banner show ' + (type === 'error' ? 'toast-error' : type === 'info' ? 'toast-info' : 'toast-success');
         toastText.textContent = message;
       }
+      toastCloseBtn.addEventListener('click', () => { toastBanner.className = 'toast-banner'; });
 
-      toastCloseBtn.addEventListener('click', () => {
-        toastBanner.className = 'toast-banner';
-      });
+      function savePipelineCache(data, empName) {
+        try {
+          localStorage.setItem(PIPELINE_CACHE_KEY, JSON.stringify({
+            uid: currentUserUid,
+            savedAt: new Date().toISOString(),
+            employeeName: empName || employeeNameLabel.textContent || 'Employee',
+            counters: data.counters || {},
+            lastDeployedAt: data.lastDeployedAt || '',
+            items: Array.isArray(data.items) ? data.items : []
+          }));
+        } catch (e) {}
+      }
+
+      function restorePipelineCache() {
+        try {
+          const raw = localStorage.getItem(PIPELINE_CACHE_KEY);
+          if (!raw) return false;
+          const snap = JSON.parse(raw);
+          if (!snap || (currentUserUid && snap.uid && snap.uid !== currentUserUid)) return false;
+          const c = snap.counters || {};
+          document.getElementById('statCreated').textContent = c.created || 0;
+          document.getElementById('statUnclaimed').textContent = c.unclaimed || 0;
+          document.getElementById('statClaimed').textContent = c.claimed || 0;
+          document.getElementById('statLive').textContent = c.live || 0;
+          document.getElementById('statPaid').textContent = c.paid || 0;
+          document.getElementById('statRenewalDue').textContent = c.renewalDue || 0;
+          if (snap.employeeName) employeeNameLabel.textContent = snap.employeeName;
+          lastBuildLabel.textContent = `Showing saved snapshot from ${formatDate(snap.savedAt)}`;
+          allItems = Array.isArray(snap.items) ? snap.items : [];
+          renderPipeline();
+          return true;
+        } catch (e) { return false; }
+      }
 
       function switchMainTab(tab) {
         activeViewTab = tab === 'analytics' ? 'analytics' : 'pipeline';
@@ -1170,44 +465,28 @@
         tabBtnAnalytics.setAttribute('aria-selected', String(isAn));
         pipelineView.classList.toggle('hidden', isAn);
         analyticsView.classList.toggle('hidden', !isAn);
-
-        if (isAn && !empAnalyticsCache && !empAnalyticsLoading) {
-          loadEmpAnalytics(empAnalyticsDays, false);
-        }
+        if (isAn && !empAnalyticsCache && !empAnalyticsLoading) loadEmpAnalytics(empAnalyticsDays, false);
       }
-
       tabBtnPipeline.addEventListener('click', () => switchMainTab('pipeline'));
       tabBtnAnalytics.addEventListener('click', () => switchMainTab('analytics'));
 
       function setFilter(nextFilter) {
         activeFilter = nextFilter;
-        document.querySelectorAll('.filter-pill').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.filter === nextFilter);
-        });
-        document.querySelectorAll('.stat-card').forEach(card => {
-          card.classList.toggle('active-stat', card.dataset.filter === nextFilter);
-        });
+        document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === nextFilter));
+        document.querySelectorAll('.stat-card').forEach(card => card.classList.toggle('active-stat', card.dataset.filter === nextFilter));
         renderPipeline();
       }
-
-      document.querySelectorAll('.filter-pill, .stat-card').forEach(el => {
-        el.addEventListener('click', () => {
-          setFilter(el.dataset.filter || 'all');
-        });
-      });
-
+      document.querySelectorAll('.filter-pill, .stat-card').forEach(el => el.addEventListener('click', () => setFilter(el.dataset.filter || 'all')));
       searchInput.addEventListener('input', renderPipeline);
 
       function getEntityKeyForItem(item) {
-        if (item.targetType === 'business' || item.directoryId === '__business__') {
-          return `biz__${item.targetId}`;
-        }
-        return `dir__${item.directoryId}__${item.targetId}`;
+        return (item.targetType === 'business' || item.directoryId === '__business__')
+          ? `biz__${item.targetId}`
+          : `dir__${item.directoryId}__${item.targetId}`;
       }
 
       function renderPipeline() {
         const q = searchInput.value.trim().toLowerCase();
-
         const filtered = allItems.filter(item => {
           if (activeFilter === 'unclaimed' && item.claimed) return false;
           if (activeFilter === 'claimed' && !item.claimed) return false;
@@ -1215,285 +494,87 @@
           if (activeFilter === 'pending_build' && item.liveOnSite) return false;
           if (activeFilter === 'paid' && !item.paid) return false;
           if (activeFilter === 'renewal_due' && item.standingStatus !== 'renewal_due') return false;
-
-          if (q) {
-            const hay = `${item.name} ${item.nicheDisplay} ${item.locationDisplay} ${item.phoneDisplay} ${item.slug}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
+          if (q && !`${item.name} ${item.nicheDisplay} ${item.locationDisplay} ${item.phoneDisplay} ${item.slug}`.toLowerCase().includes(q)) return false;
           return true;
         });
-
-        if (filtered.length === 0) {
-          pipelineList.innerHTML = `
-            <div class="empty-state">
-              <h3>${allItems.length === 0 ? 'No business pages created yet' : 'No matching pages found'}</h3>
-              <p>${allItems.length === 0
-                ? 'Start by creating your first business page or directory hub for a local Kenyan business.'
-                : 'Try clearing your search box or switching the status filter above.'}</p>
-              ${allItems.length === 0 ? '<a href="create-page.html" class="btn btn-primary">+ Create First Business Page</a>' : ''}
-            </div>
-          `;
+        if (!filtered.length) {
+          pipelineList.innerHTML = `<div class="empty-state"><h3>${allItems.length === 0 ? 'No business pages created yet' : 'No matching pages found'}</h3><p>${allItems.length === 0 ? 'Start by creating your first business page or directory hub for a local Kenyan business.' : 'Try clearing your search box or switching the status filter above.'}</p>${allItems.length === 0 ? '<a href="create-page.html" class="btn btn-primary">+ Create First Business Page</a>' : ''}</div>`;
           return;
         }
-
         pipelineList.innerHTML = filtered.map(item => {
           const thumbUrl = safeHttpUrl(item.thumbnail);
-          const initials = escapeHtml((item.name || 'B').slice(0, 2).toUpperCase());
-          const thumbHtml = thumbUrl
-            ? `<img class="page-thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
-            : `<div class="page-thumb-fallback">${initials}</div>`;
-
-          const eKey = getEntityKeyForItem(item);
-          const pStats = analyticsByKey.get(eKey) || null;
+          const thumbHtml = thumbUrl ? `<img class="page-thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" />` : `<div class="page-thumb-fallback">${escapeHtml((item.name || 'B').slice(0, 2).toUpperCase())}</div>`;
+          const pStats = analyticsByKey.get(getEntityKeyForItem(item)) || null;
           const allViews = pStats ? Number((pStats.allTime && pStats.allTime.views) || 0) : 0;
           const allLeads = pStats ? Number((pStats.allTime && pStats.allTime.leads) || 0) : 0;
           const qualScore = pStats ? Number(pStats.qualityScore || 0) : null;
-
           let standingBadge = '<span class="badge badge-unclaimed">Unclaimed</span>';
-          if (item.standingStatus === 'paid') {
-            standingBadge = '<span class="badge badge-paid">Claimed &bull; Paid</span>';
-          } else if (item.standingStatus === 'trial') {
-            const dRem = pStats && pStats.daysRemaining != null ? ` (${pStats.daysRemaining}d left)` : '';
-            standingBadge = `<span class="badge badge-trial">Claimed &bull; 45-Day Trial${escapeHtml(dRem)}</span>`;
-          } else if (item.standingStatus === 'renewal_due') {
-            standingBadge = '<span class="badge badge-renewal">Renewal Due</span>';
-          }
-
-          const liveBadge = item.liveOnSite
-            ? '<span class="badge badge-live">Live on Site</span>'
-            : '<span class="badge badge-pending-build">Pending Build</span>';
-
-          const typeBadge = item.targetType === 'listing'
-            ? '<span class="badge badge-type">Directory Listing</span>'
-            : '<span class="badge badge-type">Standalone Page</span>';
-
-          const perfBadges = pStats
-            ? `<span class="badge badge-perf">👁️ ${allViews} views</span>
-               <span class="badge badge-lead">🔥 ${allLeads} leads</span>
-               <span class="badge badge-type">⭐ Quality ${qualScore}/100</span>`
-            : '';
-
+          if (item.standingStatus === 'paid') standingBadge = '<span class="badge badge-paid">Claimed &bull; Paid</span>';
+          else if (item.standingStatus === 'trial') standingBadge = `<span class="badge badge-trial">Claimed &bull; 45-Day Trial${escapeHtml(pStats && pStats.daysRemaining != null ? ` (${pStats.daysRemaining}d left)` : '')}</span>`;
+          else if (item.standingStatus === 'renewal_due') standingBadge = '<span class="badge badge-renewal">Renewal Due</span>';
+          const liveBadge = item.liveOnSite ? '<span class="badge badge-live">Live on Site</span>' : '<span class="badge badge-pending-build">Pending Build</span>';
+          const typeBadge = item.targetType === 'listing' ? '<span class="badge badge-type">Directory Listing</span>' : '<span class="badge badge-type">Standalone Page</span>';
+          const perfBadges = pStats ? `<span class="badge badge-perf">👁️ ${allViews} views</span><span class="badge badge-lead">🔥 ${allLeads} leads</span><span class="badge badge-type">⭐ Quality ${qualScore}/100</span>` : '';
           const liveUrl = safeHttpUrl(item.url);
           const claimUrl = safeHttpUrl(item.claimUrl);
-
           const waDigits = normalizeWaPhone(item.whatsapp || item.phoneDisplay);
           let waButtonHtml = '';
           if (!item.claimed && claimUrl) {
-            const tractionLine = allViews > 0
-              ? `\n\nGood news: your page already has *${allViews} views*${allLeads > 0 ? ` and *${allLeads} customer clicks*` : ''} on Kedirectory!`
-              : '';
+            const tractionLine = allViews > 0 ? `\n\nGood news: your page already has *${allViews} views*${allLeads > 0 ? ` and *${allLeads} customer clicks*` : ''} on Kedirectory!` : '';
             const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory — including a free Online Shop / Marketplace listing (0% commission) and 24/7 AI assistant.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership FREE (45-day free trial + 20 free welcome SMS alerts) here: ${claimUrl}`;
-            const waHref = waDigits
-              ? `https://wa.me/${waDigits}?text=${encodeURIComponent(pitchText)}`
-              : `https://wa.me/?text=${encodeURIComponent(pitchText)}`;
-            waButtonHtml = `
-              <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp Pitch</a>
-              <button type="button" class="btn btn-outline btn-sm js-copy-claim" data-claim="${escapeHtml(claimUrl)}">Copy Claim Link</button>
-            `;
+            const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(pitchText)}` : `https://wa.me/?text=${encodeURIComponent(pitchText)}`;
+            waButtonHtml = `<a href="${escapeHtml(waHref)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp Pitch</a><button type="button" class="btn btn-outline btn-sm js-copy-claim" data-claim="${escapeHtml(claimUrl)}">Copy Claim Link</button>`;
           } else if (item.standingStatus === 'renewal_due') {
             const renewMsg = `Hello! Your Kedirectory page for *${item.name}* has received ${allViews} total views and is due for annual renewal to keep customer actions active. Manage your page at https://owners.kedirectory.co.ke or view it at ${liveUrl}`;
-            const waHref = waDigits
-              ? `https://wa.me/${waDigits}?text=${encodeURIComponent(renewMsg)}`
-              : `https://wa.me/?text=${encodeURIComponent(renewMsg)}`;
+            const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(renewMsg)}` : `https://wa.me/?text=${encodeURIComponent(renewMsg)}`;
             waButtonHtml = `<a href="${escapeHtml(waHref)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 Renewal Follow-up</a>`;
           }
-
-          const editBtnHtml = item.canEdit
-            ? `<a href="edit-page.html?dir=${encodeURIComponent(item.directoryId)}&id=${encodeURIComponent(item.targetId)}" class="btn btn-outline btn-sm">✏️ Edit</a>`
-            : `<span class="locked-pill" title="Claimed pages are managed by the business owner">🔒 Owner Managed</span>`;
-
-          return `
-            <article class="page-card">
-              <div class="page-left">
-                ${thumbHtml}
-                <div class="page-info">
-                  <div class="page-title">${escapeHtml(item.name)}</div>
-                  <div class="page-meta">
-                    ${escapeHtml(item.nicheDisplay || 'Business')} &bull; ${escapeHtml(item.locationDisplay || 'Kenya')}
-                    ${item.phoneDisplay ? ' &bull; ' + escapeHtml(item.phoneDisplay) : ''}
-                  </div>
-                  <div class="badges-row">
-                    ${standingBadge}
-                    ${liveBadge}
-                    ${typeBadge}
-                    ${perfBadges}
-                  </div>
-                </div>
-              </div>
-
-              <div class="page-actions">
-                ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View ↗</a>` : ''}
-                ${waButtonHtml}
-                ${editBtnHtml}
-                <button
-                  type="button"
-                  class="btn btn-outline btn-sm js-open-notes"
-                  data-type="${escapeHtml(item.targetType)}"
-                  data-dir="${escapeHtml(item.directoryId)}"
-                  data-id="${escapeHtml(item.targetId)}"
-                  data-name="${escapeHtml(item.name)}"
-                >📝 Notes</button>
-              </div>
-            </article>
-          `;
+          const editBtnHtml = item.canEdit ? `<a href="edit-page.html?dir=${encodeURIComponent(item.directoryId)}&id=${encodeURIComponent(item.targetId)}" class="btn btn-outline btn-sm">✏️ Edit</a>` : '<span class="locked-pill" title="Claimed pages are managed by the business owner">🔒 Owner Managed</span>';
+          return `<article class="page-card"><div class="page-left">${thumbHtml}<div class="page-info"><div class="page-title">${escapeHtml(item.name)}</div><div class="page-meta">${escapeHtml(item.nicheDisplay || 'Business')} &bull; ${escapeHtml(item.locationDisplay || 'Kenya')}${item.phoneDisplay ? ' &bull; ' + escapeHtml(item.phoneDisplay) : ''}</div><div class="badges-row">${standingBadge}${liveBadge}${typeBadge}${perfBadges}</div></div></div><div class="page-actions">${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View ↗</a>` : ''}${waButtonHtml}${editBtnHtml}<button type="button" class="btn btn-outline btn-sm js-open-notes" data-type="${escapeHtml(item.targetType)}" data-dir="${escapeHtml(item.directoryId)}" data-id="${escapeHtml(item.targetId)}" data-name="${escapeHtml(item.name)}">📝 Notes</button></div></article>`;
         }).join('');
       }
 
-      // =====================================================================
-      // WORK HEALTH & POST-CLAIM ANALYTICS (PHASE 5E)
-      // =====================================================================
       function renderEmpSvgChart(dailySeries) {
         const series = Array.isArray(dailySeries) ? dailySeries : [];
-        if (!series.length) {
-          return '<p style="color:#64748b; font-size:0.86rem;">No traffic recorded on your pages in this period yet.</p>';
-        }
-
+        if (!series.length) return '<p style="color:#64748b; font-size:0.86rem;">No traffic recorded on your pages in this period yet.</p>';
         const maxVal = Math.max(4, ...series.map(d => Math.max(Number(d.views || 0), Number(d.leads || 0))));
-        const w = 560;
-        const h = 175;
-        const padL = 30;
-        const padR = 10;
-        const padT = 14;
-        const padB = 26;
-        const chartW = w - padL - padR;
-        const chartH = h - padT - padB;
-        const step = chartW / series.length;
-        const barW = Math.max(2, Math.min(13, step * 0.44));
-
-        const grid = [0, 0.5, 1].map(frac => {
-          const y = padT + chartH - frac * chartH;
-          const val = Math.round(frac * maxVal);
-          return `
-            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" />
-            <text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${val}</text>
-          `;
-        }).join('');
-
+        const w = 560, h = 175, padL = 30, padR = 10, padT = 14, padB = 26, chartW = w - padL - padR, chartH = h - padT - padB;
+        const step = chartW / series.length, barW = Math.max(2, Math.min(13, step * 0.44));
+        const grid = [0, 0.5, 1].map(frac => { const y = padT + chartH - frac * chartH; return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3 3" /><text x="${padL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(frac * maxVal)}</text>`; }).join('');
         const cols = series.map((d, idx) => {
-          const v = Number(d.views || 0);
-          const l = Number(d.leads || 0);
-          const xCenter = padL + idx * step + step / 2;
-          const vH = (v / maxVal) * chartH;
-          const lH = (l / maxVal) * chartH;
-          const vY = padT + chartH - vH;
-          const lY = padT + chartH - lH;
+          const v = Number(d.views || 0), l = Number(d.leads || 0), xCenter = padL + idx * step + step / 2;
+          const vH = (v / maxVal) * chartH, lH = (l / maxVal) * chartH;
           const tip = `${d.date}: ${v} views · ${l} leads (${d.callClicks || 0} calls, ${d.whatsappClicks || 0} WA)`;
           const showTick = idx === 0 || idx === series.length - 1 || (series.length > 10 && idx === Math.floor(series.length / 2));
-          const tick = showTick
-            ? `<text x="${xCenter.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(String(d.date || '').slice(5))}</text>`
-            : '';
-          return `
-            <g class="js-emp-chart-col" style="cursor:pointer;" data-tip="${escapeHtml(tip)}">
-              <rect x="${(xCenter - barW).toFixed(1)}" y="${vY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, vH).toFixed(1)}" rx="2" fill="#0066cc" opacity="0.88" />
-              <rect x="${xCenter.toFixed(1)}" y="${lY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(l > 0 ? 2 : 0, lH).toFixed(1)}" rx="2" fill="#ea580c" />
-              <rect x="${(xCenter - step / 2).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${chartH}" fill="transparent" />
-              ${tick}
-            </g>
-          `;
+          return `<g class="js-emp-chart-col" style="cursor:pointer;" data-tip="${escapeHtml(tip)}"><rect x="${(xCenter - barW).toFixed(1)}" y="${(padT + chartH - vH).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, vH).toFixed(1)}" rx="2" fill="#0066cc" opacity="0.88" /><rect x="${xCenter.toFixed(1)}" y="${(padT + chartH - lH).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(l > 0 ? 2 : 0, lH).toFixed(1)}" rx="2" fill="#ea580c" /><rect x="${(xCenter - step / 2).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${chartH}" fill="transparent" />${showTick ? `<text x="${xCenter.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(String(d.date || '').slice(5))}</text>` : ''}</g>`;
         }).join('');
-
-        return `
-          <div class="emp-chart-head">
-            <div style="display:flex; gap:12px; font-size:0.8rem; font-weight:600; color:#334155;">
-              <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#0066cc;margin-right:4px;"></span>Views</span>
-              <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ea580c;margin-right:4px;"></span>Customer Leads</span>
-            </div>
-            <div id="empChartTip" class="emp-chart-tip">Tap or hover a day for details</div>
-          </div>
-          <div style="width:100%; overflow-x:auto;">
-            <svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:290px; height:auto; display:block;" role="img" aria-label="Employee pages daily views and leads">
-              ${grid}
-              ${cols}
-            </svg>
-          </div>
-        `;
+        return `<div class="emp-chart-head"><div style="display:flex; gap:12px; font-size:0.8rem; font-weight:600; color:#334155;"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#0066cc;margin-right:4px;"></span>Views</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ea580c;margin-right:4px;"></span>Customer Leads</span></div><div id="empChartTip" class="emp-chart-tip">Tap or hover a day for details</div></div><div style="width:100%; overflow-x:auto;"><svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:290px; height:auto; display:block;" role="img" aria-label="Employee pages daily views and leads">${grid}${cols}</svg></div>`;
       }
 
       function renderEmpPagesBreakdown() {
         const listEl = document.getElementById('empPerfPagesList');
         if (!listEl || !empAnalyticsCache) return;
-
         const allPages = Array.isArray(empAnalyticsCache.pages) ? empAnalyticsCache.pages : [];
         let filtered = allPages;
         if (empPerfFilter === 'claimed') filtered = allPages.filter(p => p.claimed);
         else if (empPerfFilter === 'unclaimed') filtered = allPages.filter(p => !p.claimed);
         else if (empPerfFilter === 'needs_work') filtered = allPages.filter(p => Number(p.qualityScore || 0) < 80);
-
-        if (!filtered.length) {
-          listEl.innerHTML = '<p style="color:#64748b; font-size:0.88rem; padding:12px 0;">No pages match this filter.</p>';
-          return;
-        }
-
+        if (!filtered.length) { listEl.innerHTML = '<p style="color:#64748b; font-size:0.88rem; padding:12px 0;">No pages match this filter.</p>'; return; }
         listEl.innerHTML = filtered.map(p => {
-          const pm = p.period || {};
-          const am = p.allTime || {};
-          const qScore = Number(p.qualityScore || 0);
+          const pm = p.period || {}, am = p.allTime || {}, qScore = Number(p.qualityScore || 0);
           const qCls = qScore >= 85 ? 'badge-paid' : qScore >= 65 ? 'badge-trial' : 'badge-unclaimed';
-
           let stBadge = '<span class="badge badge-unclaimed">Unclaimed</span>';
-          if (p.standingStatus === 'paid') {
-            const dTxt = p.daysRemaining != null ? ` (${p.daysRemaining}d left)` : '';
-            stBadge = `<span class="badge badge-paid">Claimed &bull; Paid${escapeHtml(dTxt)}</span>`;
-          } else if (p.standingStatus === 'trial') {
-            const dTxt = p.daysRemaining != null ? ` (${p.daysRemaining}d left)` : '';
-            stBadge = `<span class="badge badge-trial">Claimed &bull; Trial${escapeHtml(dTxt)}</span>`;
-          } else if (p.standingStatus === 'renewal_due') {
-            stBadge = '<span class="badge badge-renewal">Renewal Due</span>';
-          }
-
-          const liveUrl = safeHttpUrl(p.url);
-          const tips = Array.isArray(p.qualityTips) ? p.qualityTips : [];
-
-          return `
-            <div class="emp-perf-row">
-              <div class="emp-perf-top">
-                <div>
-                  <div style="font-weight:800; font-size:1rem; color:var(--navy);">${escapeHtml(p.name)}</div>
-                  <div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">${escapeHtml(p.nicheDisplay)} &bull; ${escapeHtml(p.locationDisplay)}</div>
-                  <div class="badges-row">
-                    ${stBadge}
-                    ${p.liveOnSite ? '<span class="badge badge-live">Live on Site</span>' : '<span class="badge badge-pending-build">Pending Build</span>'}
-                    <span class="badge ${qCls}">Quality: ${qScore}/100 (${escapeHtml(p.qualityGrade)})</span>
-                  </div>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View ↗</a>` : ''}
-                  ${!p.claimed ? `<a href="edit-page.html?dir=${encodeURIComponent(p.directoryId)}&id=${encodeURIComponent(p.targetId)}" class="btn btn-outline btn-sm">✏️ Improve</a>` : '<span class="locked-pill">🔒 Owner Managed (Tracking Live)</span>'}
-                </div>
-              </div>
-
-              <div class="emp-metrics-grid">
-                <div class="emp-metric-chip"><strong>${Number(pm.views || 0)}</strong><span>Views (${empAnalyticsDays}d)</span></div>
-                <div class="emp-metric-chip"><strong>${Number(am.views || 0)}</strong><span>All-Time Views</span></div>
-                <div class="emp-metric-chip"><strong>${Number(pm.callClicks || 0)}</strong><span>Calls</span></div>
-                <div class="emp-metric-chip"><strong>${Number(pm.whatsappClicks || 0)}</strong><span>WhatsApp</span></div>
-                <div class="emp-metric-chip"><strong>${Number(pm.mapClicks || 0)}</strong><span>Map Pins</span></div>
-                <div class="emp-metric-chip"><strong>${Number(pm.bookClicks || 0)}</strong><span>Book Clicks</span></div>
-                <div class="emp-metric-chip"><strong>${Number(pm.chatOpens || 0)}</strong><span>AI Chats</span></div>
-                <div class="emp-metric-chip lead"><strong>${Number(pm.leads || 0)}</strong><span>Leads (${empAnalyticsDays}d)</span></div>
-              </div>
-
-              ${!p.claimed && tips.length > 0 ? `<div class="emp-tips-line">💡 <strong>Boost before pitching:</strong> ${escapeHtml(tips.join(' • '))}</div>` : ''}
-            </div>
-          `;
+          if (p.standingStatus === 'paid') stBadge = `<span class="badge badge-paid">Claimed &bull; Paid${p.daysRemaining != null ? ` (${escapeHtml(p.daysRemaining)}d left)` : ''}</span>`;
+          else if (p.standingStatus === 'trial') stBadge = `<span class="badge badge-trial">Claimed &bull; Trial${p.daysRemaining != null ? ` (${escapeHtml(p.daysRemaining)}d left)` : ''}</span>`;
+          else if (p.standingStatus === 'renewal_due') stBadge = '<span class="badge badge-renewal">Renewal Due</span>';
+          const liveUrl = safeHttpUrl(p.url), tips = Array.isArray(p.qualityTips) ? p.qualityTips : [];
+          return `<div class="emp-perf-row"><div class="emp-perf-top"><div><div style="font-weight:800; font-size:1rem; color:var(--navy);">${escapeHtml(p.name)}</div><div style="font-size:0.82rem; color:var(--muted); margin-bottom:6px;">${escapeHtml(p.nicheDisplay)} &bull; ${escapeHtml(p.locationDisplay)}</div><div class="badges-row">${stBadge}${p.liveOnSite ? '<span class="badge badge-live">Live on Site</span>' : '<span class="badge badge-pending-build">Pending Build</span>'}<span class="badge ${qCls}">Quality: ${qScore}/100 (${escapeHtml(p.qualityGrade)})</span></div></div><div style="display:flex; gap:6px; flex-wrap:wrap;">${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View ↗</a>` : ''}${!p.claimed ? `<a href="edit-page.html?dir=${encodeURIComponent(p.directoryId)}&id=${encodeURIComponent(p.targetId)}" class="btn btn-outline btn-sm">✏️ Improve</a>` : '<span class="locked-pill">🔒 Owner Managed (Tracking Live)</span>'}</div></div><div class="emp-metrics-grid"><div class="emp-metric-chip"><strong>${Number(pm.views || 0)}</strong><span>Views (${empAnalyticsDays}d)</span></div><div class="emp-metric-chip"><strong>${Number(am.views || 0)}</strong><span>All-Time Views</span></div><div class="emp-metric-chip"><strong>${Number(pm.callClicks || 0)}</strong><span>Calls</span></div><div class="emp-metric-chip"><strong>${Number(pm.whatsappClicks || 0)}</strong><span>WhatsApp</span></div><div class="emp-metric-chip"><strong>${Number(pm.mapClicks || 0)}</strong><span>Map Pins</span></div><div class="emp-metric-chip"><strong>${Number(pm.bookClicks || 0)}</strong><span>Book Clicks</span></div><div class="emp-metric-chip"><strong>${Number(pm.chatOpens || 0)}</strong><span>AI Chats</span></div><div class="emp-metric-chip lead"><strong>${Number(pm.leads || 0)}</strong><span>Leads (${empAnalyticsDays}d)</span></div></div>${!p.claimed && tips.length > 0 ? `<div class="emp-tips-line">💡 <strong>Boost before pitching:</strong> ${escapeHtml(tips.join(' • '))}</div>` : ''}</div>`;
         }).join('');
       }
 
       function renderEmpAnalyticsView(data) {
-        const s = data.summary || {};
-        const totalCreated = Number(s.totalCreated || 0);
-
-        if (totalCreated === 0) {
-          empAnalyticsContainer.innerHTML = `
-            <div class="empty-state">
-              <h3>No work analytics yet</h3>
-              <p>Create your first business page to track your conversion rate, E-E-A-T quality score, and live customer views &amp; leads.</p>
-              <a href="create-page.html" class="btn btn-primary">+ Create First Business Page</a>
-            </div>
-          `;
-          return;
-        }
-
+        const s = data.summary || {}, totalCreated = Number(s.totalCreated || 0);
+        if (totalCreated === 0) { empAnalyticsContainer.innerHTML = '<div class="empty-state"><h3>No work analytics yet</h3><p>Create your first business page to track your conversion rate, E-E-A-T quality score, and live customer views &amp; leads.</p><a href="create-page.html" class="btn btn-primary">+ Create First Business Page</a></div>'; return; }
         const channels = [
           { label: 'Phone Call Clicks', val: Number(s.totalCallsPeriod || 0), color: '#0066cc' },
           { label: 'WhatsApp Clicks', val: Number(s.totalWhatsappPeriod || 0), color: '#16a34a' },
@@ -1501,240 +582,74 @@
           { label: 'Book Now Clicks', val: Number(s.totalBookClicksPeriod || 0), color: '#ea580c' },
           { label: 'AI Chat Opens', val: Number(s.totalChatOpensPeriod || 0), color: '#0f172a' }
         ];
-        const maxChan = Math.max(1, ...channels.map(c => c.val));
-
-        const qAvg = Number(s.avgQualityScore || 0);
-        const qColor = qAvg >= 85 ? '#16a34a' : qAvg >= 65 ? '#0066cc' : '#d97706';
-
-        empAnalyticsContainer.innerHTML = `
-          <div class="emp-an-toolbar">
-            <div>
-              <h2 style="font-size:1.25rem; font-weight:800; color:var(--navy);">📊 My Work Health &amp; Page Performance</h2>
-              <p style="font-size:0.84rem; color:var(--muted);">Tracks your conversion funnel, page quality, and live customer traffic — including pages already claimed by owners.</p>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <div class="emp-range-group">
-                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 7 ? 'active' : ''}" data-days="7">7d</button>
-                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 30 ? 'active' : ''}" data-days="30">30d</button>
-                <button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 90 ? 'active' : ''}" data-days="90">90d</button>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm js-emp-refresh">↻ Refresh</button>
-            </div>
-          </div>
-
-          <div class="emp-kpi-grid">
-            <div class="emp-kpi-card">
-              <div class="emp-kpi-label">Claim &amp; Paid Conversion</div>
-              <div class="emp-kpi-val" style="color:#0066cc;">${Number(s.claimRatePct || 0)}% Claimed</div>
-              <div class="emp-kpi-sub">${Number(s.claimedCount || 0)}/${totalCreated} claimed &bull; <strong>${Number(s.paidCount || 0)} paid (${Number(s.paidRatePct || 0)}%)</strong></div>
-            </div>
-            <div class="emp-kpi-card">
-              <div class="emp-kpi-label">Avg Page Quality</div>
-              <div class="emp-kpi-val" style="color:${qColor};">${qAvg} / 100</div>
-              <div class="emp-kpi-sub">${Number(s.liveOnSite || 0)} live &bull; ${Number(s.pendingBuild || 0)} pending build</div>
-            </div>
-            <div class="emp-kpi-card">
-              <div class="emp-kpi-label">Creation Pace</div>
-              <div class="emp-kpi-val">${Number(s.createdToday || 0)} / ${Number(s.dailyCap || 25)} today</div>
-              <div class="emp-kpi-sub">Last 7d: <strong>${Number(s.createdLast7d || 0)}</strong> &bull; Last 30d: <strong>${Number(s.createdLast30d || 0)}</strong></div>
-            </div>
-            <div class="emp-kpi-card">
-              <div class="emp-kpi-label">Views &amp; Leads (${empAnalyticsDays}d)</div>
-              <div class="emp-kpi-val" style="color:#ea580c;">${Number(s.totalViewsPeriod || 0)} views</div>
-              <div class="emp-kpi-sub"><strong>${Number(s.totalLeadsPeriod || 0)} leads</strong> &bull; All-time: ${Number(s.totalViewsAllTime || 0)} views</div>
-            </div>
-          </div>
-
-          <div class="emp-two-col">
-            <div class="emp-card" style="margin-bottom:0;">
-              <h3>📈 Daily Traffic &amp; Leads (${empAnalyticsDays}d)</h3>
-              ${renderEmpSvgChart(data.dailySeries)}
-            </div>
-
-            <div class="emp-card" style="margin-bottom:0;">
-              <h3>🎯 Lead Actions &amp; Post-Claim Impact</h3>
-              <div class="emp-bars" style="margin-bottom:14px;">
-                ${channels.map(ch => {
-                  const pct = Math.round((ch.val / maxChan) * 100);
-                  return `
-                    <div>
-                      <div class="emp-bar-head"><span>${escapeHtml(ch.label)}</span><strong>${ch.val}</strong></div>
-                      <div class="emp-bar-track"><div class="emp-bar-fill" style="width:${pct}%; background:${ch.color};"></div></div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div style="background:#f8fafc; border:1px solid var(--border); border-radius:9px; padding:10px 12px;">
-                <div class="emp-stat-row"><span>✓ Claimed Pages (All-Time)</span><strong>${Number(s.claimedViewsAllTime || 0)} views &bull; ${Number(s.claimedLeadsAllTime || 0)} leads</strong></div>
-                <div class="emp-stat-row"><span>○ Unclaimed Pages (All-Time)</span><strong>${Number(s.unclaimedViewsAllTime || 0)} views &bull; ${Number(s.unclaimedLeadsAllTime || 0)} leads</strong></div>
-                ${s.bestPageName ? `<div class="emp-stat-row"><span>🏆 Top Performing Page</span><strong>${escapeHtml(s.bestPageName)} (${Number(s.bestPageViews || 0)} views)</strong></div>` : ''}
-              </div>
-            </div>
-          </div>
-
-          <div class="emp-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-              <h3 style="margin:0;">📄 All Created Pages Performance (Pre-Claim &amp; Post-Claim)</h3>
-              <div class="filter-pills">
-                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'all' ? 'active' : ''}" data-pfilter="all">All (${totalCreated})</button>
-                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'claimed' ? 'active' : ''}" data-pfilter="claimed">Claimed &amp; Paid (${Number(s.claimedCount || 0)})</button>
-                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'unclaimed' ? 'active' : ''}" data-pfilter="unclaimed">Unclaimed (${Number(s.unclaimedCount || 0)})</button>
-                <button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'needs_work' ? 'active' : ''}" data-pfilter="needs_work">Quality &lt; 80</button>
-              </div>
-            </div>
-            <div id="empPerfPagesList"></div>
-          </div>
-        `;
-
+        const maxChan = Math.max(1, ...channels.map(c => c.val)), qAvg = Number(s.avgQualityScore || 0), qColor = qAvg >= 85 ? '#16a34a' : qAvg >= 65 ? '#0066cc' : '#d97706';
+        empAnalyticsContainer.innerHTML = `<div class="emp-an-toolbar"><div><h2 style="font-size:1.25rem; font-weight:800; color:var(--navy);">📊 My Work Health &amp; Page Performance</h2><p style="font-size:0.84rem; color:var(--muted);">Tracks your conversion funnel, page quality, and live customer traffic — including pages already claimed by owners.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><div class="emp-range-group"><button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 7 ? 'active' : ''}" data-days="7">7d</button><button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 30 ? 'active' : ''}" data-days="30">30d</button><button type="button" class="emp-range-btn js-emp-days ${empAnalyticsDays === 90 ? 'active' : ''}" data-days="90">90d</button></div><button type="button" class="btn btn-outline btn-sm js-emp-refresh">↻ Refresh</button></div></div><div class="emp-kpi-grid"><div class="emp-kpi-card"><div class="emp-kpi-label">Claim &amp; Paid Conversion</div><div class="emp-kpi-val" style="color:#0066cc;">${Number(s.claimRatePct || 0)}% Claimed</div><div class="emp-kpi-sub">${Number(s.claimedCount || 0)}/${totalCreated} claimed &bull; <strong>${Number(s.paidCount || 0)} paid (${Number(s.paidRatePct || 0)}%)</strong></div></div><div class="emp-kpi-card"><div class="emp-kpi-label">Avg Page Quality</div><div class="emp-kpi-val" style="color:${qColor};">${qAvg} / 100</div><div class="emp-kpi-sub">${Number(s.liveOnSite || 0)} live &bull; ${Number(s.pendingBuild || 0)} pending build</div></div><div class="emp-kpi-card"><div class="emp-kpi-label">Creation Pace</div><div class="emp-kpi-val">${Number(s.createdToday || 0)} / ${Number(s.dailyCap || 25)} today</div><div class="emp-kpi-sub">Last 7d: <strong>${Number(s.createdLast7d || 0)}</strong> &bull; Last 30d: <strong>${Number(s.createdLast30d || 0)}</strong></div></div><div class="emp-kpi-card"><div class="emp-kpi-label">Views &amp; Leads (${empAnalyticsDays}d)</div><div class="emp-kpi-val" style="color:#ea580c;">${Number(s.totalViewsPeriod || 0)} views</div><div class="emp-kpi-sub"><strong>${Number(s.totalLeadsPeriod || 0)} leads</strong> &bull; All-time: ${Number(s.totalViewsAllTime || 0)} views</div></div></div><div class="emp-two-col"><div class="emp-card" style="margin-bottom:0;"><h3>📈 Daily Traffic &amp; Leads (${empAnalyticsDays}d)</h3>${renderEmpSvgChart(data.dailySeries)}</div><div class="emp-card" style="margin-bottom:0;"><h3>🎯 Lead Actions &amp; Post-Claim Impact</h3><div class="emp-bars" style="margin-bottom:14px;">${channels.map(ch => `<div><div class="emp-bar-head"><span>${escapeHtml(ch.label)}</span><strong>${ch.val}</strong></div><div class="emp-bar-track"><div class="emp-bar-fill" style="width:${Math.round((ch.val / maxChan) * 100)}%; background:${ch.color};"></div></div></div>`).join('')}</div><div style="background:#f8fafc; border:1px solid var(--border); border-radius:9px; padding:10px 12px;"><div class="emp-stat-row"><span>✓ Claimed Pages (All-Time)</span><strong>${Number(s.claimedViewsAllTime || 0)} views &bull; ${Number(s.claimedLeadsAllTime || 0)} leads</strong></div><div class="emp-stat-row"><span>○ Unclaimed Pages (All-Time)</span><strong>${Number(s.unclaimedViewsAllTime || 0)} views &bull; ${Number(s.unclaimedLeadsAllTime || 0)} leads</strong></div>${s.bestPageName ? `<div class="emp-stat-row"><span>🏆 Top Performing Page</span><strong>${escapeHtml(s.bestPageName)} (${Number(s.bestPageViews || 0)} views)</strong></div>` : ''}</div></div></div><div class="emp-card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;"><h3 style="margin:0;">📄 All Created Pages Performance (Pre-Claim &amp; Post-Claim)</h3><div class="filter-pills"><button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'all' ? 'active' : ''}" data-pfilter="all">All (${totalCreated})</button><button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'claimed' ? 'active' : ''}" data-pfilter="claimed">Claimed &amp; Paid (${Number(s.claimedCount || 0)})</button><button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'unclaimed' ? 'active' : ''}" data-pfilter="unclaimed">Unclaimed (${Number(s.unclaimedCount || 0)})</button><button type="button" class="filter-pill js-emp-pfilter ${empPerfFilter === 'needs_work' ? 'active' : ''}" data-pfilter="needs_work">Quality &lt; 80</button></div></div><div id="empPerfPagesList"></div></div>`;
         renderEmpPagesBreakdown();
       }
 
       empAnalyticsContainer.addEventListener('click', (e) => {
-        const rangeBtn = e.target.closest('.js-emp-days');
-        if (rangeBtn) {
-          loadEmpAnalytics(Number(rangeBtn.dataset.days) || 30, false);
-          return;
-        }
-        if (e.target.closest('.js-emp-refresh')) {
-          loadEmpAnalytics(empAnalyticsDays, false);
-          return;
-        }
+        const rangeBtn = e.target.closest('.js-emp-days'); if (rangeBtn) { loadEmpAnalytics(Number(rangeBtn.dataset.days) || 30, false); return; }
+        if (e.target.closest('.js-emp-refresh')) { loadEmpAnalytics(empAnalyticsDays, false); return; }
         const pFilterBtn = e.target.closest('.js-emp-pfilter');
-        if (pFilterBtn) {
-          empPerfFilter = pFilterBtn.dataset.pfilter || 'all';
-          document.querySelectorAll('.js-emp-pfilter').forEach(b => {
-            b.classList.toggle('active', b.dataset.pfilter === empPerfFilter);
-          });
-          renderEmpPagesBreakdown();
-          return;
-        }
-        const col = e.target.closest('.js-emp-chart-col');
-        if (col) {
-          const tip = document.getElementById('empChartTip');
-          if (tip) tip.textContent = col.dataset.tip || '';
-        }
+        if (pFilterBtn) { empPerfFilter = pFilterBtn.dataset.pfilter || 'all'; document.querySelectorAll('.js-emp-pfilter').forEach(b => b.classList.toggle('active', b.dataset.pfilter === empPerfFilter)); renderEmpPagesBreakdown(); return; }
+        const col = e.target.closest('.js-emp-chart-col'); if (col) { const tip = document.getElementById('empChartTip'); if (tip) tip.textContent = col.dataset.tip || ''; }
       });
-
-      empAnalyticsContainer.addEventListener('mouseover', (e) => {
-        const col = e.target.closest('.js-emp-chart-col');
-        if (col) {
-          const tip = document.getElementById('empChartTip');
-          if (tip) tip.textContent = col.dataset.tip || '';
-        }
-      });
+      empAnalyticsContainer.addEventListener('mouseover', (e) => { const col = e.target.closest('.js-emp-chart-col'); if (col) { const tip = document.getElementById('empChartTip'); if (tip) tip.textContent = col.dataset.tip || ''; } });
 
       async function loadEmpAnalytics(days = empAnalyticsDays, silent = false) {
-        empAnalyticsDays = Number(days) || 30;
-        empAnalyticsLoading = true;
-        if (!silent) {
-          empAnalyticsContainer.innerHTML = `<div class="emp-card" style="text-align:center; color:#64748b; padding:32px 16px;">Loading Work Health &amp; Page Performance (${empAnalyticsDays}d)...</div>`;
-        }
+        if (!navigator.onLine) return;
+        empAnalyticsDays = Number(days) || 30; empAnalyticsLoading = true;
+        if (!silent) empAnalyticsContainer.innerHTML = `<div class="emp-card" style="text-align:center; color:#64748b; padding:32px 16px;">Loading Work Health &amp; Page Performance (${empAnalyticsDays}d)...</div>`;
         try {
-          const res = await fnGetAnalytics({ days: empAnalyticsDays });
-          const data = res && res.data ? res.data : null;
+          const res = await fnGetAnalytics({ days: empAnalyticsDays }), data = res && res.data ? res.data : null;
           if (!data || !data.success) throw new Error('Empty analytics response');
-          empAnalyticsCache = data;
-          analyticsByKey.clear();
-          (data.pages || []).forEach(p => {
-            if (p && p.entityKey) analyticsByKey.set(p.entityKey, p);
-          });
-          renderEmpAnalyticsView(data);
-          renderPipeline();
+          empAnalyticsCache = data; analyticsByKey.clear();
+          (data.pages || []).forEach(p => { if (p && p.entityKey) analyticsByKey.set(p.entityKey, p); });
+          renderEmpAnalyticsView(data); renderPipeline();
         } catch (err) {
-          console.warn('loadEmpAnalytics error:', err);
-          if (!silent) {
-            empAnalyticsContainer.innerHTML = `
-              <div class="emp-card">
-                <p style="color:#dc2626; margin-bottom:10px;">Failed to load analytics: ${escapeHtml(err && err.message ? err.message : err)}</p>
-                <button type="button" class="btn btn-outline btn-sm js-emp-refresh">Retry</button>
-              </div>
-            `;
-          }
-        } finally {
-          empAnalyticsLoading = false;
-        }
+          if (!silent) empAnalyticsContainer.innerHTML = `<div class="emp-card"><p style="color:#dc2626; margin-bottom:10px;">Failed to load analytics: ${escapeHtml(err && err.message ? err.message : err)}</p><button type="button" class="btn btn-outline btn-sm js-emp-refresh">Retry</button></div>`;
+        } finally { empAnalyticsLoading = false; }
       }
 
       pipelineList.addEventListener('click', async (e) => {
         const copyBtn = e.target.closest('.js-copy-claim');
         if (copyBtn) {
           const url = copyBtn.dataset.claim || '';
-          try {
-            await navigator.clipboard.writeText(url);
-            showToast('success', 'Owner claim link copied to clipboard!');
-          } catch {
-            window.prompt('Copy this Owner Claim Link:', url);
-          }
+          try { await navigator.clipboard.writeText(url); showToast('success', 'Owner claim link copied to clipboard!'); }
+          catch { window.prompt('Copy this Owner Claim Link:', url); }
           return;
         }
-
         const noteBtn = e.target.closest('.js-open-notes');
-        if (noteBtn) {
-          openNotesModal({
-            targetType: noteBtn.dataset.type,
-            directoryId: noteBtn.dataset.dir,
-            targetId: noteBtn.dataset.id,
-            name: noteBtn.dataset.name
-          });
-        }
+        if (noteBtn) openNotesModal({ targetType: noteBtn.dataset.type, directoryId: noteBtn.dataset.dir, targetId: noteBtn.dataset.id, name: noteBtn.dataset.name });
       });
 
       async function loadPipeline() {
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = 'Loading...';
+        if (!navigator.onLine) { restorePipelineCache(); return; }
+        refreshBtn.disabled = true; refreshBtn.textContent = 'Loading...';
         try {
-          const res = await fnGetPipeline({});
-          const data = res.data || {};
-          const c = data.counters || {};
-
+          const res = await fnGetPipeline({}), data = res.data || {}, c = data.counters || {};
           document.getElementById('statCreated').textContent = c.created || 0;
           document.getElementById('statUnclaimed').textContent = c.unclaimed || 0;
           document.getElementById('statClaimed').textContent = c.claimed || 0;
           document.getElementById('statLive').textContent = c.live || 0;
           document.getElementById('statPaid').textContent = c.paid || 0;
           document.getElementById('statRenewalDue').textContent = c.renewalDue || 0;
-
-          lastBuildLabel.textContent = data.lastDeployedAt
-            ? `Last site build deployed: ${formatDate(data.lastDeployedAt)}`
-            : 'Site build timestamp unavailable — click Publish Now after adding new pages.';
-
+          lastBuildLabel.textContent = data.lastDeployedAt ? `Last site build deployed: ${formatDate(data.lastDeployedAt)}` : 'Site build timestamp unavailable — click Publish Now after adding new pages.';
           allItems = Array.isArray(data.items) ? data.items : [];
           renderPipeline();
+          savePipelineCache(data, employeeNameLabel.textContent);
         } catch (err) {
-          console.error('Pipeline load error:', err);
-          if (err.code === 'permission-denied' || err.code === 'unauthenticated') {
-            stopWorkerWatcher();
-            await auth.signOut().catch(() => {});
-            window.location.replace('index.html?reason=deactivated');
-            return;
-          }
-          showToast('error', 'Failed to load pipeline: ' + (err.message || 'Unknown error'));
-        } finally {
-          refreshBtn.disabled = false;
-          refreshBtn.textContent = '↻ Refresh';
-        }
+          if (err.code === 'permission-denied' || err.code === 'unauthenticated') { stopWorkerWatcher(); await auth.signOut().catch(() => {}); window.location.replace('index.html?reason=deactivated'); return; }
+          if (!restorePipelineCache()) showToast('error', 'Failed to load pipeline: ' + (err.message || 'Unknown error'));
+        } finally { refreshBtn.disabled = false; refreshBtn.textContent = '↻ Refresh'; }
       }
 
-      refreshBtn.addEventListener('click', () => {
-        loadPipeline();
-        loadNotifications();
-        loadEmpAnalytics(empAnalyticsDays, activeViewTab !== 'analytics');
-      });
-
+      refreshBtn.addEventListener('click', () => { loadPipeline(); loadNotifications(); loadEmpAnalytics(empAnalyticsDays, activeViewTab !== 'analytics'); });
       publishNowBtn.addEventListener('click', async () => {
-        publishNowBtn.disabled = true;
-        publishNowBtn.textContent = 'Triggering build...';
-        try {
-          const res = await fnTriggerPublish({});
-          const d = res.data || {};
-          showToast(d.queuedAlready ? 'info' : 'success', d.message || 'Build request submitted.');
-        } catch (err) {
-          console.error('Publish error:', err);
-          showToast('error', 'Could not trigger build: ' + (err.message || 'Unknown error'));
-        } finally {
-          publishNowBtn.disabled = false;
-          publishNowBtn.textContent = '🚀 Publish Now';
-        }
+        publishNowBtn.disabled = true; publishNowBtn.textContent = 'Triggering build...';
+        try { const res = await fnTriggerPublish({}), d = res.data || {}; showToast(d.queuedAlready ? 'info' : 'success', d.message || 'Build request submitted.'); }
+        catch (err) { showToast('error', 'Could not trigger build: ' + (err.message || 'Unknown error')); }
+        finally { publishNowBtn.disabled = false; publishNowBtn.textContent = '🚀 Publish Now'; }
       });
 
       function formatNotifLabel(type) {
@@ -1745,7 +660,6 @@
         if (type === 'page_creation_failed') return 'Creation Failed';
         return 'Update';
       }
-
       function getNotifBadgeClass(type) {
         if (type === 'hot_lead_milestone') return 'notif-type notif-type-hot';
         if (type === 'page_paid') return 'notif-type notif-type-paid';
@@ -1753,198 +667,92 @@
         if (type === 'page_creation_failed') return 'notif-type notif-type-error';
         return 'notif-type';
       }
-
       function renderNotifications() {
-        if (!notificationsCache.length) {
-          notifList.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">No notifications yet. You will see alerts here when owners claim, pay, or hit 5+ hot customer leads on pages you created.</p>';
-          return;
-        }
-
-        notifList.innerHTML = notificationsCache.map(n => `
-          <div class="notif-item ${n.read !== true ? 'unread' : ''}" data-id="${escapeHtml(n.id)}" data-read="${n.read === true ? '1' : '0'}">
-            <div class="notif-top">
-              <span class="${getNotifBadgeClass(n.type)}">${escapeHtml(formatNotifLabel(n.type))}</span>
-              <span class="notif-time">${escapeHtml(formatDate(n.createdAt))}</span>
-            </div>
-            <div class="notif-msg">${escapeHtml(n.message || n.targetName || '')}</div>
-            ${n.errorDetail ? `<div class="notif-err">${escapeHtml(n.errorDetail)}</div>` : ''}
-          </div>
-        `).join('');
+        if (!notificationsCache.length) { notifList.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">No notifications yet. You will see alerts here when owners claim, pay, or hit 5+ hot customer leads on pages you created.</p>'; return; }
+        notifList.innerHTML = notificationsCache.map(n => `<div class="notif-item ${n.read !== true ? 'unread' : ''}" data-id="${escapeHtml(n.id)}" data-read="${n.read === true ? '1' : '0'}"><div class="notif-top"><span class="${getNotifBadgeClass(n.type)}">${escapeHtml(formatNotifLabel(n.type))}</span><span class="notif-time">${escapeHtml(formatDate(n.createdAt))}</span></div><div class="notif-msg">${escapeHtml(n.message || n.targetName || '')}</div>${n.errorDetail ? `<div class="notif-err">${escapeHtml(n.errorDetail)}</div>` : ''}</div>`).join('');
       }
-
       async function loadNotifications() {
+        if (!navigator.onLine) return;
         try {
-          const res = await fnListNotifs({});
-          const d = res.data || {};
+          const res = await fnListNotifs({}), d = res.data || {};
           notificationsCache = Array.isArray(d.notifications) ? d.notifications : [];
           const unread = Number(d.unreadCount || 0);
           notifUnreadBadge.textContent = unread > 99 ? '99+' : String(unread);
           notifUnreadBadge.classList.toggle('show', unread > 0);
           renderNotifications();
-        } catch (err) {
-          console.error('Notifications error:', err);
-        }
+        } catch (err) {}
       }
-
-      notifBellBtn.addEventListener('click', () => {
-        notifDrawerBackdrop.classList.add('open');
-        notifDrawerBackdrop.setAttribute('aria-hidden', 'false');
-        loadNotifications();
-      });
-
-      function closeDrawer() {
-        notifDrawerBackdrop.classList.remove('open');
-        notifDrawerBackdrop.setAttribute('aria-hidden', 'true');
-      }
-
+      notifBellBtn.addEventListener('click', () => { notifDrawerBackdrop.classList.add('open'); notifDrawerBackdrop.setAttribute('aria-hidden', 'false'); loadNotifications(); });
+      function closeDrawer() { notifDrawerBackdrop.classList.remove('open'); notifDrawerBackdrop.setAttribute('aria-hidden', 'true'); }
       closeDrawerBtn.addEventListener('click', closeDrawer);
-      notifDrawerBackdrop.addEventListener('click', (e) => {
-        if (e.target === notifDrawerBackdrop) closeDrawer();
-      });
-
-      notifList.addEventListener('click', async (e) => {
-        const card = e.target.closest('.notif-item');
-        if (!card || card.dataset.read === '1') return;
-        const id = card.dataset.id;
-        try {
-          await fnMarkNotifRead({ notificationId: id });
-          await loadNotifications();
-        } catch (err) {
-          console.error('Mark read error:', err);
-        }
-      });
-
-      markAllReadBtn.addEventListener('click', async () => {
-        markAllReadBtn.disabled = true;
-        try {
-          await fnMarkNotifRead({ markAll: true });
-          await loadNotifications();
-        } catch (err) {
-          console.error('Mark all read error:', err);
-        } finally {
-          markAllReadBtn.disabled = false;
-        }
-      });
+      notifDrawerBackdrop.addEventListener('click', (e) => { if (e.target === notifDrawerBackdrop) closeDrawer(); });
+      notifList.addEventListener('click', async (e) => { const card = e.target.closest('.notif-item'); if (!card || card.dataset.read === '1' || !navigator.onLine) return; try { await fnMarkNotifRead({ notificationId: card.dataset.id }); await loadNotifications(); } catch (err) {} });
+      markAllReadBtn.addEventListener('click', async () => { markAllReadBtn.disabled = true; try { await fnMarkNotifRead({ markAll: true }); await loadNotifications(); } catch (err) {} finally { markAllReadBtn.disabled = false; } });
 
       async function loadNotesForTarget(targetId) {
+        if (!navigator.onLine) { notesListContainer.innerHTML = '<p style="color:#92400e; font-size:0.86rem;">Turn on mobile data or Wi-Fi to load and save follow-up notes.</p>'; return; }
         notesListContainer.innerHTML = '<p style="color:#64748b; font-size:0.86rem;">Loading notes...</p>';
         try {
-          const res = await fnListNotes({ targetId });
-          const notes = (res.data && Array.isArray(res.data.notes)) ? res.data.notes : [];
-          if (!notes.length) {
-            notesListContainer.innerHTML = '<p style="color:#64748b; font-size:0.86rem;">No follow-up notes recorded yet for this page.</p>';
-            return;
-          }
-          notesListContainer.innerHTML = notes.map(n => `
-            <div class="note-entry">
-              <div class="note-date">${escapeHtml(formatDate(n.createdAt))}</div>
-              <div class="note-text">${escapeHtml(n.note)}</div>
-            </div>
-          `).join('');
-        } catch (err) {
-          console.error('Load notes error:', err);
-          notesListContainer.innerHTML = '<p style="color:#dc2626; font-size:0.86rem;">Failed to load notes.</p>';
-        }
+          const res = await fnListNotes({ targetId }), notes = (res.data && Array.isArray(res.data.notes)) ? res.data.notes : [];
+          if (!notes.length) { notesListContainer.innerHTML = '<p style="color:#64748b; font-size:0.86rem;">No follow-up notes recorded yet for this page.</p>'; return; }
+          notesListContainer.innerHTML = notes.map(n => `<div class="note-entry"><div class="note-date">${escapeHtml(formatDate(n.createdAt))}</div><div class="note-text">${escapeHtml(n.note)}</div></div>`).join('');
+        } catch (err) { notesListContainer.innerHTML = '<p style="color:#dc2626; font-size:0.86rem;">Failed to load notes.</p>'; }
       }
-
-      function openNotesModal(target) {
-        currentNoteTarget = target;
-        notesModalTitle.textContent = `Notes: ${target.name || 'Business'}`;
-        noteTextarea.value = '';
-        notesModalBackdrop.classList.add('open');
-        notesModalBackdrop.setAttribute('aria-hidden', 'false');
-        loadNotesForTarget(target.targetId);
-      }
-
-      function closeNotesModal() {
-        notesModalBackdrop.classList.remove('open');
-        notesModalBackdrop.setAttribute('aria-hidden', 'true');
-        currentNoteTarget = null;
-      }
-
+      function openNotesModal(target) { currentNoteTarget = target; notesModalTitle.textContent = `Notes: ${target.name || 'Business'}`; noteTextarea.value = ''; notesModalBackdrop.classList.add('open'); notesModalBackdrop.setAttribute('aria-hidden', 'false'); loadNotesForTarget(target.targetId); }
+      function closeNotesModal() { notesModalBackdrop.classList.remove('open'); notesModalBackdrop.setAttribute('aria-hidden', 'true'); currentNoteTarget = null; }
       closeNotesModalBtn.addEventListener('click', closeNotesModal);
-      notesModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === notesModalBackdrop) closeNotesModal();
+      notesModalBackdrop.addEventListener('click', (e) => { if (e.target === notesModalBackdrop) closeNotesModal(); });
+      addNoteForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); if (!currentNoteTarget || !navigator.onLine) return;
+        const note = noteTextarea.value.trim(); if (!note) return;
+        saveNoteBtn.disabled = true; saveNoteBtn.textContent = 'Saving...';
+        try { await fnAddNote({ targetType: currentNoteTarget.targetType, directoryId: currentNoteTarget.directoryId, targetId: currentNoteTarget.targetId, note }); noteTextarea.value = ''; await loadNotesForTarget(currentNoteTarget.targetId); }
+        catch (err) { showToast('error', 'Failed to save note: ' + (err.message || 'Unknown error')); }
+        finally { saveNoteBtn.disabled = false; saveNoteBtn.textContent = 'Save Follow-Up Note'; }
       });
 
-      addNoteForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!currentNoteTarget) return;
-        const note = noteTextarea.value.trim();
-        if (!note) return;
+      signOutBtn.addEventListener('click', async () => { stopWorkerWatcher(); await auth.signOut(); window.location.replace('index.html'); });
 
-        saveNoteBtn.disabled = true;
-        saveNoteBtn.textContent = 'Saving...';
-        try {
-          await fnAddNote({
-            targetType: currentNoteTarget.targetType,
-            directoryId: currentNoteTarget.directoryId,
-            targetId: currentNoteTarget.targetId,
-            note
-          });
-          noteTextarea.value = '';
-          await loadNotesForTarget(currentNoteTarget.targetId);
-        } catch (err) {
-          console.error('Save note error:', err);
-          showToast('error', 'Failed to save note: ' + (err.message || 'Unknown error'));
-        } finally {
-          saveNoteBtn.disabled = false;
-          saveNoteBtn.textContent = 'Save Follow-Up Note';
+      window.addEventListener('ke-back-online', () => {
+        if (currentUserUid) {
+          loadPipeline(); loadNotifications(); loadEmpAnalytics(empAnalyticsDays, activeViewTab !== 'analytics');
         }
       });
 
-      signOutBtn.addEventListener('click', async () => {
-        stopWorkerWatcher();
-        await auth.signOut();
-        window.location.replace('index.html');
-      });
-
-      // Auth, Active Employee Gate & Real-Time Revocation Watcher
       auth.onAuthStateChanged(async (user) => {
         stopWorkerWatcher();
-        if (!user) {
-          window.location.replace('index.html');
-          return;
-        }
-
+        if (!user) { window.location.replace('index.html'); return; }
+        currentUserUid = user.uid;
         try {
-          const tokenResult = await user.getIdTokenResult(true);
+          const online = navigator.onLine;
+          const tokenResult = await user.getIdTokenResult(online);
           if (!tokenResult || !tokenResult.claims || tokenResult.claims.worker !== true) {
-            await auth.signOut();
-            window.location.replace('index.html?reason=unauthorized');
+            await auth.signOut(); window.location.replace('index.html?reason=unauthorized'); return;
+          }
+          if (!online) {
+            gateLoading.classList.add('hidden'); dashboardMain.classList.remove('hidden');
+            if (!restorePipelineCache()) showToast('info', 'Offline mode active — reconnect to load your live pipeline, or open the saved Playbook.');
             return;
           }
-
           const workerRef = db.collection('workers').doc(user.uid);
           const workerSnap = await workerRef.get();
           if (!workerSnap.exists || workerSnap.data().active !== true) {
-            await auth.signOut();
-            window.location.replace('index.html?reason=deactivated');
-            return;
+            await auth.signOut(); window.location.replace('index.html?reason=deactivated'); return;
           }
-
-          const emp = workerSnap.data();
-          employeeNameLabel.textContent = emp.name || user.email || 'Employee';
-
-          gateLoading.classList.add('hidden');
-          dashboardMain.classList.remove('hidden');
-
-          // Instant open-tab revocation if Admin deactivates account
+          employeeNameLabel.textContent = workerSnap.data().name || user.email || 'Employee';
+          gateLoading.classList.add('hidden'); dashboardMain.classList.remove('hidden');
           workerUnsub = workerRef.onSnapshot(async (snap) => {
-            if (!snap.exists || snap.data().active !== true) {
-              stopWorkerWatcher();
-              await auth.signOut().catch(() => {});
-              window.location.replace('index.html?reason=deactivated');
-            }
+            if (!snap.exists || snap.data().active !== true) { stopWorkerWatcher(); await auth.signOut().catch(() => {}); window.location.replace('index.html?reason=deactivated'); }
           }, () => {});
-
           await Promise.all([loadPipeline(), loadNotifications()]);
           loadEmpAnalytics(empAnalyticsDays, true);
         } catch (err) {
-          console.error('Dashboard auth gate error:', err);
-          stopWorkerWatcher();
-          await auth.signOut().catch(() => {});
-          window.location.replace('index.html?reason=unauthorized');
+          if (!navigator.onLine) {
+            gateLoading.classList.add('hidden'); dashboardMain.classList.remove('hidden');
+            if (!restorePipelineCache()) showToast('info', 'Offline mode active — reconnect to load your live pipeline.');
+            return;
+          }
+          stopWorkerWatcher(); await auth.signOut().catch(() => {}); window.location.replace('index.html?reason=unauthorized');
         }
       });
     })();

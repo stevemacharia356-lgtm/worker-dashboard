@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KE Employee" />
   <title>Employee Sign In | Kedirectory</title>
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <style>
     :root {
       --navy: #0f172a;
@@ -399,6 +406,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="/pwa.js"></script>
 
   <script>
     (function () {
@@ -459,8 +467,8 @@
       }
 
       // Backend keeps worker:true claim & workers/{uid}.active === true untouched
-      async function verifyEmployeeAccess(user) {
-        const tokenResult = await user.getIdTokenResult(true);
+      async function verifyEmployeeAccess(user, forceRefresh) {
+        const tokenResult = await user.getIdTokenResult(Boolean(forceRefresh));
         const hasWorkerClaim = Boolean(tokenResult && tokenResult.claims && tokenResult.claims.worker === true);
 
         if (!hasWorkerClaim) {
@@ -469,6 +477,10 @@
             ok: false,
             message: 'This account does not have Marketing Employee access. Please use your employee email or contact Admin on 0741 986 556.'
           };
+        }
+
+        if (!navigator.onLine) {
+          return { ok: true, employee: { name: user.email || 'Employee' }, offline: true };
         }
 
         const workerSnap = await db.collection('workers').doc(user.uid).get();
@@ -492,7 +504,7 @@
         }
 
         try {
-          const check = await verifyEmployeeAccess(user);
+          const check = await verifyEmployeeAccess(user, navigator.onLine);
           if (check.ok) {
             window.location.replace('dashboard.html');
           } else {
@@ -501,6 +513,10 @@
           }
         } catch (err) {
           console.error('Session verify error:', err);
+          if (!navigator.onLine) {
+            revealAuthForm();
+            return;
+          }
           await auth.signOut().catch(() => {});
           revealAuthForm();
           showAlert('error', 'Unable to verify employee session. Please sign in again.');
@@ -552,7 +568,7 @@
 
         try {
           const cred = await auth.signInWithEmailAndPassword(email, password);
-          const check = await verifyEmployeeAccess(cred.user);
+          const check = await verifyEmployeeAccess(cred.user, true);
 
           if (!check.ok) {
             showAlert('error', check.message);
