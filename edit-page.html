@@ -185,6 +185,12 @@
           </div>
         </div>
 
+        <div class="card" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:700; margin:0; cursor:pointer;">
+            <input type="checkbox" id="editKeepExactSpelling" style="width:16px; height:16px;" /> Keep my exact spelling (skip auto-correction)
+          </label>
+          <button type="button" id="proofreadEditBtn" class="btn btn-outline btn-sm">✨ Check Spelling (Kenyan-Safe)</button>
+        </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="submit" id="saveEditBtn" class="btn btn-primary" style="flex:1 1 240px; padding:13px;">Save Changes</button>
           <button type="button" id="publishAfterEditBtn" class="btn btn-blue" style="padding:13px 18px;">🚀 Publish Site Now</button>
@@ -226,6 +232,7 @@
       const fnResolveMapLink = functions.httpsCallable('resolveMapLink');
       const fnResolveNiche = functions.httpsCallable('workerResolveNiche');
       const fnTriggerPublish = functions.httpsCallable('workerTriggerPublish');
+      const fnProofread = functions.httpsCallable('proofreadKenyanText');
 
       const params = new URLSearchParams(window.location.search);
       const directoryId = (params.get('dir') || '').trim();
@@ -235,6 +242,7 @@
       let currentRecord = null;
       let currentNicheContext = { nicheSlug: '', nicheDisplay: '', locationDisplay: '' };
       let currentAiCount = 0;
+      let editProofBaseline = null;
       let workerUnsub = null;
 
       function stopWorkerWatcher() { if (workerUnsub) { workerUnsub(); workerUnsub = null; } }
@@ -366,6 +374,60 @@
         } finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
       });
 
+      document.getElementById('proofreadEditBtn').addEventListener('click', async function () {
+        if (document.getElementById('editKeepExactSpelling')?.checked) {
+          return alert('"Keep my exact spelling" is checked — no changes will be made.');
+        }
+        const fields = {
+          name: document.getElementById('editName').value.trim(),
+          hours: document.getElementById('editHours').value.trim(),
+          directions: document.getElementById('editDirections').value.trim(),
+          summary: document.getElementById('editSummary').value.trim()
+        };
+        const changedKeys = editProofBaseline
+          ? Object.keys(fields).filter(k => fields[k] !== (editProofBaseline[k] || ''))
+          : Object.keys(fields);
+        if (editProofBaseline && !changedKeys.length) {
+          return alert('✓ No changed text fields to proofread.');
+        }
+        const btn = this;
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+        try {
+          const res = await fnProofread({
+            fields,
+            modeMap: { name: 'title', hours: 'prose', directions: 'prose', summary: 'prose' },
+            changedKeys: changedKeys.length ? changedKeys : null,
+            keepExactSpelling: false
+          });
+          const d = res.data || {};
+          if (!d.hasIssues || !Array.isArray(d.issues) || !d.issues.length) {
+            alert('✓ Everything looks clean and Kenyan-ready!');
+            return;
+          }
+          const summaryTxt = d.issues.map(i => `• ${i.field}: "${i.original}" → "${i.corrected}"`).join('\n');
+          if (window.confirm(`Kenyan-Safe Spelling Check found suggestions:\n\n${summaryTxt}\n\nClick OK to apply fixes, or Cancel to keep your exact spelling.`)) {
+            const c = d.corrected || {};
+            if (c.name) document.getElementById('editName').value = c.name;
+            if (c.hours) document.getElementById('editHours').value = c.hours;
+            if (c.directions) document.getElementById('editDirections').value = c.directions;
+            if (c.summary) {
+              document.getElementById('editSummary').value = c.summary;
+              document.getElementById('editSummaryCount').textContent = `(${c.summary.length} / 500, min 30)`;
+            }
+          } else {
+            const cb = document.getElementById('editKeepExactSpelling');
+            if (cb) cb.checked = true;
+          }
+        } catch (err) {
+          alert('Spelling check skipped: ' + (err.message || 'Offline or busy'));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+
       document.getElementById('publishAfterEditBtn').addEventListener('click', async (e) => {
         const b = e.currentTarget; b.disabled = true; b.textContent = 'Triggering build...';
         try { const res = await fnTriggerPublish({}), d = res.data || {}; showAlert(d.queuedAlready ? 'alert-info' : 'alert-ok', escapeHtml(d.message || 'Build queued!')); }
@@ -405,6 +467,12 @@
         document.getElementById('viewLiveLink').href = liveUrl;
         updateAiCounterUI(record.workerAiUpdateCount || 0);
         document.getElementById('editName').value = record.name || ''; document.getElementById('editPhone').value = record.phoneDisplay || record.phone || ''; document.getElementById('editWhatsapp').value = record.whatsapp || ''; document.getElementById('editEmail').value = record.email || ''; document.getElementById('editWebsite').value = record.website || ''; document.getElementById('editFb').value = record.socialLinks?.facebook || ''; document.getElementById('editIg').value = record.socialLinks?.instagram || ''; document.getElementById('editX').value = record.socialLinks?.twitter || ''; document.getElementById('editLat').value = record.coordinates?.lat || ''; document.getElementById('editLng').value = record.coordinates?.lng || ''; document.getElementById('editHours').value = record.hours || ''; document.getElementById('editDirections').value = record.directions || ''; document.getElementById('editSummary').value = record.summary || ''; document.getElementById('editSummaryCount').textContent = `(${(record.summary || '').length} / 500, min 30)`;
+        editProofBaseline = {
+          name: document.getElementById('editName').value.trim(),
+          hours: document.getElementById('editHours').value.trim(),
+          directions: document.getElementById('editDirections').value.trim(),
+          summary: document.getElementById('editSummary').value.trim()
+        };
         const thumb = safeHttpUrl(record.thumbnail); document.getElementById('editCoverUrl').value = thumb; document.getElementById('editCoverAlt').value = record.thumbnailAlt || '';
         if (thumb) { const prev = document.getElementById('editCoverPreview'); prev.src = thumb; prev.classList.add('show'); }
         if (currentNicheContext.nicheSlug) {

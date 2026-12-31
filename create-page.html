@@ -223,6 +223,12 @@
             </div>
           </div>
         </div>
+        <div class="card" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:700; margin:0; cursor:pointer;">
+            <input type="checkbox" id="bizKeepExactSpelling" style="width:16px; height:16px;" /> Keep my exact spelling (skip auto-correction)
+          </label>
+          <button type="button" id="proofreadBizBtn" class="btn btn-outline btn-sm">✨ Check Spelling (Kenyan-Safe)</button>
+        </div>
         <button type="submit" id="submitBusinessBtn" class="btn btn-primary" style="width:100%; padding:14px; font-size:1rem;">Create Business Page</button>
       </form>
     </section>
@@ -268,6 +274,12 @@
             <div class="photo-box"><img id="flCoverPreview" class="photo-preview" alt="Listing cover preview" /><div style="flex:1 1 240px;"><label for="flCoverFile" style="margin-bottom:4px;">1st Business Cover Photo</label><input type="file" id="flCoverFile" accept="image/*" /><div id="flCoverStatus" class="hint">Max 8 MB. Auto-converted to WebP.</div><input type="hidden" id="flCoverUrl" /><input type="text" id="flCoverAlt" maxlength="160" placeholder="AI-generated cover alt text (auto-filled on upload)" style="margin-top:8px;" /></div></div>
           </div>
         </div>
+        <div class="card" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:700; margin:0; cursor:pointer;">
+            <input type="checkbox" id="dirKeepExactSpelling" style="width:16px; height:16px;" /> Keep my exact spelling (skip auto-correction)
+          </label>
+          <button type="button" id="proofreadDirBtn" class="btn btn-outline btn-sm">✨ Check Spelling (Kenyan-Safe)</button>
+        </div>
         <button type="submit" id="submitDirectoryBtn" class="btn btn-primary" style="width:100%; padding:14px; font-size:1rem;">Create Directory Hub</button>
       </form>
     </section>
@@ -309,6 +321,7 @@
       const fnCheckDuplicate = functions.httpsCallable('checkBusinessDuplicate');
       const fnResolveMapLink = functions.httpsCallable('resolveMapLink');
       const fnExtractDetails = functions.httpsCallable('extractBusinessDetails');
+      const fnProofread = functions.httpsCallable('proofreadKenyanText');
 
       let workerUnsub = null;
       function stopWorkerWatcher() { if (workerUnsub) { workerUnsub(); workerUnsub = null; } }
@@ -609,6 +622,7 @@ const tabBusinessBtn = document.getElementById('tabBusinessBtn');
         if (townVal.length < 2) errors.push({ id: 'bizTown', msg: 'Town / Estate (at least 2 characters).' });
         if (!countyVal) errors.push({ id: 'bizCounty', msg: 'County must be selected.' });
         if (nicheVal.length < 2) errors.push({ id: 'bizNiche', msg: 'Business Niche / Category (at least 2 characters).' });
+        if (['town','item','shop','search','marketplace','business','about','privacy','api','admin'].includes(slugify(nicheVal))) errors.push({ id: 'bizNiche', msg: 'That category name is reserved. Use a descriptive category like "Hardware Store".' });
         if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) errors.push({ id: 'bizEmail', msg: 'Business Email is not valid (or leave it blank).' });
         if (!isValidOptionalHttpUrl(websiteVal)) errors.push({ id: 'bizWebsite', msg: 'Website URL must start with https:// or http:// (or leave blank).' });
         if (!isValidOptionalHttpUrl(fbVal)) errors.push({ id: 'bizFb', msg: 'Facebook URL must start with https:// or http://.' });
@@ -648,6 +662,7 @@ const tabBusinessBtn = document.getElementById('tabBusinessBtn');
         e.preventDefault(); globalAlert.className = 'alert'; resultSuccessBox.classList.add('hidden'); clearInvalidHighlights();
         const dirNicheVal = dirNiche.value.trim(), dirTownVal = dirTown.value.trim(), dirCountyVal = dirCounty.value, errors = [];
         if (dirNicheVal.length < 2) errors.push({ id: 'dirNiche', msg: 'Business Type / Niche (at least 2 characters).' });
+        if (['town','item','shop','search','marketplace','business','about','privacy','api','admin'].includes(slugify(dirNicheVal))) errors.push({ id: 'dirNiche', msg: 'That niche name is reserved. Use a descriptive category like "Hardware Stores".' });
         if (dirTownVal.length < 2) errors.push({ id: 'dirTown', msg: 'Town / Location (at least 2 characters).' });
         if (!dirCountyVal) errors.push({ id: 'dirCounty', msg: 'County must be selected.' });
         let firstListingPayload = null;
@@ -676,6 +691,71 @@ const tabBusinessBtn = document.getElementById('tabBusinessBtn');
           document.getElementById('createDirectoryForm').reset(); includeFirstListingCb.checked = true; firstListingWrap.classList.remove('hidden'); document.getElementById('dirHeroUrl').value = ''; document.getElementById('dirHeroPreview').classList.remove('show'); document.getElementById('flCoverUrl').value = ''; document.getElementById('flCoverPreview').classList.remove('show'); document.getElementById('dirNicheFieldsWrap').classList.add('hidden'); dirNicheState = { nicheSlug: '', nicheName: '', fields: [] }; updateDirSlugPreview();
         } catch (err) { showAlert(globalAlert, 'alert-err', err.message || 'Could not create directory.'); globalAlert.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         finally { btn.disabled = false; btn.textContent = 'Create Directory Hub'; }
+      });
+
+      async function runEmployeeProofread(specs, keepCbId, btnEl) {
+        if (document.getElementById(keepCbId)?.checked) {
+          alert('"Keep my exact spelling" is checked — no changes will be made.');
+          return;
+        }
+        const fields = {};
+        const modeMap = {};
+        const idMap = {};
+        specs.forEach(s => {
+          const el = document.getElementById(s.id);
+          const v = el ? el.value.trim() : '';
+          if (v) {
+            fields[s.key] = v;
+            modeMap[s.key] = s.mode;
+            idMap[s.key] = s.id;
+          }
+        });
+        if (!Object.keys(fields).length) return alert('Enter text in the fields first.');
+        const orig = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = 'Checking...';
+        try {
+          const res = await fnProofread({ fields, modeMap, keepExactSpelling: false });
+          const d = res.data || {};
+          if (!d.hasIssues || !Array.isArray(d.issues) || !d.issues.length) {
+            alert('✓ Everything looks clean and Kenyan-ready!');
+            return;
+          }
+          const summaryTxt = d.issues.map(i => `• ${i.field}: "${i.original}" → "${i.corrected}"`).join('\n');
+          if (window.confirm(`Kenyan-Safe Spelling Check found suggestions:\n\n${summaryTxt}\n\nClick OK to apply fixes, or Cancel to keep your exact spelling.`)) {
+            Object.entries(d.corrected || {}).forEach(([k, val]) => {
+              const target = document.getElementById(idMap[k]);
+              if (target && typeof val === 'string') target.value = val;
+            });
+          } else {
+            const cb = document.getElementById(keepCbId);
+            if (cb) cb.checked = true;
+          }
+        } catch (err) {
+          alert('Spelling check skipped: ' + (err.message || 'Offline or busy'));
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = orig;
+        }
+      }
+
+      document.getElementById('proofreadBizBtn').addEventListener('click', function () {
+        runEmployeeProofread([
+          { key: 'name', id: 'bizName', mode: 'title' },
+          { key: 'hours', id: 'bizHours', mode: 'prose' },
+          { key: 'directions', id: 'bizDirections', mode: 'prose' },
+          { key: 'summary', id: 'bizSummary', mode: 'prose' }
+        ], 'bizKeepExactSpelling', this);
+      });
+
+      document.getElementById('proofreadDirBtn').addEventListener('click', function () {
+        runEmployeeProofread([
+          { key: 'locDesc', id: 'dirLocDesc', mode: 'prose' },
+          { key: 'name', id: 'flName', mode: 'title' },
+          { key: 'hours', id: 'flHours', mode: 'prose' },
+          { key: 'directions', id: 'flDirections', mode: 'prose' },
+          { key: 'summary', id: 'flSummary', mode: 'prose' }
+        ], 'dirKeepExactSpelling', this);
       });
 
       async function loadNicheSuggestions() {

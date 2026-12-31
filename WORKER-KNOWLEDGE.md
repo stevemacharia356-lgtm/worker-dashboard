@@ -1,9 +1,9 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V1.9 (PHASE 7 POLISH: 45-DAY TRIAL WHATSAPP PITCH, HOT LEAD BADGE & PLAYBOOK HTML SYNC)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V2.0 (PHASE 0B COMPLETE: EMPLOYEE PWA, BRANDED PNG ICONS, NETWORK-FIRST SW, OFFLINE PLAYBOOK & SNAPSHOT, PROMINENT INSTALL BANNER & DOC PARITY)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
 ================================================================================
-Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's marketing team ("Employee Portal") to:
+Mobile-friendly, responsive vanilla HTML/CSS/JS portal (now an installable PWA) built for Kedirectory's marketing team ("Employee Portal") to:
 1. Create new category + town Directory Hubs on Kedirectory (mirroring Admin directory creation).
 2. Create unclaimed business listings via the Hybrid Brain Matcher (auto-routing into existing published directories or creating standalone local pages).
 3. Use SSRF-safe URL/Text Smart Auto-Fill to extract facts from business websites, social text, and Google Maps links.
@@ -12,28 +12,28 @@ Mobile-friendly, responsive vanilla HTML/CSS/JS portal built for Kedirectory's m
 6. Edit unclaimed worker-created pages with smart-diff AI capped at 3 regenerations (contact/pin/photo edits cost 0 AI regens; exact pin/photo edits upgrade `coordinatesSource: 'exact_pin'` and `thumbnailSource: 'uploaded'`).
 7. Manage follow-up notes on businesses (`workerNotes`).
 8. Receive real-time alerts on page claims, subscription payments, upcoming renewals, creation failures, and **5-Lead Hot Lead Milestones** (`hot_lead_milestone` incl. `chatOpens`) (`workerNotifications`).
-9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, real page view/click traction when available, Free Online Shop / Zero-Commission Marketplace (0% commission), 24/7 AI assistant, 45-day free trial, and 20 free welcome SMS alerts.
+9. Generate 1-tap WhatsApp owner claim pitches pre-filled with live preview URLs, direct Owner Claim links, real page view/click traction when available, Free Online Shop / Zero-Commission Marketplace (0% commission), 24/7 AI assistant, 45-day free trial, and 20 free welcome SMS alerts (including in `create-page.html` `renderSuccessBanner`, synced in V2.0).
 10. Trigger debounced manual site builds (dispatches to GitHub Actions Astro SSG).
 11. Monitor personal Work Health (Claim Rate %, Paid Rate %, E-E-A-T Quality Score, daily/weekly pace) and live page performance (views, calls, WhatsApp, maps, book clicks, AI chats, leads) both pre-claim and post-claim via `workerGetAnalytics`.
-12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`, updated for Zero-Commission Marketplace, AI Magic Catalog Importer, 45-day trial & 20 free welcome SMS).
+12. Train zero-experience new employees step-by-step via the interactive beginner Playbook & end-to-end sandbox walkthrough (`how-it-works.html`, pre-cached offline for zero-data field reading).
 
 FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.0)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.2)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.1)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.3)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.4)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.6)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V1.9)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V2.0)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -44,9 +44,9 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
   All backend Cloud Functions (`worker*`), Firestore collections (`workers`, `workerNotes`, `workerNotifications`, `workerRateLimits`), custom claims (`worker: true`), and database linkage fields (`directories.workerUids`, `businesses.createdByWorkerUid`, `listings.createdByWorkerUid`, `workerSource: 'worker_app'`) remain completely untouched so zero backend code changes, migrations, or database restructuring were required.
 
 ================================================================================
-3. TECH STACK & RUNTIME CONFIGURATION
+3. TECH STACK, PWA & RUNTIME CONFIGURATION (V2.0)
 ================================================================================
-- Frontend Runtime: Vanilla HTML5 / CSS3 / ES6+ JavaScript.
+- Frontend Runtime: Vanilla HTML5 / CSS3 / ES6+ JavaScript + PWA (`manifest.webmanifest`, `sw.js`, `pwa.js`, `icons/`).
 - SDK: Firebase JS SDK v9.23.0 compat:
   * `https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js`
   * `https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js`
@@ -59,6 +59,12 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
   * `storageBucket`: `directory-engine-7a41f.firebasestorage.app`
   * `messagingSenderId`: `411515509449`
   * `appId`: `1:411515509449:web:d148091695d5830b760b18`
+- Progressive Web App (PWA) & Smart Offline Shell (Phase 0B — V2.0):
+  * **Branded PNG Icons (`icons/`):** Generated via `sharp` — navy `#0f172a` + blue `#0066cc` KE badge + orange `EMPLOYEE` pill: `icon-192.png` (192×192), `icon-512.png` (512×512), `icon-maskable-512.png` (512×512 full-bleed safe zone), `apple-touch-icon.png` (180×180 opaque iOS icon).
+  * **Manifest (`manifest.webmanifest`):** `id: '/employee-app'`, `name: 'Kedirectory Employee Portal'`, `short_name: 'KE Employee'`, `start_url: '/dashboard.html'`, `scope: '/'`, `display: 'standalone'`, `orientation: 'portrait-primary'`, `theme_color: '#0f172a'`, `background_color: '#f8fafc'`, referencing `any` + `maskable` icons.
+  * **Network-First Service Worker (`sw.js`, cache `'ke-employee-shell-v1'`):** Pre-caches `/`, `/index.html`, `/dashboard.html`, `/create-page.html`, `/edit-page.html`, `/how-it-works.html`, `/pwa.js`, `/manifest.webmanifest`, and `icons/*.png`. Uses Stale-While-Revalidate for `/how-it-works.html`, `/icons/`, and `/manifest.webmanifest` (instant zero-data Playbook reading); uses Network-First with cached-page → `/dashboard.html` / `/index.html` → inline offline fallback HTML (never Chrome's dinosaur) for dynamic pages and `/pwa.js`. Explicitly bypasses `/sw.js`, `/__/`, `/api/`, POST requests, and all cross-origin Firebase/Cloud Functions/Firestore calls.
+  * **Employee PWA Manager (`pwa.js`):** Registers `/sw.js` across all 5 HTML pages; displays a prominent navy/blue **"📲 Install KE Employee App (< 1 MB)"** banner directly below `<header class="topbar">` (1-tap Android/Chrome `beforeinstallprompt`, automatic 2-step iPhone Safari guide, Chrome menu fallback, 7-day dismiss `ke_emp_install_dismissed_at`, automatically hidden when running `standalone`; verified installed on desktop as `Kedirectory Employee`); displays calm amber top offline banner (`"You are offline — showing saved info. Turn on mobile data or Wi-Fi to load latest updates or send orders."`), pauses live submit/create/save/publish/AI buttons (`data-ke-offline-paused="1"`), restores buttons on reconnect with green toast + dispatches `ke-back-online`.
+  * **Offline-Safe Auth Gates & Pipeline Snapshot:** All 5 HTML pages check `user.getIdTokenResult(navigator.onLine)` so employees are never logged out when opening the app without mobile data. `dashboard.html` caches the last-known read-only pipeline (`localStorage` key `ke_emp_pipeline_cache_v1`) and restores it offline, then refreshes live on `ke-back-online`; `how-it-works.html` always opens cleanly offline (`revealGuide('Offline Mode', 'offline')`).
 - Visual Design System:
   * Brand KE Badge: `#0066cc` (`--blue`), hover `#0052a3`
   * Primary Navy Background/Text: `#0f172a` (`--navy`), `#1e293b` (`--navy-light`)
@@ -87,7 +93,7 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
   * Target: `workers-kedirectory.web.app`
   * Proxy status: `DNS only` (grey cloud) during SSL verification & provisioning; Google Trust Services / Let's Encrypt provisions dedicated SSL.
 - Firebase Auth Authorized Domains:
-  * `employee.kedirectory.co.ke` explicitly added to Authentication &rarr; Settings &rarr; Authorized Domains.
+  * `employee.kedirectory.co.ke` explicitly added to Authentication → Settings → Authorized Domains.
 - Crawler Blocking (`robots.txt`):
   * `User-agent: *`
   * `Disallow: /`
@@ -99,15 +105,17 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
   * `Strict-Transport-Security: max-age=31536000; includeSubDomains`
   * `X-Robots-Tag: noindex, nofollow`
   * `Cross-Origin-Opener-Policy: same-origin`
-  * `Content-Security-Policy`: `default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://kedirectory-images.firebasestorage.app https://firebasestorage.googleapis.com; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.cloudfunctions.net https://*.firebaseio.com wss://*.firebaseio.com; frame-src 'self' https://directory-engine-7a41f.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`
+  * `Content-Security-Policy`: `default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://kedirectory-images.firebasestorage.app https://firebasestorage.googleapis.com; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.cloudfunctions.net https://*.firebaseio.com wss://*.firebaseio.com; frame-src 'self' https://directory-engine-7a41f.firebaseapp.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests`
+  * `/sw.js`: `Cache-Control: no-cache, no-store, must-revalidate`
+  * `/manifest.webmanifest`: `Content-Type: application/manifest+json`, `Cache-Control: public, max-age=3600`
   * Cache-Control on `**/*.@(js|css)` and `**/*.html`: `no-cache, no-store, must-revalidate`
 
 ================================================================================
 5. SECURITY ARCHITECTURE, GATES & RATE LIMITS
 ================================================================================
 1. AUTHENTICATION & INSTANT REVOCATION GATE:
-   - Initial Gate: On every page, checks `user.getIdTokenResult(true).claims.worker === true` AND verifies `db.collection('workers').doc(user.uid).get()` exists with `active === true`.
-   - Real-Time Open-Tab Revocation Watcher: Every authenticated page (`dashboard.html`, `create-page.html`, `edit-page.html`, `how-it-works.html`) attaches a live Firestore `onSnapshot` listener (`workerUnsub`) to `workers/{user.uid}`. If an Admin deactivates the employee from the Admin Dashboard, the listener triggers in < 1 second, terminates the session via `auth.signOut()`, and redirects to `index.html?reason=deactivated`.
+   - Initial Gate: On every page, checks `user.getIdTokenResult(navigator.onLine).claims.worker === true` AND (when online) verifies `db.collection('workers').doc(user.uid).get()` exists with `active === true`. Offline sessions retain cached token read-only access without forced sign-out; `how-it-works.html` remains always readable offline.
+   - Real-Time Open-Tab Revocation Watcher: Every authenticated page (`dashboard.html`, `create-page.html`, `edit-page.html`, `how-it-works.html`) attaches a live Firestore `onSnapshot` listener (`workerUnsub`) to `workers/{user.uid}` when online. If an Admin deactivates the employee from the Admin Dashboard, the listener triggers in < 1 second, terminates the session via `auth.signOut()`, and redirects to `index.html?reason=deactivated`.
    - Admin account deactivation (`adminSetWorkerActive(false)`) strips the `worker` custom claim and calls `admin.auth().revokeRefreshTokens(uid)` on the backend.
    - Clean Sign Out: `signOutBtn` unsubscribes the listener before calling `auth.signOut()`.
    - Inline Forgot Password: `auth.sendPasswordResetEmail(email)` on `index.html`. No public self-signup exists.
@@ -146,7 +154,6 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
    - Google Maps Resolver Limit: 30 calls per 10 minutes (`resolveMapLink`).
    - Publish Debounce: `WORKER_PUBLISH_COOLDOWN_MS = 15 * 60 * 1000` (15-minute cooldown per-worker AND globally).
    - AI Regenerations Cap: `MAX_WORKER_AI_REGENS_PER_PAGE = 3` (smart-diff AI allows max 3 text regenerations per page; contact/pin/photo edits use 0 AI calls).
-
 ================================================================================
 6. COMPLETE BACKEND CALLABLE CONTRACTS (FUNCTIONS/WORKER.JS, ANALYTICS.JS & SHARED)
 ================================================================================
@@ -240,101 +247,61 @@ SHARED CALLABLES:
 ================================================================================
 All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
 
-1. `index.html` (Employee Sign-In & Password Reset):
-   - Clean card layout with KE brand badge and "Employee Portal" pill.
-   - Dual authentication check: `getIdTokenResult().claims.worker === true` AND `workers/{uid}.active === true`.
+1. `index.html` (Employee Sign-In & Password Reset — V2.0):
+   - Clean card layout with KE brand badge and "Employee Portal" pill, PWA meta tags, manifest, icons, and `/pwa.js` (prominent install banner + offline banner).
+   - Dual authentication check: `getIdTokenResult(navigator.onLine).claims.worker === true` AND (when online) `workers/{uid}.active === true`.
+   - Offline-safe: retains cached token state without forced sign-out when `!navigator.onLine`.
    - Immediate sign-out and alert if account is inactive or not an employee.
    - Handles URL params `?reason=deactivated` and `?reason=unauthorized`.
    - Password visibility toggle (Show/Hide).
    - Inline "Forgot password?" toggle calling Firebase `sendPasswordResetEmail`.
    - Admin helpline contact in footer: `0741 986 556`.
 
-2. `dashboard.html` (Employee Pipeline, Work Health & Page Performance Dashboard — V1.6 / V1.9):
+2. `dashboard.html` (Employee Pipeline, Work Health & Page Performance Dashboard — V1.6 / V1.9 / V2.0):
    - Sticky topbar with navigation (`Dashboard`, `+ Create Page`, `How It Works`), unread notification bell badge, employee name, and sign out button.
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
+   - PWA meta tags, manifest, icons, and `/pwa.js` (prominent navy/blue **"📲 Install KE Employee App (< 1 MB)"** banner directly below topbar + calm amber offline banner + reconnect refresh via `ke-back-online`).
+   - Offline-safe auth gate + read-only Pipeline snapshot cached in `localStorage` (`ke_emp_pipeline_cache_v1`) and restored automatically when offline.
+   - Real-time `onSnapshot` revocation watcher on `workers/{uid}` when online.
    - Hero bar with last build deployed timestamp and `🚀 Publish Now` button.
    - **Two View Tabs (`📋 My Pipeline` | `📊 Work Health & Page Performance`):**
-     * **Tab 1 — `📋 My Pipeline`:**
-       - 6 Interactive Pipeline Stat Cards (clicking any card filters the list): `Created`, `Unclaimed`, `Claimed`, `Live on Site`, `Paid`, `Renewal Due`.
-       - Filter Toolbar: Real-time search input (matches name, niche, town, phone, slug) and filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`).
-       - Business Cards: Displays thumbnail (or initials fallback), title, niche, town, phone, standing badge (`45-Day Trial` with `daysRemaining` when claimed), live status badge, placement type badge, plus live **Views / Leads / Quality Score** badges populated from `workerGetAnalytics` for **both unclaimed and claimed/paid pages**.
-       - Card Actions:
-         * `View ↗`: Opens live page on `https://kedirectory.co.ke`.
-         * `💬 WhatsApp Pitch`: Pre-fills personalized WhatsApp pitch to owner's phone highlighting Free Online Shop / Marketplace listing (0% commission), 24/7 AI assistant, live page link, direct claim link (`https://owners.kedirectory.co.ke/claim.html?dir=...&id=...`), **45-day free trial + 20 free welcome SMS alerts**, and real view/click traction when `allViews > 0` (or renewal follow-up with total views when `renewal_due`).
-         * `Copy Claim Link`: Copies direct claim URL to clipboard.
-         * `✏️ Edit`: Opens `edit-page.html` (active only while unclaimed; replaced with `🔒 Owner Managed` once claimed).
-         * `📝 Notes`: Opens Follow-up Notes modal.
-     * **Tab 2 — `📊 Work Health & Page Performance` (`workerGetAnalytics`, V1.6 — Phase 5E):**
-       - 7d / 30d / 90d range selector + Refresh button (CSP-safe event delegation).
-       - 4 KPI cards: `Claim & Paid Conversion` (`claimRatePct`, `paidRatePct`), `Avg Page Quality` (`0–100` E-E-A-T score + live vs pending counts), `Creation Pace` (`today / 25 cap`, `last 7d`, `last 30d`), and `Views & Leads`.
-       - Inline SVG Daily Traffic & Leads chart with interactive tap/hover day tooltips.
-       - Lead Actions bar breakdown (`Phone Call Clicks`, `WhatsApp Clicks`, `Google Maps Pins`, `Book Now Clicks`, `AI Chat Opens`) + **Post-Claim Impact** (`Claimed Pages` vs `Unclaimed Pages` views/leads + `Top Performing Page`).
-       - Filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list (`All`, `Claimed & Paid`, `Unclaimed`, `Quality < 80`) showing standing + days remaining, quality score, 8 performance metric chips (`Views (Xd)`, `All-Time Views`, `Calls`, `WhatsApp`, `Map Pins`, `Book Clicks`, `AI Chats`, `Leads`), and pre-claim quality fix tips with `✏️ Improve` links.
-   - Follow-up Notes Modal: Threaded notes history via `workerListNotes` and new note submission via `workerAddNote`.
-   - Notifications Slide-Over Drawer: Slide-out drawer displaying alerts with styled pill badges (`hot_lead_milestone` rendered with `.notif-type-hot` `🔥 Hot Lead Milestone (5+ Leads)`, plus `.notif-type-paid`, `.notif-type-renewal`, and `.notif-type-error`), unread highlight pills, error details, mark single read, and "Mark all read" button.
+     * **Tab 1 — `📋 My Pipeline`:** 6 Interactive Pipeline Stat Cards (`Created`, `Unclaimed`, `Claimed`, `Live on Site`, `Paid`, `Renewal Due`), search input, filter pills (`All`, `Unclaimed`, `Claimed`, `Live`, `Pending Build`, `Paid`, `Renewal Due`), business cards with standing badge (`45-Day Trial` with `daysRemaining`), live/type badges, Views/Leads/Quality badges, `View ↗`, data-backed `💬 WhatsApp Pitch` (Free Online Shop / 0% commission, 24/7 AI assistant, 45-day trial + 20 free SMS, real view/click traction), `Copy Claim Link`, `✏️ Edit` / `🔒 Owner Managed`, and `📝 Notes`.
+     * **Tab 2 — `📊 Work Health & Page Performance` (`workerGetAnalytics`):** 7d / 30d / 90d range selector, 4 KPI cards (`Claim & Paid Conversion`, `Avg Page Quality`, `Creation Pace`, `Views & Leads`), inline SVG Daily Traffic & Leads chart, Lead Actions breakdown + Post-Claim Impact, and filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list with 8 metric chips and `✏️ Improve` links.
+   - Follow-up Notes Modal (`workerListNotes` / `workerAddNote`) and Notifications Slide-Over Drawer (styled badges incl. `.notif-type-hot` `🔥 Hot Lead Milestone (5+ Leads)`, `.notif-type-paid`, `.notif-type-renewal`, `.notif-type-error`).
 
-3. `create-page.html` (Hybrid Business & Directory Creator):
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
-   - Two top mode tabs:
-     * Mode A: `+ Create Business Page` (Hybrid Brain Matcher auto-routes into directory or standalone page).
-     * Mode B: `+ Create Directory Hub` (Launches new Directory Hub with recommended 1st listing).
-   - Smart Auto-Fill Box: Accepts website URL, Google Maps link, or pasted text; extracts facts via `extractBusinessDetails` and auto-fills form fields.
-   - Live Duplicate Detector: Triggers on blur of Name, Phone, or Town; displays duplicate alert banner with links to existing listings and claim URLs.
-   - Dynamic Niche Resolver: Free-text niche input with autocomplete from `nicheFields` `<datalist>`; `Load Niche Fields` button calls `workerResolveNiche` and renders dynamic `nicheSpecific` inputs (text, number, dropdown, checkbox-group).
-   - Town & County Auto-Fill: Embeds ~200 Kenyan town-to-county lookup (`TOWN_COUNTY`), enforcing Hindi = Lamu County, with dropdown of all 47 official Kenyan counties.
-   - Google Maps Pin Extractor: Local regex parser (`parseMapsLocal`) runs at $0 cost; falls back to `resolveMapLink` callable for short links (`maps.app.goo.gl`). Includes 30-second mobile pin guide.
-   - Single Cover Photo Upload: 8 MB limit; uploads via `workerUploadPhoto`; converts to 1400px WebP; auto-fills AI-generated alt text.
-   - Pre-Submit Completeness & URL Gate: Blocks submission client-side if required fields are missing or invalid; highlights invalid fields in red (`.field-invalid`); verifies `isValidKenyaPhone` (`07xx`, `01xx`, `+254`); verifies `isValidOptionalHttpUrl` (`http:`/`https:`) on website and social links; verifies directions >= 15 chars and summary >= 30 chars; prompts confirmation if photo or map pin are missing.
-   - Mode B Specifics: Category tag, live directory slug preview (`https://kedirectory.co.ke/{slug}/`), optional location intro, directory hero photo, and toggled-ON recommended first listing fields.
-   - Success Banner: Displays live page URL, owner claim link, 1-tap WhatsApp pitch button, copy claim link button, and `🚀 Publish Site Now` button.
+3. `create-page.html` (Hybrid Business & Directory Creator — V2.0):
+   - PWA meta tags, manifest, icons, `/pwa.js`, and offline-safe auth gate.
+   - Two top mode tabs: Mode A (`+ Create Business Page`) & Mode B (`+ Create Directory Hub`).
+   - Smart Auto-Fill Box (`extractBusinessDetails`), Live Duplicate Detector (`checkBusinessDuplicate`), Dynamic Niche Resolver (`workerResolveNiche`), ~200 Kenyan Town→County auto-fill (`TOWN_COUNTY`, Hindi = `Lamu County`), Google Maps Pin Extractor (`parseMapsLocal` + `resolveMapLink`), Single Cover Photo Upload (`workerUploadPhoto`, 8 MB limit -> 1400px WebP + AI alt text), Pre-Submit Completeness & URL Gate, and Success Banner (`renderSuccessBanner` updated in V2.0 to **45-day trial + 20 free welcome SMS alerts** & **0% commission Online Shop / Marketplace** pitch!).
 
-4. `edit-page.html` (Unclaimed Page Editor & Smart-Diff AI):
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}`.
-   - Reads URL parameters `?dir={directoryId}&id={targetId}`.
-   - Ownership Lock Screen: If `ownerUid` exists or `verified === true`, or if `createdByWorkerUid !== uid`, displays `🔒 Page Claimed & Owner Managed` or `Access Restricted` screen and locks all editing.
-   - Smart-Diff AI Counter: Displays `AI Refreshes Used: X / 3` pill. Explains that contact/pin/photo edits cost 0 AI calls, while substantive text edits refresh AI Summary, FAQs, and Review up to 3 times per page.
-   - Form Fields: Allows editing Business Name, Phone, WhatsApp, Email, Website, Social Links, Map Pin, Operating Hours, Written Directions, Summary, dynamic Category Fields, and single Cover Photo.
-   - Fixed Routing: Town, County, Niche, and URL Slug remain fixed to prevent breaking live URLs.
-   - Pre-Submit Completeness & URL Gate: Enforces the same strict validation and URL format checks before saving.
-   - Save & Publish: Saves via `workerUpdatePage` and provides instant `🚀 Publish Site Now` button.
+4. `edit-page.html` (Unclaimed Page Editor & Smart-Diff AI — V2.0):
+   - PWA meta tags, manifest, icons, `/pwa.js`, and offline-safe auth gate (displays calm `"Offline — Reconnect to Edit"` screen instead of signing out when offline).
+   - Reads URL params `?dir={directoryId}&id={targetId}`, enforces Ownership Lock Screen once claimed, shows `AI Refreshes Used: X / 3` pill, edits all allowed business fields + cover photo, keeps Town/County/Niche/Slug fixed, saves via `workerUpdatePage` with instant `🚀 Publish Site Now`.
 
-5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.9):
-   - Real-time `onSnapshot` revocation watcher on `workers/{uid}` + quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`). Clean HTML `<strong>` tags throughout (stray Markdown asterisks removed).
-   - **Section 1 (Why Kedirectory Exists):** Non-technical explanation contrasting WhatsApp Status / Facebook posts / costly custom websites with Kedirectory's permanent Google-searchable shop, 1-tap direct calls/WhatsApp, 24/7 AI assistant, Online Shop/Bookings (0% commission), and KES 2,000/year after **45-day FREE trial + 20 free welcome SMS alerts**.
-   - **Section 2 (The 3 Parts):** Visual explanation of `employee.kedirectory.co.ke`, `kedirectory.co.ke` (incl. Marketplace), and `owners.kedirectory.co.ke`.
-   - **Section 3 (The 3 AI Assistants & Category Details):** Explains Homepage AI (Kenya-wide, English/Swahili/Sheng), Directory AI (side-by-side comparison), and Business Page AI (24/7 personal salesperson & shopkeeper with Call/WhatsApp/Order buttons) with real sample questions, plus strong guidance on ticking as many true Category (Niche) Details as possible.
-   - **Section 4 (Interactive 6-Step Hands-On Practice Walkthrough):** Per-user `localStorage` checkbox tracker (`ke_emp_practice_v1_{uid}`) updated for **45-day trial**, **20 free welcome SMS alerts**, **AI Magic Catalog Importer** (`owners.kedirectory.co.ke`), **#shop share link**, **`kedirectory.co.ke/marketplace/` browsing & Shopkeeper AI**, **Quick-Order Decision Drawer**, **`📋 My Orders & Bookings` 30-day tracker**, and **`Orders & Bookings` tab Delivery/Pickup & Customer Area badges**.
-   - **Section 5 & 6:** 8-item Real Business Checklist (noting auto town-center GPS & auto branded cover banner fallbacks) and 30-second Google Maps Pin Guide + placement/edit/daily rules (45-day trial + 20 free SMS).
-   - **Section 7 (Payments, SMS Wallet Top-Up & Owner Pitch):** Clear side-by-side comparison of **Annual Plan (`KES 2,000/year` after 45-day FREE trial + 20 free welcome SMS)** vs. **SMS Wallet Top-Up (`From KES 50, ~KES 1/SMS`)**, 3 simple pitch points, copyable WhatsApp Owner Claim Pitch template (`#copyPitchBtn`) highlighting the zero-commission online store, 45-day trial & 20 free order SMS alerts, and Admin Helpline (`0741 986 556`).
+5. `how-it-works.html` (Complete Beginner Training Playbook & End-to-End Practice Guide — V1.9 / V2.0):
+   - PWA meta tags, manifest, icons, `/pwa.js`, pre-cached via Stale-While-Revalidate in `sw.js`, and always readable offline (`revealGuide('Offline Mode', 'offline')` when `!navigator.onLine`).
+   - Quick-nav jump bar (`#why-it-exists`, `#three-portals`, `#three-ais`, `#hands-on-test`, `#field-checklist`, `#maps-guide`, `#owner-pitch`).
+   - Sections 1–7 covering why Kedirectory exists, the 3 portals, the auto-written blog & 3 Smart AIs, interactive 6-step practice tracker (`ke_emp_practice_v1_{uid}`), 8-item Real Business Checklist, 30-second Google Maps Pin Guide, Annual Plan (`KES 2,000/yr` after 45-day trial + 20 free SMS) vs SMS Wallet Top-Up explainer, copyable WhatsApp Pitch Script, and Admin Helpline (`0741 986 556`).
 
-6. `robots.txt`:
-   - Contains `User-agent: *` / `Disallow: /` to block all search engine crawlers from indexing employee portal routes.
-
-7. `firebase.json` & `.firebaserc`:
-   - Configures site `workers-kedirectory` with strict CSP, `X-Robots-Tag: noindex, nofollow`, `COOP: same-origin`, security headers, and no-cache headers on HTML/JS/CSS.
+6. `manifest.webmanifest`: KE Employee PWA manifest (`#0f172a`, `start_url: '/dashboard.html'`).
+7. `sw.js`: Network-First Service Worker (`ke-employee-shell-v1`, Stale-While-Revalidate for `how-it-works.html`, offline fallback HTML, bypasses Firebase/Cloud Functions/APIs).
+8. `pwa.js`: Shared PWA & Offline manager (SW registration, prominent `< 1 MB` install banner, calm amber offline banner, button pause, reconnect toast + `ke-back-online` event).
+9. `icons/`: Branded PNG icon set (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`).
+10. `robots.txt`: Contains `User-agent: *` / `Disallow: /` to block all search engine crawlers from indexing employee portal routes.
+11. `firebase.json` & `.firebaserc`: Configures site `workers-kedirectory` with strict CSP (incl. `manifest-src 'self'; worker-src 'self';`), `X-Robots-Tag: noindex, nofollow`, `COOP: same-origin`, `/sw.js` `no-cache`, `/manifest.webmanifest` content-type, security headers, and no-cache headers on HTML/JS/CSS.
 
 ================================================================================
 8. DOWNSTREAM CLAIM & OWNER PIPELINE (PHASES 3A, 3B & 7 COMPATIBILITY)
 ================================================================================
 - Standalone Business Pages (`businesses/{routeDirectory}__{slug}`):
   * Public Engine URL: `https://kedirectory.co.ke/{routeDirectory}/{slug}/`
-  * Orange Unclaimed Badge links to:
-    `https://owners.kedirectory.co.ke/claim.html?dir=__business__&id={businessDocId}`
+  * Orange Unclaimed Badge links to: `https://owners.kedirectory.co.ke/claim.html?dir=__business__&id={businessDocId}`
 - Directory Listing Pages (`directories/{dirId}` listing `{listingId}`):
   * Public Engine URL: `https://kedirectory.co.ke/{dirSlug}/{listingSlug}/`
-  * Orange Unclaimed Badge links to:
-    `https://owners.kedirectory.co.ke/claim.html?dir={directoryId}&id={listingId}`
-- Owner Claim Approval (`adminApproveClaim`):
-  * When an owner claims a worker-created page, Admin approves in Admin Dashboard.
-  * Backend atomically sets `ownerUid`, `verified: true`, grants a **45-day free trial**, credits **20 free welcome SMS alerts** (`welcomeSmsCredited: true` on `wallets/{ownerUid}`), and creates a `workerNotifications` record (`type: 'page_claimed'`) alerting the recruiting employee.
-  * The page automatically becomes locked from employee editing (`canEdit: false`), while `createdByWorkerUid` remains preserved so the employee continues seeing live page views and leads in `workerGetAnalytics`.
-- Hot Lead Milestone (`trackAnalyticsEvent` / `maybeSendHotLead5Alert`):
-  * When a claimed trial page crosses `>= 5` total lead events (`callClicks + whatsappClicks + mapClicks + bookClicks + chatOpens + bookingsSubmitted`), backend fires a ONE-TIME `workerNotifications` (`type: 'hot_lead_milestone'`) alert to the recruiting employee (plus `adminNotifications` + Admin TalkSasa SMS).
-- Owner Payment Approval (`approvePayment`):
-  * When the owner pays their annual subscription, Admin approves.
-  * Backend unlocks the listing for +1 year and creates a `workerNotifications` record (`type: 'page_paid'`) notifying the employee that their created page has converted to paid.
-- Lifecycle Scheduler (`runDailyLifecycleChecks`):
-  * When a trial or annual plan expires and locks, backend sends `workerNotifications` (`type: 'renewal_due'`) so the employee can follow up with the owner.
+  * Orange Unclaimed Badge links to: `https://owners.kedirectory.co.ke/claim.html?dir={directoryId}&id={listingId}`
+- Owner Claim Approval (`adminApproveClaim`): Grants **45-day free trial**, credits **20 free welcome SMS alerts**, sets `ownerUid`/`verified: true`, sends `workerNotifications` (`page_claimed`), locks employee editing (`canEdit: false`), preserves `createdByWorkerUid` for analytics.
+- Hot Lead Milestone (`trackAnalyticsEvent` / `maybeSendHotLead5Alert`): Fires one-time `workerNotifications` (`hot_lead_milestone`) when a claimed trial page crosses `>= 5` total lead events (incl. `chatOpens`).
+- Owner Payment Approval (`approvePayment`): Unlocks +1 year and sends `workerNotifications` (`page_paid`).
+- Lifecycle Scheduler (`runDailyLifecycleChecks`): Sends `workerNotifications` (`renewal_due`) when a trial or annual plan expires and locks.
 
 ================================================================================
 9. FILE INVENTORY & DEPLOYMENT COMMANDS
@@ -343,13 +310,17 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── .firebaserc — Firebase default project `directory-engine-7a41f`
 ├── .gitignore — Ignores `.firebase/`, `firebase-debug*.log`, `.DS_Store`, `*.backup`
 ├── robots.txt — Blocks search engine crawlers (`Disallow: /`)
-├── firebase.json — Hosting config for `workers-kedirectory` with strict CSP & security headers
-├── index.html — Employee Sign-In + Forgot Password + dual claim/active gate
-├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch (45-day trial, 20 free SMS, Marketplace 0% commission), `hot_lead_milestone` alert badge, Work Health & Post-Claim Analytics Tab (`workerGetAnalytics`, SVG chart, E-E-A-T tips), Notes, Alerts, Publish, live watcher
-├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate
-├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + live watcher
-├── how-it-works.html — Beginner Employee Playbook (V1.9), 3 AIs Guide, 6-Step End-to-End Practice Walkthrough (Marketplace, AI Importer, 45-day trial, 20 free SMS), SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script
-└── WORKER-KNOWLEDGE.md — This file (V1.9)
+├── firebase.json — Hosting config for `workers-kedirectory` with strict CSP (incl. `manifest-src`/`worker-src`), `/sw.js` no-cache, `/manifest.webmanifest` content-type & security headers
+├── manifest.webmanifest — KE Employee PWA manifest (`#0f172a`, `start_url: '/dashboard.html'`)
+├── sw.js — Network-First Service Worker (`ke-employee-shell-v1`, offline Playbook caching, offline fallback HTML)
+├── pwa.js — Shared PWA installer banner (`< 1 MB`), calm amber offline banner, button pause & reconnect event
+├── icons/ — Branded PNG app icon set (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`)
+├── index.html — Employee Sign-In + Forgot Password + offline-safe dual claim/active gate + PWA
+├── dashboard.html — Pipeline, Stats, Search, Live Views/Leads/Quality Badges, Data-Backed WhatsApp Pitch (45-day trial, 20 free SMS, Marketplace 0% commission), `hot_lead_milestone` badge, Work Health & Post-Claim Analytics Tab, offline pipeline cache (`ke_emp_pipeline_cache_v1`), Notes, Alerts, Publish, live watcher + PWA
+├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate + updated 45-day/20-SMS success pitch + offline-safe gate + PWA
+├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + offline-safe gate + PWA
+├── how-it-works.html — Beginner Employee Playbook (always readable offline), 3 AIs Guide, 6-Step Practice Walkthrough, SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script + PWA
+└── WORKER-KNOWLEDGE.md — This file (V2.0)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -372,8 +343,9 @@ DEPLOYMENT & REPO COMMANDS:
 - Phase 5E (Work Health & Post-Claim Page Performance Analytics): COMPLETE & VERIFIED
 - Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.9): COMPLETE & VERIFIED
 - Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone` badge, auto GPS & branded cover banner): COMPLETE & VERIFIED
+- Phase 0B (Employee PWA, Branded PNG Icons, Network-First SW, Offline Playbook & Pipeline Snapshot, Prominent `< 1 MB` Install Banner & Doc Parity): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.0, Owner Dashboard V3.1, Admin Dashboard V5.4, Employee Portal V1.9) are fully operational, synchronized, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.2, Owner Dashboard V3.3, Admin Dashboard V5.6, Employee Portal V2.0) are fully operational, synchronized, installable PWAs, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
