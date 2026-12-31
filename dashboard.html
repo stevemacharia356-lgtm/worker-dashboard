@@ -521,7 +521,7 @@
           let waButtonHtml = '';
           if (!item.claimed && claimUrl) {
             const tractionLine = allViews > 0 ? `\n\nGood news: your page already has *${allViews} views*${allLeads > 0 ? ` and *${allLeads} customer clicks*` : ''} on Kedirectory!` : '';
-            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory — including a free Online Shop / Marketplace listing (0% commission) and 24/7 AI assistant.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership FREE (45-day free trial + 20 free welcome SMS alerts) here: ${claimUrl}`;
+            const pitchText = `Hello! I added *${item.name}* (${item.nicheDisplay || 'Business'} in ${item.locationDisplay || 'Kenya'}) onto Kedirectory — it works alongside your WhatsApp, Instagram, Jiji/Jumia & Google Maps with a permanent #shop link, direct M-Pesa (0% commission), Regulars list, private Money cashbook & 24/7 AI assistant.${tractionLine}\n\nPreview your page: ${liveUrl}\n\nClaim ownership FREE (45-day free trial + 20 free SMS alerts, then KES 2,000/yr) here: ${claimUrl}`;
             const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(pitchText)}` : `https://wa.me/?text=${encodeURIComponent(pitchText)}`;
             waButtonHtml = `<a href="${escapeHtml(waHref)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp Pitch</a><button type="button" class="btn btn-outline btn-sm js-copy-claim" data-claim="${escapeHtml(claimUrl)}">Copy Claim Link</button>`;
           } else if (item.standingStatus === 'renewal_due') {
