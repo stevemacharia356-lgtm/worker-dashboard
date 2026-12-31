@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V2.0 (PHASE 0B COMPLETE: EMPLOYEE PWA, BRANDED PNG ICONS, NETWORK-FIRST SW, OFFLINE PLAYBOOK & SNAPSHOT, PROMINENT INSTALL BANNER & DOC PARITY)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V2.1 (PHASE 1 COMPLETE: KENYAN PROOFREADING, KEEP-EXACT-SPELLING OVERRIDE & RESERVED NICHE SLUG CHECK)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -21,19 +21,19 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.2)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.3)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.3)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.4)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.6)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.7)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
      Local Folder: `C:\Users\stevehungi\Desktop\worker-dashboard`
      GitHub Repo: `https://github.com/stevemacharia356-lgtm/worker-dashboard.git`
-     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V2.0)
+     Knowledge: `C:\Users\stevehungi\Desktop\worker-dashboard\WORKER-KNOWLEDGE.md` (This file — V2.1)
 
 ================================================================================
 2. CRITICAL BRANDING & ARCHITECTURE RULE (UI vs BACKEND)
@@ -268,12 +268,14 @@ All pages are located in `C:\Users\stevehungi\Desktop\worker-dashboard\`:
      * **Tab 2 — `📊 Work Health & Page Performance` (`workerGetAnalytics`):** 7d / 30d / 90d range selector, 4 KPI cards (`Claim & Paid Conversion`, `Avg Page Quality`, `Creation Pace`, `Views & Leads`), inline SVG Daily Traffic & Leads chart, Lead Actions breakdown + Post-Claim Impact, and filterable **All Created Pages Performance (Pre-Claim & Post-Claim)** list with 8 metric chips and `✏️ Improve` links.
    - Follow-up Notes Modal (`workerListNotes` / `workerAddNote`) and Notifications Slide-Over Drawer (styled badges incl. `.notif-type-hot` `🔥 Hot Lead Milestone (5+ Leads)`, `.notif-type-paid`, `.notif-type-renewal`, `.notif-type-error`).
 
-3. `create-page.html` (Hybrid Business & Directory Creator — V2.0):
+3. `create-page.html` (Hybrid Business & Directory Creator — V2.1):
+   - Phase 1: Adds `proofreadKenyanText` (`runEmployeeProofread`), `#bizKeepExactSpelling` & `#dirKeepExactSpelling` overrides, `✨ Check Spelling (Kenyan-Safe)` buttons on Mode A & Mode B, and reserved niche slug checks (`town`, `item`, `shop`, `search`, `marketplace`, `business`, `about`, `privacy`, `api`, `admin`).
    - PWA meta tags, manifest, icons, `/pwa.js`, and offline-safe auth gate.
    - Two top mode tabs: Mode A (`+ Create Business Page`) & Mode B (`+ Create Directory Hub`).
    - Smart Auto-Fill Box (`extractBusinessDetails`), Live Duplicate Detector (`checkBusinessDuplicate`), Dynamic Niche Resolver (`workerResolveNiche`), ~200 Kenyan Town→County auto-fill (`TOWN_COUNTY`, Hindi = `Lamu County`), Google Maps Pin Extractor (`parseMapsLocal` + `resolveMapLink`), Single Cover Photo Upload (`workerUploadPhoto`, 8 MB limit -> 1400px WebP + AI alt text), Pre-Submit Completeness & URL Gate, and Success Banner (`renderSuccessBanner` updated in V2.0 to **45-day trial + 20 free welcome SMS alerts** & **0% commission Online Shop / Marketplace** pitch!).
 
-4. `edit-page.html` (Unclaimed Page Editor & Smart-Diff AI — V2.0):
+4. `edit-page.html` (Unclaimed Page Editor & Smart-Diff AI — V2.1):
+   - Phase 1: Adds `editProofBaseline` changed-field-only `proofreadKenyanText` check, `#editKeepExactSpelling` override, and `✨ Check Spelling (Kenyan-Safe)` button.
    - PWA meta tags, manifest, icons, `/pwa.js`, and offline-safe auth gate (displays calm `"Offline — Reconnect to Edit"` screen instead of signing out when offline).
    - Reads URL params `?dir={directoryId}&id={targetId}`, enforces Ownership Lock Screen once claimed, shows `AI Refreshes Used: X / 3` pill, edits all allowed business fields + cover photo, keeps Town/County/Niche/Slug fixed, saves via `workerUpdatePage` with instant `🚀 Publish Site Now`.
 
@@ -320,7 +322,7 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate + updated 45-day/20-SMS success pitch + offline-safe gate + PWA
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + offline-safe gate + PWA
 ├── how-it-works.html — Beginner Employee Playbook (always readable offline), 3 AIs Guide, 6-Step Practice Walkthrough, SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script + PWA
-└── WORKER-KNOWLEDGE.md — This file (V2.0)
+└── WORKER-KNOWLEDGE.md — This file (V2.1)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -344,8 +346,9 @@ DEPLOYMENT & REPO COMMANDS:
 - Employee Beginner Onboarding & End-to-End Sandbox Guide (`how-it-works.html` V1.9): COMPLETE & VERIFIED
 - Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone` badge, auto GPS & branded cover banner): COMPLETE & VERIFIED
 - Phase 0B (Employee PWA, Branded PNG Icons, Network-First SW, Offline Playbook & Pipeline Snapshot, Prominent `< 1 MB` Install Banner & Doc Parity): COMPLETE & VERIFIED
+- Phase 1 (Kenyan-Aware AI Proofreading, `Keep my exact spelling` Override & Reserved Niche Slug Checks in `create-page.html` & `edit-page.html`): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.2, Owner Dashboard V3.3, Admin Dashboard V5.6, Employee Portal V2.0) are fully operational, synchronized, installable PWAs, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.3, Owner Dashboard V3.4, Admin Dashboard V5.7, Employee Portal V2.1) are fully operational, synchronized, installable PWAs, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
