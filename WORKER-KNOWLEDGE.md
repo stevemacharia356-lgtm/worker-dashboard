@@ -1,4 +1,4 @@
-# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V2.1 (PHASE 1 COMPLETE: KENYAN PROOFREADING, KEEP-EXACT-SPELLING OVERRIDE & RESERVED NICHE SLUG CHECK)
+# WORKER-KNOWLEDGE.md — KEDIRECTORY EMPLOYEE PORTAL V2.2 (PHASE 3D COMPLETE: WORKS ALONGSIDE FRAMING, 5-TAB OWNER APP SYNC & STRICT NO-CATALOG RULE)
 
 ================================================================================
 1. PROJECT OVERVIEW & ECOSYSTEM INTEGRATION
@@ -21,13 +21,13 @@ FIREBASE PROJECT & LIVE ECOSYSTEM URLS:
 - Firebase Project: `directory-engine-7a41f`
 - 1. Public Engine (Astro SSG): `https://kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\directory-engine`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.3)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-engine\ENGINE-KNOWLEDGE.md` (V3.4)
 - 2. Owner Dashboard: `https://owners.kedirectory.co.ke`
      Folder: `C:\Users\stevehungi\Desktop\owner-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.4)
+     Knowledge: `C:\Users\stevehungi\Desktop\owner-dashboard\OWNER-KNOWLEDGE.md` (V3.5)
 - 3. Admin Dashboard & Backend: `https://admin-dashboard-dc821.web.app`
      Folder: `C:\Users\stevehungi\Desktop\directory-dashboard`
-     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.7)
+     Knowledge: `C:\Users\stevehungi\Desktop\directory-dashboard\DASHBOARD-KNOWLEDGE.md` (V5.9)
 - 4. Employee Portal (This App):
      Live Custom Domain: `https://employee.kedirectory.co.ke`
      Firebase Hosting Site: `workers-kedirectory` (`https://workers-kedirectory.web.app`)
@@ -322,7 +322,7 @@ Local Repository: `C:\Users\stevehungi\Desktop\worker-dashboard\`
 ├── create-page.html — Create Business (Mode A) + Create Directory (Mode B) + Completeness Gate + updated 45-day/20-SMS success pitch + offline-safe gate + PWA
 ├── edit-page.html — Edit Unclaimed Pages + Claim-Lock + 3-Regen AI Counter + offline-safe gate + PWA
 ├── how-it-works.html — Beginner Employee Playbook (always readable offline), 3 AIs Guide, 6-Step Practice Walkthrough, SMS Wallet vs Annual Plan explainer, Real Business Checklist, Maps Guide, WhatsApp Pitch Script + PWA
-└── WORKER-KNOWLEDGE.md — This file (V2.1)
+└── WORKER-KNOWLEDGE.md — This file (V2.2)
 
 DEPLOYMENT & REPO COMMANDS:
 - Deploy Hosting:
@@ -347,8 +347,9 @@ DEPLOYMENT & REPO COMMANDS:
 - Phase 7 Sync (45-day trial, 20 free SMS, Marketplace/AI Importer pitch, `hot_lead_milestone` badge, auto GPS & branded cover banner): COMPLETE & VERIFIED
 - Phase 0B (Employee PWA, Branded PNG Icons, Network-First SW, Offline Playbook & Pipeline Snapshot, Prominent `< 1 MB` Install Banner & Doc Parity): COMPLETE & VERIFIED
 - Phase 1 (Kenyan-Aware AI Proofreading, `Keep my exact spelling` Override & Reserved Niche Slug Checks in `create-page.html` & `edit-page.html`): COMPLETE & VERIFIED
+- Phase 3D (Employee Portal Sync — "Works Alongside Your Existing Channels" framing in `how-it-works.html`, `dashboard.html` & `create-page.html` WhatsApp pitches, calm 5-tab Owner App sync, and strict no-catalog rule removing catalog-entry offer from pitch script): COMPLETE & VERIFIED
 - Live Custom Domain: `https://employee.kedirectory.co.ke`
-- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.3, Owner Dashboard V3.4, Admin Dashboard V5.7, Employee Portal V2.1) are fully operational, synchronized, installable PWAs, and deployed.
+- Ecosystem Status: All 4 Kedirectory portals (Public Engine V3.4, Owner Dashboard V3.5, Admin Dashboard V5.9, Employee Portal V2.2) are fully operational, synchronized, installable PWAs, and deployed.
 
 CONTACT
 Admin WhatsApp / Helpline: 0741 986 556
